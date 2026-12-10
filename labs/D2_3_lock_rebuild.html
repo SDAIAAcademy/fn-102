@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="lab" data-track="foundations">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2.3 · Lock and rebuild · Command Line, Git and Reproducible Projects</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="D2_3_lock_rebuild.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo"></div><nav><a href="../index.html">Course page</a><a href="../slides/day2.html#lab-2-3">Back to the slides</a></nav></div>
+<span class="tag">Lab 2.3</span>
+<h1>Lock and rebuild</h1>
+<p>Lock the dependencies and rebuild the environment from nothing in a fresh folder, then show that the report there matches byte for byte.</p>
+<div class="meta"><span>25 minutes</span><span>Day 2</span><span>Session 3: Environments and lock files</span></div>
+</div>
+</header>
+<main class="wrap">
+<article class="lab" data-lab="2.3">
+  <div class="box goal">
+    <h3>Goal</h3>
+    <p>Replace the unpinned <code>requirements.txt</code> with declared dependencies, a pinned interpreter and a lock file, then prove it: rebuild the environment from nothing in a fresh clone and get the same report, byte for byte.</p>
+  </div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>The workspace; this lab starts from the tag <code>start/2.3</code> (both new columns merged)</li>
+    <li>uv, and the network once (the package index)</li>
+    <li>AI policy: tutor</li>
+  </ul>
+
+  <div class="step">
+    <h3>See what is unpinned <span class="min">4 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run lab.py start 2.3
+cd 2.3/loans-report
+cat requirements.txt
+uv pip compile requirements.txt     # what "tabulate" means today</code></pre>
+    <p>The file says which package, never which version, nor which Python. On another day or another machine it can mean something else.</p>
+  </div>
+
+  <div class="step">
+    <h3>Declare the dependencies and pin Python <span class="min">6 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv init --bare --name loans-report --python 3.12
+uv python pin 3.12
+uv add -r requirements.txt
+uv add --dev pytest
+git rm requirements.txt
+cat pyproject.toml .python-version</code></pre>
+    <p>Without <code>--python 3.12</code>, <code>uv init</code> takes the newest Python on your machine as the lower bound. In <code>scripts/run_report.sh</code> replace the <code>--with-requirements</code> line with <code>uv run python -m loans.report --month "$1"</code>.</p>
+  </div>
+
+  <div class="step">
+    <h3>Lock, and read the lock file <span class="min">4 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">grep -A2 'name = "tabulate"' uv.lock
+git add pyproject.toml uv.lock .python-version scripts
+git commit -m "Declare the dependencies and lock them with uv"
+bash scripts/run_report.sh 2026-10</code></pre>
+    <p><code>uv add</code> already wrote <code>uv.lock</code>: every package, its exact version and the hash of each file.</p>
+  </div>
+
+  <div class="step">
+    <h3>Rebuild from nothing in a fresh clone <span class="min">7 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">git clone . ../fresh
+cd ../fresh
+uv sync --locked > ../install.log 2>&amp;1
+uv run --locked python -m loans.report --month 2026-10</code></pre>
+    <p><code>--locked</code> refuses to go on if the lock does not match <code>pyproject.toml</code>: a stale lock fails here, not on a colleague's laptop.</p>
+  </div>
+
+  <div class="step">
+    <h3>Compare the outputs and keep the install log <span class="min">4 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">cmp output/report-2026-10.csv ../loans-report/output/report-2026-10.csv &amp;&amp; echo same
+tail -n 5 ../install.log
+uv run ../../lab.py check 2.3</code></pre>
+    <p>On the class host, a colleague's laptop is the better "second machine": push, and ask them to run the same three commands.</p>
+  </div>
+
+  <div class="step stretch">
+    <h3>✱ Stretch</h3>
+    <p>Export the lock for someone who uses pip: <code>uv export --format requirements.txt</code> (pinned, with hashes), or <code>uv export --format pylock.toml</code>, the standard lock format of PEP 751.</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <ol class="checks">
+    <li>What is the difference between <code>tabulate&gt;=0.10.0</code> in <code>pyproject.toml</code> and <code>tabulate 0.10.0</code> in <code>uv.lock</code>?</li>
+    <li>When does <code>uv sync --locked</code> fail, and why is that useful?</li>
+    <li>Why is <code>.venv</code> not committed, while <code>uv.lock</code> is?</li>
+  </ol>
+
+  <details class="instructor">
+    <summary>For the trainer</summary>
+    <p>In November 2026 the lock resolves tabulate 0.10.0 and pytest 9.2.0; the reference <code>pyproject.toml</code> and <code>uv.lock</code> are in <code>labs/kit/files/</code>. The two CSV files are identical. Poetry (<code>poetry lock</code>, <code>poetry install</code>) and pip-tools (<code>pip-compile</code>, <code>pip-sync</code>) give the same result with other commands; uv is the course's example.</p>
+    <p>Common errors: <code>uv init</code> without <code>--bare</code> writes a <code>main.py</code> and a README section (delete them); forgetting <code>--python 3.12</code> (the lock then refuses Python 3.12); committing <code>.venv</code> (add it to <code>.gitignore</code>); a proxy that blocks PyPI (use the class mirror: <code>UV_INDEX_URL</code>). Solution: <code>labs/solutions/S2_3.sh</code>.</p>
+  </details>
+</article>
+<nav class="pager"><a href="D2_2_merge_conflict.html" rel="prev">← Previous lab</a><a href="D2_4_leaks_history.html" rel="next">Next lab →</a></nav>
+</main>
+<footer><div class="wrap">SDAIA Academy · Data &amp; AI Foundations Track · Command Line, Git and Reproducible Projects<br><span class="muted">Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 1e981af</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T16:50:43Z","version":"2027.1.0","commit":"1e981af"},"course":{"id":"fn-102","code":"FN-102","title":"Command Line, Git and Reproducible Projects","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-102/","repo":"SDAIAAcademy/fn-102","home":"../index.html"},"lab":{"id":"2.3","title":"Lock and rebuild","summary":"Lock the dependencies and rebuild the environment from nothing in a fresh folder, then show that the report there matches byte for byte.","minutes":25,"day":2,"unit":"Day 2","session":3,"deck":"../slides/day2.html#lab-2-3","prev":"D2_2_merge_conflict.html","next":"D2_4_leaks_history.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

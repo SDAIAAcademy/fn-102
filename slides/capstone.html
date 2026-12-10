@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="foundations">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone · Capstone: a reproducible repository and its defence · Command Line, Git and Reproducible Projects</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="capstone.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Command Line, Git and Reproducible Projects" data-track="foundations" data-day="Capstone">
+<section class="slide title" id="title" data-auto="title" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Command Line, Git and Reproducible Projects</div>
+  <h1>Capstone: a reproducible repository and its defence</h1>
+  <p class="lead mt">Capstone: Peer reproduction in the morning, a ten-minute defence with an undo and a conflict in the afternoon</p>
+  <div class="meta"><span class="track">Data &amp; AI Foundations Track</span><span>3 teaching days + capstone day</span><span>4 min talk and demo · 6 min Q&amp;A</span><span>FN-102</span></div>
+  <aside class="notes">Today is theirs: keep your own talking to the opening and the closing. Before anyone arrives, check that every repository link was received, that the pairs for the peer reproduction are set, and that the sandboxed terminal for the supervised check works.</aside>
+</section>
+
+<section class="slide" id="agenda" data-label="Agenda" data-n="2">
+  <div class="kicker">Capstone</div>
+  <h2>How the capstone day runs</h2>
+  <div class="agenda">
+    <div class="item now"><div><b>Supervised check, AI off</b><small>shell and version-control tasks in a sandboxed terminal, and a history graph to read</small></div></div>
+    <div class="item"><div><b>Peer reproduction</b><small>rebuild a classmate's repository from its README, file issues, one round of fixes, reproduce again</small></div></div>
+    <div class="item"><div><b>Defences</b><small>ten minutes each: four on the repository, six of live tasks the assessor chooses</small></div></div>
+    <div class="item"><div><b>Review and closing</b><small>what the repositories showed, the follow-up task, what next</small></div></div>
+  </div>
+  <aside class="notes">The order of the first two can be swapped to suit the room, but run the supervised check before anyone opens an assistant. The defences need the reproduction results, so they come last.</aside>
+</section>
+
+<section class="slide" id="assessment" data-label="Assessment" data-n="3">
+  <div class="kicker">How the course is assessed</div>
+  <h2>Three parts, and a reproduction that must succeed</h2>
+  <div class="cols cols-3">
+    <div class="card c-navy"><h4>Supervised check · 30%</h4><p class="small mb0">AI off. Shell and version-control tasks, and a history graph to read.</p></div>
+    <div class="card c-teal"><h4>Capstone repository · 50%</h4><p class="small mb0">Scored on the rubric of the next slide.</p></div>
+    <div class="card c-coral"><h4>Live defence · 20%</h4><p class="small mb0">An undo and a conflict, on request, in your own terminal.</p></div>
+  </div>
+  <div class="callout warn mt"><b>To pass:</b> 70% overall, at least 60% on the supervised check, and a peer reproduction that succeeds after at most one round of fixes.</div>
+  <aside class="notes">Say the three passing conditions slowly: a high total does not pass without a reproduction that succeeds. Authenticity: the commit and review history is read, the peer reproduction is logged in the issues, and the defence uses commands the assessor chooses.</aside>
+</section>
+
+<section class="slide" id="rubric" data-label="The rubric" data-n="4">
+  <div class="kicker">How the repository is scored</div>
+  <h2>The repository rubric</h2>
+  <div class="bars">
+    <div class="row"><span>Peer reproduction</span><div class="bar c-teal" style="--w:100%"></div><span class="val">30</span></div>
+    <div class="row"><span>History and review</span><div class="bar c-cyan" style="--w:67%"></div><span class="val">20</span></div>
+    <div class="row"><span>Tests and continuous integration</span><div class="bar c-coral" style="--w:83%"></div><span class="val">25</span></div>
+    <div class="row"><span>README with measured results</span><div class="bar c-purple" style="--w:83%"></div><span class="val">25</span></div>
+  </div>
+  <div class="callout tip mt"><b>Full marks look like:</b> a stranger's clean clone passes <code>uv sync --locked</code> and the tests, and prints the README's table.</div>
+  <aside class="notes">One example per criterion. Reproduction: the peer's log shows every step passing, at most after one round of fixes. History: small commits with clear subjects and a merged pull request whose comments were answered. Tests and CI: an empty-input test, green on main, red on a seeded defect. README: rebuild steps and a results table with its command.</aside>
+</section>
+
+<section class="slide" id="peer-reproduction" data-label="Peer reproduction" data-n="5">
+  <div class="kicker">Morning · as in Lab 3.4</div>
+  <h2>Rebuild a classmate's repository from its README alone</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · Clone</b>into an empty folder</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>2 · Follow</b>each step literally, and log it</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>3 · File</b>one issue per failed step</div>
+    <div class="arrow">→</div>
+    <div class="step c-navy"><b>4 · Reproduce again</b>after one round of fixes</div>
+  </div>
+  <div class="callout note mt"><b>Record the result</b> in a closing issue: the commit you reproduced, each step, passed or failed.</div>
+  <aside class="notes">Pairs are set in advance so nobody reproduces their own work or a team-mate's from Day 2. The owner fixes only what the issues name, in commits the history will show. Give a fixed time for the round of fixes, then the second reproduction.</aside>
+</section>
+
+<section class="slide" id="defence-format" data-label="Defence" data-n="6">
+  <div class="kicker">Afternoon · ten minutes each</div>
+  <h2>Four minutes on your repository, six of live tasks</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Talk · 4 minutes</h4><p class="small mb0">The project, the pipeline's last runs, the results table and the command that made it, one review you answered.</p></div>
+    <div class="card c-coral"><h4>Live · 6 minutes</h4><p class="small mb0">Tasks the assessor chooses, in your terminal. For example: undo the commit before last without rewriting history; merge this branch and keep both changes.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Assistants are allowed in the capstone,</b> but every step of the defence is yours, live, and you explain it as you go.</div>
+  <aside class="notes">Prepare each assessor's tasks per repository before the defence: a commit to revert and a branch that conflicts with main on one file. Score the live part on safe choices (revert, not reset, on a shared branch; both sides kept) and on reading Git's messages aloud.</aside>
+</section>
+
+<section class="slide order" id="running-order" data-label="Running order" data-n="7">
+  <div class="kicker">Running order</div>
+  <h2>Who reproduces whom, and who defends when</h2>
+  <table class="t small">
+    <tr><th>#</th><th>Presenter</th><th>Reproduced by</th></tr>
+    <tr><td>1</td><td><input placeholder="name"></td><td><input placeholder="name"></td></tr>
+    <tr><td>2</td><td><input placeholder="name"></td><td><input placeholder="name"></td></tr>
+    <tr><td>3</td><td><input placeholder="name"></td><td><input placeholder="name"></td></tr>
+    <tr><td>4</td><td><input placeholder="name"></td><td><input placeholder="name"></td></tr>
+    <tr><td>5</td><td><input placeholder="name"></td><td><input placeholder="name"></td></tr>
+    <tr><td>6</td><td><input placeholder="name"></td><td><input placeholder="name"></td></tr>
+    <tr><td>7</td><td><input placeholder="name"></td><td><input placeholder="name"></td></tr>
+    <tr><td>8</td><td><input placeholder="name"></td><td><input placeholder="name"></td></tr>
+  </table>
+  <aside class="notes">Type the names in at the start; the fields can be edited live and are not saved, so keep the list in your notes too.</aside>
+</section>
+
+<section class="slide dark" id="final-prep" data-label="Before the first defence" data-n="8">
+  <div class="kicker">Before the first defence</div>
+  <h1>Final prep · 20 minutes</h1>
+  <div class="timer" data-minutes="20"></div>
+  <p class="lead">Close the issues you fixed, check the last pipeline run is green, rehearse an undo and a conflict once.</p>
+  <aside class="notes">Press T to start the timer. Breaks are not slides: press B when the room needs one.</aside>
+</section>
+
+<section class="slide dark presenting" id="now-presenting" data-label="Now presenting" data-n="9">
+  <div class="kicker center">Now defending</div>
+  <div class="center"><input placeholder="Presenter · repository"></div>
+  <div class="timers mt">
+    <div><h3>Talk</h3><div class="timer" data-minutes="4"></div></div>
+    <div><h3>Live tasks</h3><div class="timer" data-minutes="6"></div></div>
+  </div>
+  <aside class="notes">Type the presenter's name and press T to start the talk timer; start the second when the live tasks begin. Reuse this slide for every presenter.</aside>
+</section>
+
+<section class="slide" id="review" data-label="Trainer review" data-n="10">
+  <div class="kicker">Trainer review</div>
+  <h2>What the repositories showed</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Strongest patterns</h4><p class="small mb0">What several repositories got right.</p></div>
+    <div class="card c-coral"><h4>Common failures</h4><p class="small mb0">The README steps that failed most often in reproduction.</p></div>
+    <div class="card c-purple"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
+  </div>
+  <aside class="notes">Fill these in from the reproduction issues and your scoring notes during the last break. Name repositories for strengths; keep failures anonymous. Expect the stale lock and the command that only works on the author's machine to lead the failures, as in Lab 3.4.</aside>
+</section>
+
+<section class="slide" id="what-next" data-label="After the course" data-n="11">
+  <div class="kicker">After the course</div>
+  <h2>Keep going</h2>
+  <ul class="bullets">
+    <li><b>Follow-up task, within two weeks:</b> close every issue your peer filed, and ask a second person to reproduce your repository from a clean clone; record the result in an issue</li>
+    <li><b>Your repository stays yours:</b> keep the pipeline green and the README's table checked</li>
+    <li><b>Next Academy courses:</b> AE-204 Software Engineering with Coding Agents, AE-205 Deploying AI Services, AE-203 Building Applications on Language Models, AE-306 Modern Data Engineering, DS-311 Data Quality, Labelling and Pipelines for Analysis; each lists this course among its prerequisites</li>
+  </ul>
+  <aside class="notes">The follow-up task is tracked: say who checks it and when. The five next courses list FN-102 as a prerequisite in the catalog; point each participant to the one that fits their work.</aside>
+</section>
+
+<section class="slide dark" id="thanks" data-label="Thank you" data-n="12">
+  <div class="kicker">SDAIA Academy</div>
+  <h1>Thank you</h1>
+  <p class="lead">Command Line, Git and Reproducible Projects</p>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T16:50:43Z","version":"2027.1.0","commit":"1e981af"},"course":{"id":"fn-102","code":"FN-102","title":"Command Line, Git and Reproducible Projects","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-102/","repo":"SDAIAAcademy/fn-102","home":"../index.html"},"deck":{"id":"capstone","kind":"capstone","day":4,"label":"Capstone","title":"Capstone: a reproducible repository and its defence","prev":"day3.html","next":null,"md":"capstone.md","alt":{}},"sessions":[],"slides":[{"id":"title","n":1,"title":"Capstone: a reproducible repository and its defence","kind":"title","session":0,"hash":"f055aa6b","md":"#### [capstone#title] Capstone: a reproducible repository and its defence\n\n*SDAIA Academy · Command Line, Git and Reproducible Projects*\n\nCapstone: Peer reproduction in the morning, a ten-minute defence with an undo and a conflict in the afternoon\n\nData & AI Foundations Track · 3 teaching days + capstone day · 4 min talk and demo · 6 min Q&A · FN-102","notes":"Today is theirs: keep your own talking to the opening and the closing. Before anyone arrives, check that every repository link was received, that the pairs for the peer reproduction are set, and that the sandboxed terminal for the supervised check works.","minutes":null,"lo":[]},{"id":"agenda","n":2,"title":"How the capstone day runs","kind":"content","session":0,"hash":"3a61f9bd","md":"#### [capstone#agenda] How the capstone day runs\n\n*Capstone*\n\n- **Supervised check, AI off**: shell and version-control tasks in a sandboxed terminal, and a history graph to read\n- **Peer reproduction**: rebuild a classmate's repository from its README, file issues, one round of fixes, reproduce again\n- **Defences**: ten minutes each: four on the repository, six of live tasks the assessor chooses\n- **Review and closing**: what the repositories showed, the follow-up task, what next","notes":"The order of the first two can be swapped to suit the room, but run the supervised check before anyone opens an assistant. The defences need the reproduction results, so they come last.","minutes":null,"lo":[]},{"id":"assessment","n":3,"title":"Three parts, and a reproduction that must succeed","kind":"content","session":0,"hash":"c3a8067e","md":"#### [capstone#assessment] Three parts, and a reproduction that must succeed\n\n*How the course is assessed*\n\n- **Supervised check · 30%.** AI off. Shell and version-control tasks, and a history graph to read.\n- **Capstone repository · 50%.** Scored on the rubric of the next slide.\n- **Live defence · 20%.** An undo and a conflict, on request, in your own terminal.\n\n> **To pass:** 70% overall, at least 60% on the supervised check, and a peer reproduction that succeeds after at most one round of fixes.","notes":"Say the three passing conditions slowly: a high total does not pass without a reproduction that succeeds. Authenticity: the commit and review history is read, the peer reproduction is logged in the issues, and the defence uses commands the assessor chooses.","minutes":null,"lo":[]},{"id":"rubric","n":4,"title":"The repository rubric","kind":"content","session":0,"hash":"81bd20f7","md":"#### [capstone#rubric] The repository rubric\n\n*How the repository is scored*\n\n| Item | Value |\n| --- | --- |\n| Peer reproduction | 30 |\n| History and review | 20 |\n| Tests and continuous integration | 25 |\n| README with measured results | 25 |\n\n> **Full marks look like:** a stranger's clean clone passes `uv sync --locked` and the tests, and prints the README's table.","notes":"One example per criterion. Reproduction: the peer's log shows every step passing, at most after one round of fixes. History: small commits with clear subjects and a merged pull request whose comments were answered. Tests and CI: an empty-input test, green on main, red on a seeded defect. README: rebuild steps and a results table with its command.","minutes":null,"lo":[]},{"id":"peer-reproduction","n":5,"title":"Rebuild a classmate's repository from its README alone","kind":"content","session":0,"hash":"920e509c","md":"#### [capstone#peer-reproduction] Rebuild a classmate's repository from its README alone\n\n*Morning · as in Lab 3.4*\n\n1. **1 · Clone** into an empty folder\n2. **2 · Follow** each step literally, and log it\n3. **3 · File** one issue per failed step\n4. **4 · Reproduce again** after one round of fixes\n\n> **Record the result** in a closing issue: the commit you reproduced, each step, passed or failed.","notes":"Pairs are set in advance so nobody reproduces their own work or a team-mate's from Day 2. The owner fixes only what the issues name, in commits the history will show. Give a fixed time for the round of fixes, then the second reproduction.","minutes":null,"lo":[]},{"id":"defence-format","n":6,"title":"Four minutes on your repository, six of live tasks","kind":"content","session":0,"hash":"1342e5ba","md":"#### [capstone#defence-format] Four minutes on your repository, six of live tasks\n\n*Afternoon · ten minutes each*\n\n- **Talk · 4 minutes.** The project, the pipeline's last runs, the results table and the command that made it, one review you answered.\n- **Live · 6 minutes.** Tasks the assessor chooses, in your terminal. For example: undo the commit before last without rewriting history; merge this branch and keep both changes.\n\n> **Assistants are allowed in the capstone,** but every step of the defence is yours, live, and you explain it as you go.","notes":"Prepare each assessor's tasks per repository before the defence: a commit to revert and a branch that conflicts with main on one file. Score the live part on safe choices (revert, not reset, on a shared branch; both sides kept) and on reading Git's messages aloud.","minutes":null,"lo":[]},{"id":"running-order","n":7,"title":"Who reproduces whom, and who defends when","kind":"order","session":0,"hash":"6a67d294","md":"#### [capstone#running-order] Who reproduces whom, and who defends when\n\n*Running order*\n\n| # | Presenter | Reproduced by |\n| --- | --- | --- |\n| 1 |  |  |\n| 2 |  |  |\n| 3 |  |  |\n| 4 |  |  |\n| 5 |  |  |\n| 6 |  |  |\n| 7 |  |  |\n| 8 |  |  |","notes":"Type the names in at the start; the fields can be edited live and are not saved, so keep the list in your notes too.","minutes":null,"lo":[]},{"id":"final-prep","n":8,"title":"Final prep · 20 minutes","kind":"content","session":0,"hash":"fcc38134","md":"#### [capstone#final-prep] Final prep · 20 minutes\n\n*Before the first defence*\n\nClose the issues you fixed, check the last pipeline run is green, rehearse an undo and a conflict once.","notes":"Press T to start the timer. Breaks are not slides: press B when the room needs one.","minutes":null,"lo":[]},{"id":"now-presenting","n":9,"title":"Talk","kind":"presenting","session":0,"hash":"f78450a5","md":"#### [capstone#now-presenting] Talk\n\n*Now defending*\n\n##### Live tasks","notes":"Type the presenter's name and press T to start the talk timer; start the second when the live tasks begin. Reuse this slide for every presenter.","minutes":null,"lo":[]},{"id":"review","n":10,"title":"What the repositories showed","kind":"content","session":0,"hash":"43a13a1d","md":"#### [capstone#review] What the repositories showed\n\n*Trainer review*\n\n- **Strongest patterns.** What several repositories got right.\n- **Common failures.** The README steps that failed most often in reproduction.\n- **One surprise.** Something nobody expected.","notes":"Fill these in from the reproduction issues and your scoring notes during the last break. Name repositories for strengths; keep failures anonymous. Expect the stale lock and the command that only works on the author's machine to lead the failures, as in Lab 3.4.","minutes":null,"lo":[]},{"id":"what-next","n":11,"title":"Keep going","kind":"content","session":0,"hash":"21458d50","md":"#### [capstone#what-next] Keep going\n\n*After the course*\n\n- **Follow-up task, within two weeks:** close every issue your peer filed, and ask a second person to reproduce your repository from a clean clone; record the result in an issue\n- **Your repository stays yours:** keep the pipeline green and the README's table checked\n- **Next Academy courses:** AE-204 Software Engineering with Coding Agents, AE-205 Deploying AI Services, AE-203 Building Applications on Language Models, AE-306 Modern Data Engineering, DS-311 Data Quality, Labelling and Pipelines for Analysis; each lists this course among its prerequisites","notes":"The follow-up task is tracked: say who checks it and when. The five next courses list FN-102 as a prerequisite in the catalog; point each participant to the one that fits their work.","minutes":null,"lo":[]},{"id":"thanks","n":12,"title":"Thank you","kind":"content","session":0,"hash":"09c7fc26","md":"#### [capstone#thanks] Thank you\n\n*SDAIA Academy*\n\nCommand Line, Git and Reproducible Projects","notes":"","minutes":null,"lo":[]}],"activities":[],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"capstone.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

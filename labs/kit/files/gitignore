@@ -1,0 +1,11 @@
+# outputs: rebuilt by the report, never edited by hand
+output/
+# exports of borrower records: personal data, never in a repository
+exports/
+# secrets: the real values live in .env, which is never committed
+.env
+# Python caches and environments
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/

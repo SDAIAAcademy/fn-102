@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="lab" data-track="foundations">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1.2 · One pipeline per question · Command Line, Git and Reproducible Projects</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="D1_2_loan_pipelines.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo"></div><nav><a href="../index.html">Course page</a><a href="../slides/day1.html#lab-1-2">Back to the slides</a></nav></div>
+<span class="tag">Lab 1.2</span>
+<h1>One pipeline per question</h1>
+<p>Count loans per branch and month from raw logs, one pipeline per question, and save the five pipelines as a script whose outputs match the reference counts.</p>
+<div class="meta"><span>25 minutes</span><span>Day 1</span><span>Session 2: Pipelines over text</span></div>
+</div>
+</header>
+<main class="wrap">
+<article class="lab" data-lab="1.2">
+  <div class="box goal">
+    <h3>Goal</h3>
+    <p>Answer five questions the head of branch services asks every month from the raw branch logs, each with one pipeline of small commands and no program, and save the five as a script whose outputs match the reference counts.</p>
+  </div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>The workspace; this lab starts from the tag <code>start/1.2</code>: three months of logs in <code>data/raw</code></li>
+    <li><code>grep</code>, <code>cut</code>, <code>sort</code>, <code>uniq</code>, <code>tr</code>, <code>wc</code>, <code>awk</code> (all in Git Bash)</li>
+    <li>AI policy: tutor. Ask what a flag does; build the pipelines yourself</li>
+  </ul>
+
+  <div class="step">
+    <h3>Look at the logs with head, wc and grep <span class="min">4 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run lab.py start 1.2
+cd 1.2/loan-logs
+head -n 5 data/raw/loans-2026-10.log
+wc -l data/raw/*.log
+grep -v '^20' data/raw/*.log | head</code></pre>
+    <p>One event per line: <code>date|branch|event|item|member|due</code>. The last command shows the lines that do not start with a date. What are they?</p>
+  </div>
+
+  <div class="step">
+    <h3>Question 1: loans in October <span class="min">3 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">grep -c '|LOAN|' data/raw/loans-2026-10.log</code></pre>
+    <p>Why <code>'|LOAN|'</code> with the bars, and why in single quotes?</p>
+  </div>
+
+  <div class="step">
+    <h3>Question 2: loans per month <span class="min">5 min</span></h3>
+    <p>Build it one command at a time and look at the output after each <code>|</code>:</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">grep -h '|LOAN|' data/raw/*.log | head -n 3
+grep -h '|LOAN|' data/raw/*.log | cut -c1-7 | head -n 3
+grep -h '|LOAN|' data/raw/*.log | cut -c1-7 | sort | uniq -c</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Question 3: loans per month and branch, with lower-case codes handled <span class="min">5 min</span></h3>
+    <p>Keep the first two fields, cut the day out of the date, then count. Run it once without <code>tr</code> and look at BR04.</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">grep -h '|LOAN|' data/raw/*.log | cut -d'|' -f1,2 | cut -c1-7,11- | tr 'a-z' 'A-Z' | sort | uniq -c</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Questions 4 and 5: the busiest branch-month, and malformed lines <span class="min">5 min</span></h3>
+    <p>Question 4: add <code>sort -rn | head -n 1</code> to question 3. Question 5: how many lines are neither the header, nor a comment, nor six fields?</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">grep -h -v -E '^(#|date[|])' data/raw/*.log | awk -F'|' 'NF != 6' | wc -l</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Save the five as counts.sh and check its exit code <span class="min">3 min</span></h3>
+    <p>Put an <code>echo</code> with the question before each pipeline, in a file <code>counts.sh</code>, then:</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">bash counts.sh > counts.txt
+echo $?
+uv run ../../lab.py check 1.2</code></pre>
+  </div>
+
+  <div class="step stretch">
+    <h3>✱ Stretch</h3>
+    <p>Make <code>counts.sh</code> end with exit code 1 when any log holds a malformed line, so that a monthly job stops before a wrong report goes out. <code>grep -q</code> and <code>exit</code> are enough.</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <ol class="checks">
+    <li>What does <code>uniq -c</code> print if you leave out the <code>sort</code> before it, and why?</li>
+    <li>Which question would have been wrong if you had forgotten <code>tr</code>?</li>
+    <li>Your script starts with <code>set -e</code> and one <code>grep -c</code> finds nothing. What happens?</li>
+  </ol>
+
+  <details class="instructor">
+    <summary>For the trainer</summary>
+    <p>Reference: 640 October loans; 613, 567, 640 per month; 17 branch-month rows (BR05 has none in September); busiest <code>158 2026-09|BR01</code>; 2 malformed lines (a seven-field return in August, a truncated loan in October). Without <code>sort</code>, <code>uniq -c</code> on the October branch column prints 178 rows, not six. Without <code>tr</code>, August and September show BR04 twice.</p>
+    <p>Common errors: <code>grep LOAN</code> without the bars also matches nothing else here but would match an item called LOAN; double quotes around the pattern work but single quotes are the habit to keep; <code>uniq</code> before <code>sort</code>; <code>cut -c1-7</code> on the whole line before filtering. <code>set -e</code> with a <code>grep -c</code> that finds nothing stops the script, because grep exits with 1. Solution: <code>labs/solutions/S1_2.sh</code>, reference script <code>labs/solutions/files/counts.sh</code>.</p>
+  </details>
+</article>
+<nav class="pager"><a href="D1_1_three_faults.html" rel="prev">← Previous lab</a><a href="D1_3_first_commits.html" rel="next">Next lab →</a></nav>
+</main>
+<footer><div class="wrap">SDAIA Academy · Data &amp; AI Foundations Track · Command Line, Git and Reproducible Projects<br><span class="muted">Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 1e981af</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T16:50:43Z","version":"2027.1.0","commit":"1e981af"},"course":{"id":"fn-102","code":"FN-102","title":"Command Line, Git and Reproducible Projects","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-102/","repo":"SDAIAAcademy/fn-102","home":"../index.html"},"lab":{"id":"1.2","title":"One pipeline per question","summary":"Count loans per branch and month from raw logs, one pipeline per question, and save the five pipelines as a script whose outputs match the reference counts.","minutes":25,"day":1,"unit":"Day 1","session":2,"deck":"../slides/day1.html#lab-1-2","prev":"D1_1_three_faults.html","next":"D1_3_first_commits.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

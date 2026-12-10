@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="foundations">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3 · Test, automate, report · Command Line, Git and Reproducible Projects</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="day3.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Command Line, Git and Reproducible Projects" data-track="foundations" data-day="Day 3">
+<!-- ======================= OPENING ======================= -->
+<section class="slide title" id="title" data-auto="title" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Command Line, Git and Reproducible Projects</div>
+  <h1>Test, automate, report</h1>
+  <p class="lead mt">Day 3: Tests, a pipeline on every push, a README of measured results and a reproduction</p>
+  <div class="meta"><span class="track">Data &amp; AI Foundations Track</span><span>3 teaching days + capstone day</span><span>4 sessions · 4 labs</span><span>FN-102</span></div>
+  <aside class="notes"><p>Last teaching day. The report now has a history, a review, a lock and a clean past; today a machine checks it on every push and the README proves its numbers. The day ends with the capstone kickoff, so keep the last session on time.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda" data-label="Agenda" data-n="2">
+  <div class="kicker">Today</div>
+  <h2>Test, automate, report</h2>
+  <div class="agenda"><div class="item"><div><b>Session 1 · Tests for calculations</b><small>Unit tests for the rate functions with small synthetic records, including the empty month that crashes the report</small></div></div><div class="item"><div><b>Session 2 · Continuous integration</b><small>A pipeline that installs from the lock file and runs the tests on every push, green on main and red on a defect</small></div></div><div class="item"><div><b>Session 3 · A README that reports results</b><small>Rebuild steps a stranger can follow, a results table produced by one command, a change log and a tagged release</small></div></div><div class="item"><div><b>Session 4 · Reproduction from a README</b><small>Following a README literally on a clean workspace, and filing issues another person can act on; the capstone brief</small></div></div></div>
+</section>
+
+<section class="slide" id="review-day2" data-lo="LO5" data-n="3">
+  <div class="kicker">Review of Day 2</div>
+  <h2>The lock and pyproject.toml disagree</h2>
+  <div class="quiz" data-type="single" data-lo="LO5" data-id="review-day2-q1">
+    <p class="lead">The systems administrator added a package to <code>pyproject.toml</code>, committed, and forgot <code>uv lock</code>. The analyst runs <code>uv sync --locked</code> on a fresh clone. What happens?</p>
+    <div class="opts">
+      <div class="opt" data-why="Believes --locked updates the lock: it refuses to" data-k="A">uv updates the lock and installs the new package</div>
+      <div class="opt" data-why="Believes the lock wins silently: that is --frozen, without the check" data-k="B">uv installs the old lock and ignores the new package</div>
+      <div class="opt" data-ok data-k="C">uv stops with an error: the lock needs to be updated</div>
+      <div class="opt" data-why="Believes uv falls back to pip: it never reads requirements files on its own" data-k="D">uv falls back to requirements.txt</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> <code>--locked</code> checks that the lock still matches the declared dependencies and refuses to go on when it does not. Today's pipeline uses exactly that.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. This is also step 2 of Lab 3.4, where the systems administrator's visits report has exactly this fault.</p></aside>
+</section>
+
+<!-- ======================= SESSION 1 ======================= -->
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-n="4">
+  <div class="kicker">Session 1</div>
+  <h1>Tests for calculations</h1>
+  <ul class="bullets outcomes"><li>Write unit tests that state an expected value</li><li>Build small synthetic test data by hand</li><li>Turn an edge case into a failing test before fixing it</li></ul>
+  <div class="sess-no">01</div>
+</section>
+
+<section class="slide" data-label="Why tests" id="why-tests" data-lo="LO6" data-n="5" data-session="1">
+  <div class="kicker">What Day 1's bug would have needed</div>
+  <h2>A test states one expected value, so a machine notices when it changes</h2>
+  <pre class="code s" data-file="tests/test_metrics.py"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">test_renewal_rate_is_renewals_per_loan</span>():
+    events = [ev(<span class="hljs-string">&quot;LOAN&quot;</span>, item=<span class="hljs-string">f&quot;IT-<span class="hljs-subst">{i}</span>&quot;</span>) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">4</span>)] + [ev(<span class="hljs-string">&quot;RENEW&quot;</span>)]
+    <span class="hljs-keyword">assert</span> metrics.renewal_rate(events, <span class="hljs-string">&quot;BR01&quot;</span>) == <span class="hljs-number">0.25</span></code></pre>
+  <div class="cols cols-2 gap-s mt-s">
+    <div class="card c-coral flat"><h4>On commit b99f2d3</h4><p class="small mb0">Renewals over all events: 1 of 5, so 0.2. The test fails.</p></div>
+    <div class="card c-teal flat"><h4>After the revert</h4><p class="small mb0">1 renewal over 4 loans: 0.25. The test passes.</p></div>
+  </div>
+  <aside class="notes"><p>The test is from the reference test file of Lab 3.1. FN-101 introduced tests; here the point is what to test in a report: the calculations, on data small enough that you know the answer before running it. The head of branch services caught 9.5% from memory on Day 1; next time a test does.</p></aside>
+</section>
+
+<section class="slide" data-label="Small data" id="small-synthetic-data" data-lo="LO6" data-n="6" data-session="1">
+  <div class="kicker">Test data you can check by eye</div>
+  <h2>Build each test's records by hand, a handful at a time</h2>
+  <pre class="code s" data-file="tests/test_metrics.py"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">ev</span>(<span class="hljs-params">kind, day=<span class="hljs-string">&quot;2026-10-05&quot;</span>, due=<span class="hljs-string">&quot;2026-10-26&quot;</span>, branch=<span class="hljs-string">&quot;BR01&quot;</span>, member=<span class="hljs-string">&quot;M-1&quot;</span>, item=<span class="hljs-string">&quot;IT-1&quot;</span></span>):
+    <span class="hljs-keyword">return</span> Event(date.fromisoformat(day), branch, kind, item, member, date.fromisoformat(due))
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_overdue_rate_counts_returns_after_the_due_date</span>():
+    events = [ev(<span class="hljs-string">&quot;RETURN&quot;</span>, day=<span class="hljs-string">&quot;2026-10-20&quot;</span>), ev(<span class="hljs-string">&quot;RETURN&quot;</span>, day=<span class="hljs-string">&quot;2026-10-28&quot;</span>, item=<span class="hljs-string">&quot;IT-2&quot;</span>)]
+    <span class="hljs-keyword">assert</span> metrics.overdue_rate(events, <span class="hljs-string">&quot;BR01&quot;</span>) == <span class="hljs-number">0.5</span></code></pre>
+  <div class="cols cols-3 gap-s mt-s">
+    <div class="card c-teal flat"><h4>Fast</h4><p class="small mb0">The 9 cases run in a few hundredths of a second.</p></div>
+    <div class="card c-cyan flat"><h4>Obvious</h4><p class="small mb0">One late of two: 0.5, no calculator needed.</p></div>
+    <div class="card c-coral flat"><h4>Safe</h4><p class="small mb0">No real member, no file to keep private.</p></div>
+  </div>
+  <aside class="notes"><p>The helper ev gives every field a default so each test writes only what matters to it. In the course's run, 9 passed in 0.03 seconds. Tests over the real logs have their place (the stretch), but they are slow, hide the edge cases among thousands of ordinary rows, and can contain personal data.</p></aside>
+</section>
+
+<section class="slide" data-label="Edge cases" id="edge-cases" data-lo="LO6" data-n="7" data-session="1">
+  <div class="kicker">Where calculations break</div>
+  <h2>Test the edges: empty, one, the boundary, and the impossible</h2>
+  <table class="t">
+    <tr><th>Edge</th><th>In the loans report</th><th>Expected</th></tr>
+    <tr class="hl"><td>Empty</td><td>BR05 in September: no events at all</td><td>no rate: None, shown as n/a</td></tr>
+    <tr><td>The boundary</td><td>a return on the due day</td><td>on time, not overdue</td></tr>
+    <tr><td>One</td><td>one loan, one member</td><td>1.00 loans per member</td></tr>
+    <tr><td>Impossible</td><td>a renewal with no loan that month</td><td>a rate above 100%: decide and test it</td></tr>
+  </table>
+  <aside class="notes"><p>The first two rows are tested in Lab 3.1; the boundary is exactly what Lab 3.2's seeded defect breaks. The last row is a question for the room: a renewal of an item lent last month is real, so the renewal rate can exceed 100% for a branch; the head of branch services must decide what she wants, and a test records the decision.</p></aside>
+</section>
+
+<section class="slide" data-label="Empty month" id="empty-month-crash" data-lo="LO6" data-n="8" data-session="1">
+  <div class="kicker">The September report, before Lab 3.1</div>
+  <h2>A branch with no loans stops the whole report</h2>
+  <pre class="code s" data-file="terminal"><code class="language-bash">$ bash scripts/run_report.sh 2026-09
+  File <span class="hljs-string">&quot;loans/metrics.py&quot;</span>, <span class="hljs-keyword">in</span> renewal_rate
+    <span class="hljs-built_in">return</span> renewals / lent
+ZeroDivisionError: division by zero</code></pre>
+  <div class="flow mt-s">
+    <div class="step c-coral"><b>1 · A failing test</b><code>renewal_rate([], "BR05") is None</code></div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>2 · The fix</b>return None when nothing was lent</div>
+    <div class="arrow">→</div>
+    <div class="step c-navy"><b>3 · Green</b>September runs; BR05 shows n/a</div>
+  </div>
+  <aside class="notes"><p>The traceback is shortened. Order matters: write the test first and watch it fail, so you know it can fail. The lab's check runs the participant's tests against the old code and expects a failure. In the course's run, 2 of 9 cases failed before the fix, 9 of 9 passed after.</p></aside>
+</section>
+
+<section class="slide" data-label="Parametrize" id="parametrize" data-lo="LO6" data-n="9" data-session="1">
+  <div class="kicker">One test, several cases</div>
+  <h2>parametrize runs the same test over a table of inputs and answers</h2>
+  <pre class="code s" data-file="tests/test_metrics.py"><code class="language-python"><span class="hljs-meta">@pytest.mark.parametrize(<span class="hljs-params"><span class="hljs-string">&quot;lent, borrowers, expected&quot;</span>, [(<span class="hljs-params"><span class="hljs-number">4</span>, <span class="hljs-number">2</span>, <span class="hljs-number">2.0</span></span>), (<span class="hljs-params"><span class="hljs-number">3</span>, <span class="hljs-number">3</span>, <span class="hljs-number">1.0</span></span>), (<span class="hljs-params"><span class="hljs-number">5</span>, <span class="hljs-number">2</span>, <span class="hljs-number">2.5</span></span>)]</span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">test_loans_per_member</span>(<span class="hljs-params">lent, borrowers, expected</span>):
+    events = [ev(<span class="hljs-string">&quot;LOAN&quot;</span>, item=<span class="hljs-string">f&quot;IT-<span class="hljs-subst">{i}</span>&quot;</span>, member=<span class="hljs-string">f&quot;M-<span class="hljs-subst">{i % borrowers}</span>&quot;</span>) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(lent)]
+    <span class="hljs-keyword">assert</span> metrics.loans_per_member(events, <span class="hljs-string">&quot;BR01&quot;</span>) == expected</code></pre>
+  <p class="small mt-s">pytest reports each row as its own case: <code>test_loans_per_member[4-2-2.0]</code>. A failing row names itself.</p>
+  <aside class="notes"><p>Each tuple is a row of a table a colleague can read and extend. unittest, the standard library's runner, has subTest for the same job; the course uses pytest as its example of the test-runner slot.</p></aside>
+</section>
+
+<section class="slide" data-label="Running tests" id="running-pytest" data-lo="LO6" data-n="10" data-session="1">
+  <div class="kicker">Reading pytest's answer</div>
+  <h2>The exit code is the verdict; the summary line says why</h2>
+  <table class="t small">
+    <tr><th>You see</th><th>Exit code</th><th>Means</th></tr>
+    <tr><td><code>9 passed</code></td><td>0</td><td>every case passed</td></tr>
+    <tr><td><code>2 failed, 7 passed</code></td><td>1</td><td>read each FAILED line: test name and error</td></tr>
+    <tr><td><code>no tests ran</code></td><td>5</td><td>nothing was collected: wrong folder or file name</td></tr>
+  </table>
+  <pre class="code s mt-s" data-file="terminal"><code class="language-bash">uv run pytest -q                       <span class="hljs-comment"># short output</span>
+uv run pytest -q -k empty_month        <span class="hljs-comment"># only tests whose name matches</span>
+uv run pytest -x                       <span class="hljs-comment"># stop at the first failure</span></code></pre>
+  <aside class="notes"><p>The three lines are real outputs of the course's Lab 3.1 run: no tests ran (exit 5) on the empty file, 2 failed and 7 passed before the fix, 9 passed after. The exit code is what the pipeline reads in the next session.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-1" data-lo="LO6" data-n="11" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which test belongs in the unit tests?</h2>
+  <div class="quiz" data-type="single" data-lo="LO6" data-id="checkpoint-1-q1">
+    <p class="lead">You want a unit test that would catch the September crash. Which test is best?</p>
+    <div class="opts">
+      <div class="opt" data-why="Believes realistic data finds edges: the October log has no empty branch at all" data-k="A">Run the report on the October log and check it does not crash</div>
+      <div class="opt" data-why="Tests the screen, not the calculation: the crash happens before anything is printed" data-k="B">Compare the printed September table with a saved copy</div>
+      <div class="opt" data-why="Believes coverage of names proves behaviour: an existing function can still divide by zero" data-k="C">Check that renewal_rate exists in loans.metrics</div>
+      <div class="opt" data-ok data-k="D">Call renewal_rate with no events and expect None</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The edge is an empty month. A test that builds exactly that case, by hand, fails for the right reason and runs in a moment.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. If many pick A, ask which branch in October has no loans: none, so the test would pass and prove nothing about September.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-1" data-auto="lab" data-lab="3.1" data-label="Lab 3.1" data-n="12" data-session="1">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.1 · 25 min</div><h2>Tests for the rates</h2><p class="lead small">Write tests for the loan-rate functions on small synthetic records, including an empty month, and fix the crash the empty month exposes.</p><a class="nb" href="../labs/D3_1_rate_tests.html">D3_1_rate_tests.html</a></div><ul class="checklist"><li>Run pytest and read the empty test file <span class="min">3 min</span></li><li>Tests for the renewal and overdue rates <span class="min">7 min</span></li><li>One parametrized test over three cases <span class="min">5 min</span></li><li>The empty month: a failing test, then the fix <span class="min">7 min</span></li><li>Run everything and commit <span class="min">3 min</span></li><li class="stretch">✱ Stretch: Add a test that the report's October loan total equals the count of Lab 1.2</li></ul></div>
+  <aside class="notes"><p>Usual problems: comparing floats that are not exact (use numbers like 0.25 or pytest.approx); tests that call the report and parse its printed table; fixing renewal_rate but not two_places, so the report still crashes in its formatting. Expected: 9 passed, BR05 n/a in September. Early finishers: the stretch, and ask whether it is a unit test.</p></aside>
+</section>
+
+<!-- ======================= SESSION 2 ======================= -->
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-n="13">
+  <div class="kicker">Session 2</div>
+  <h1>Continuous integration</h1>
+  <ul class="bullets outcomes"><li>Read a workflow file: trigger, runner, steps</li><li>Write a pipeline that installs from the lock file and runs the tests</li><li>Read a failing run and find the failing test</li></ul>
+  <div class="sess-no">02</div>
+</section>
+
+<section class="slide" data-label="Continuous integration" id="what-ci-does" data-lo="LO6" data-n="14" data-session="2">
+  <div class="kicker">What continuous integration is</div>
+  <h2>On every push, a clean machine installs the project and runs the tests</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Push</b>or a pull request</div>
+    <div class="arrow">→</div>
+    <div class="step c-navy"><b>Runner</b>a fresh machine, a fresh clone</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Steps</b>install from the lock; run the tests</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Verdict</b>green or red, on the commit and the request</div>
+  </div>
+  <div class="callout tip mt"><b>Why a clean machine.</b> It has only what is committed, so "works on my laptop" stops being a defence.</div>
+  <aside class="notes"><p>Forgejo Actions, GitLab CI and GitHub Actions are the examples of the slot; the systems administrator runs a Forgejo runner at Sanabel. The idea is old and durable; the syntax is the perishable part. The red or green mark appears on the pull request from Day 2, which is how reviewers use it.</p></aside>
+</section>
+
+<section class="slide" data-label="Workflow file" id="workflow-file" data-lo="LO6 LO5" data-n="15" data-session="2">
+  <div class="kicker">The pipeline of Lab 3.2</div>
+  <h2>A workflow names the trigger, the machine and the steps</h2>
+  <pre class="code s" data-file=".github/workflows/tests.yml"><code class="language-yaml"><span class="hljs-attr">name:</span> <span class="hljs-string">tests</span>
+<span class="hljs-attr">on:</span>
+  <span class="hljs-attr">push:</span>
+  <span class="hljs-attr">pull_request:</span>
+<span class="hljs-attr">jobs:</span>
+  <span class="hljs-attr">test:</span>
+    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/checkout@v7</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">astral-sh/setup-uv@v10</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Install</span> <span class="hljs-string">exactly</span> <span class="hljs-string">what</span> <span class="hljs-string">the</span> <span class="hljs-string">lock</span> <span class="hljs-string">file</span> <span class="hljs-string">says</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">uv</span> <span class="hljs-string">sync</span> <span class="hljs-string">--locked</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Run</span> <span class="hljs-string">the</span> <span class="hljs-string">tests</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">uv</span> <span class="hljs-string">run</span> <span class="hljs-string">pytest</span></code></pre>
+  <aside class="notes"><p>Sources: uv docs, Using uv in GitHub Actions (it installs with uv sync --locked); Forgejo Actions overview (Forgejo reads .forgejo/workflows and falls back to .github/workflows). Versions checked on 15 November 2026: checkout v7.0.1, setup-uv v10.3.3. In production teams pin actions to a commit id, as uv's guide does.</p></aside>
+</section>
+
+<section class="slide" data-label="Locked install" id="ci-installs-from-lock" data-lo="LO5 LO6" data-n="16" data-session="2">
+  <div class="kicker">The one line that ties Day 2 to Day 3</div>
+  <h2>Install from the lock in CI, or you test a different environment</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>uv sync</h4><p class="small mb0">Relocks if <code>pyproject.toml</code> changed: CI tests versions nobody committed, and a stale lock goes unnoticed.</p></div>
+    <div class="card c-teal"><h4>uv sync --locked</h4><p class="small mb0">Installs exactly the committed lock, or stops: a forgotten <code>uv lock</code> turns the pipeline red.</p></div>
+  </div>
+  <div class="callout tip mt"><b>The same rule elsewhere.</b> Poetry: <code>poetry install</code> refuses a lock out of sync. pip-tools: <code>pip-sync requirements.txt</code>.</div>
+  <aside class="notes"><p>LO6's evidence is a passing pipeline, and LO5's is an identical install on a clean machine: the runner is that clean machine, every push. This is the checkpoint's misconception.</p></aside>
+</section>
+
+<section class="slide" data-label="Local runner" id="local-runner" data-lo="LO6" data-n="17" data-session="2">
+  <div class="kicker">Running the pipeline before you push</div>
+  <h2>The local runner does what the hosted one does, from a fresh clone</h2>
+  <pre class="code s" data-file="terminal"><code class="language-bash">$ uv run tools/ci_local.py
+<span class="hljs-built_in">local</span> run of .github/workflows/tests.yml on HEAD, 4 steps
+[1] uses actions/checkout@v7: stood <span class="hljs-keyword">in</span> <span class="hljs-keyword">for</span> by this machine (fresh <span class="hljs-built_in">clone</span>, uv on the path)
+[2] uses astral-sh/setup-uv@v10: stood <span class="hljs-keyword">in</span> <span class="hljs-keyword">for</span> by this machine (fresh <span class="hljs-built_in">clone</span>, uv on the path)
+[3] run: uv <span class="hljs-built_in">sync</span> --locked
+[4] run: uv run pytest
+PASS: every step succeeded</code></pre>
+  <aside class="notes"><p>Output of the course's run (the install lines are cut). tools/ci_local.py is about 120 lines of the course's own kit; tools such as act do the same for GitHub workflows with containers. With a class host, the hosted run is the real one: push and open the run's page.</p></aside>
+</section>
+
+<section class="slide" data-label="Red run" id="red-run" data-lo="LO6" data-n="18" data-session="2">
+  <div class="kicker">The membership officer's branch, seeded/overdue-boundary</div>
+  <h2>A red run names the step, the test and the line</h2>
+  <pre class="code s" data-file="git diff main -- loans/metrics.py"><code class="language-diff"><span class="hljs-deletion">-    return sum(1 for e in returns if e.day &gt; e.due) / len(returns)</span>
+<span class="hljs-addition">+    return sum(1 for e in returns if e.day &gt;= e.due) / len(returns)</span></code></pre>
+  <pre class="code s mt-s" data-file="the run"><code class="language-bash">[4] run: uv run pytest
+FAILED tests/test_metrics.py::test_return_on_the_due_day_is_on_time
+FAIL: step 4 exited with 1</code></pre>
+  <div class="callout warn mt"><b>Read before you rerun.</b> A red run is information. Rerunning until green hides a flaky test or a real bug.</div>
+  <aside class="notes"><p>From the course's Lab 3.2 run. One character: a return on the due day now counts as overdue. Without the boundary test of Lab 3.1 this would have passed CI. LO6 asks for exactly this pair: a passing pipeline and a failing run on a seeded defect.</p></aside>
+</section>
+
+<section class="slide" data-label="Pipelines live on branches" id="pipeline-on-the-branch" data-lo="LO6" data-n="19" data-session="2">
+  <div class="kicker">A surprise of the lab, explained</div>
+  <h2>The workflow file is code: a branch older than it has no pipeline</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>The branch starts</b>before tests.yml exists</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Local run</b>"no workflow file"</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>git merge main</b>the pipeline arrives</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Run again</b>red, for the right reason</div>
+  </div>
+  <div class="callout tip mt"><b>Hosts do the same.</b> A push runs the workflow file found in the pushed commit, so a branch older than the pipeline gets no run until main is merged into it.</div>
+  <aside class="notes"><p>The first local run on the seeded branch really does stop with "no workflow file in .forgejo/workflows or .github/workflows". It is a good moment to repeat Day 2: merge main into a feature branch to bring it up to date.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-2" data-lo="LO6" data-n="20" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>Green on the laptop, red in CI</h2>
+  <div class="quiz" data-type="single" data-lo="LO6" data-id="checkpoint-2-q1">
+    <p class="lead">The membership officer's tests pass on his laptop but the pipeline, which runs <code>uv sync --locked</code> and <code>uv run pytest</code>, is red at the install step. What is the most likely cause?</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="A">He added a package to pyproject.toml and did not commit an updated uv.lock</div>
+      <div class="opt" data-why="Blames the runner for a step it reports clearly: the install step failed, not the tests" data-k="B">The runner is slower than his laptop</div>
+      <div class="opt" data-why="Believes CI runs tests on old code: it runs the pushed commit" data-k="C">The pipeline tested an older commit</div>
+      <div class="opt" data-why="Thinks a red run means a failing test: the tests never ran" data-k="D">One of his tests is flaky</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> <code>--locked</code> stops when the lock does not match <code>pyproject.toml</code>. His laptop relocked silently; the runner refuses.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. Read the step number before the test names: an install failure and a test failure are different stories.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-2" data-auto="lab" data-lab="3.2" data-label="Lab 3.2" data-n="21" data-session="2">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.2 · 25 min</div><h2>A pipeline on every push</h2><p class="lead small">Add a pipeline that installs from the lock file and runs the tests on every push, run it on main and on a seeded defect, and read both results.</p><a class="nb" href="../labs/D3_2_ci_pipeline.html">D3_2_ci_pipeline.html</a></div><ul class="checklist"><li>Read a workflow file <span class="min">4 min</span></li><li>Write tests.yml: checkout, uv, sync from the lock, pytest <span class="min">7 min</span></li><li>Run it with the local runner <span class="min">4 min</span></li><li>Run it on the seeded defect and read the red run <span class="min">5 min</span></li><li>Push, and see the run on the hub <span class="min">5 min</span></li><li class="stretch">✱ Stretch: Push to the class host and compare the hosted run with the local one</li></ul></div>
+  <aside class="notes"><p>Usual problems: the folder named .github/workflow (singular); tabs in YAML; forgetting to commit the workflow before the local run (the runner clones, so it sees nothing); confusion on the seeded branch until main is merged in. With a class host, ask the cohort's runner label (Forgejo runners often use runs-on: docker). Expected: green on main, red at step 4 on the seeded branch.</p></aside>
+</section>
+
+<!-- ======================= SESSION 3 ======================= -->
+<section class="slide section" id="s3" data-auto="section" data-session="3" data-n="22">
+  <div class="kicker">Session 3</div>
+  <h1>A README that reports results</h1>
+  <ul class="bullets outcomes"><li>Write rebuild steps that start from a clean clone</li><li>Report a result together with the command that produced it</li><li>Record a release in a change log and a tag</li></ul>
+  <div class="sess-no">03</div>
+</section>
+
+<section class="slide" data-label="Who reads it" id="readme-reader" data-lo="LO6" data-n="23" data-session="3">
+  <div class="kicker">What the README is for</div>
+  <h2>A README is for the stranger who has to rebuild your numbers</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>What it is</h4><p class="small mb0">Two sentences: what the project computes and for whom.</p></div>
+    <div class="card c-cyan"><h4>How to rebuild it</h4><p class="small mb0">From a clean clone, every command in order, with what each prints.</p></div>
+    <div class="card c-coral"><h4>What it found</h4><p class="small mb0">The results, each with the command that produced it.</p></div>
+  </div>
+  <div class="callout note mt"><b>The analyst's README today:</b> "Monthly loans per branch. Go to scripts and run run_report.sh with the month."</div>
+  <aside class="notes"><p>That one line is the README of the fragile folder from Lab 1.1. Ask: what would the systems administrator need to know to run it? The capstone's README criterion (25) and the peer reproduction (30) both read this file.</p></aside>
+</section>
+
+<section class="slide" data-label="Rebuild steps" id="rebuild-steps" data-lo="LO6 LO5" data-n="24" data-session="3">
+  <div class="kicker">The rebuild section of Lab 3.3</div>
+  <h2>Start from nothing, and write every command you actually ran</h2>
+  <pre class="code s" data-file="README.md"><code class="language-markdown"><span class="hljs-section">## Rebuild it on a clean machine</span>
+
+You need Git and uv; uv installs Python 3.12 by itself.
+
+<span class="hljs-code">    git clone &lt;the repository&#x27;s address&gt; loans-report
+    cd loans-report
+    uv sync --locked
+    uv run pytest
+    uv run python -m loans.report --month 2026-10 --format markdown</span></code></pre>
+  <aside class="notes"><p>From the reference README of Lab 3.3. The test of every line is whether you ran it in a fresh clone; Lab 3.4 shows what happens when the author did not. Each command also says what success looks like in the text below it.</p></aside>
+</section>
+
+<section class="slide" data-label="Results with commands" id="results-with-command" data-lo="LO6" data-n="25" data-session="3">
+  <div class="kicker">October 2026, from the README of Lab 3.3</div>
+  <h2>A result is reported together with the command that produced it</h2>
+  <pre class="code s" data-file="README.md"><code class="language-markdown">&lt;!-- results: uv run python -m loans.report --month 2026-10 --format markdown --&gt;
+| Branch   | Loans   | Renewal rate   | Loans per member   | Overdue rate   | Members   | Returns   |
+|----------|---------|----------------|--------------------|----------------|-----------|-----------|
+| BR01     | 156     | 21.2%          | 1.97               | 19.5%          | 79        | 159       |
+| BR05     | 65      | 7.7%           | 1.55               | 52.1%          | 42        | 73        |</code></pre>
+  <p class="small mt-s">Two of the six rows shown. A number without its command cannot be checked; with it, anyone can rerun it and a script can compare.</p>
+  <aside class="notes"><p>Real output of the report at the end of Day 3. The marker comment names the command, so tools/check_readme.py can rerun it and compare line by line. That is LO6's README: measured results with the command that produced them, which a peer follows to the same numbers.</p></aside>
+</section>
+
+<section class="slide" data-label="Stale numbers" id="readme-goes-stale" data-lo="LO6" data-n="26" data-session="3">
+  <div class="kicker">What goes wrong</div>
+  <h2>A README table goes stale the moment the code or the data changes</h2>
+  <pre class="code s" data-file="terminal"><code class="language-bash">$ uv run tools/check_readme.py
+STALE: uv run python -m loans.report --month 2026-10 --format markdown
+  line 3 of the README table: | BR01 | 156 | 21.9% ...
+  the <span class="hljs-built_in">command</span> prints:          | BR01 | 156 | 21.2% ...</code></pre>
+  <div class="cols cols-2 gap-s mt-s">
+    <div class="card c-teal flat"><h4>Check it</h4><p class="small mb0">Run the checker before each release, or as a pipeline step.</p></div>
+    <div class="card c-coral flat"><h4>Never retype</h4><p class="small mb0">Paste the command's output; a hand-copied table drifts.</p></div>
+  </div>
+  <aside class="notes"><p>The STALE message is the format check_readme.py prints; the 21.9% is a deliberately wrong number to show it (the lab asks participants to change one number and watch it fail). Adding the checker as a third step of the workflow is a natural extension for the capstone.</p></aside>
+</section>
+
+<section class="slide" data-label="Change log" id="changelog" data-lo="LO6" data-n="27" data-session="3">
+  <div class="kicker">What changed, for people</div>
+  <h2>A change log tells the report's readers what changed in each version</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="CHANGELOG.md"><code class="language-markdown"><span class="hljs-section">## [1.0.0]</span>
+
+<span class="hljs-section">### Added</span>
+<span class="hljs-bullet">-</span> Overdue rate, members and returns columns.
+<span class="hljs-bullet">-</span> Tests for every rate, run on every push.
+
+<span class="hljs-section">### Fixed</span>
+<span class="hljs-bullet">-</span> A month with no loans at a branch no longer
+  stops the report (BR05, September 2026).</code></pre>
+    <ul class="bullets">
+      <li>The commit log is for developers; the change log is for the head of branch services</li>
+      <li>Grouped by Added, Fixed, Removed (Keep a Changelog)</li>
+      <li>Versions as MAJOR.MINOR.PATCH (Semantic Versioning): a changed column is a major change for whoever reads the CSV</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Sources: Keep a Changelog 1.1.0; Semantic Versioning 2.0.0. Excerpt of the reference change log of Lab 3.3. Ask: if a column is renamed, which number goes up? Major, because a reader's spreadsheet that reads the CSV breaks.</p></aside>
+</section>
+
+<section class="slide" data-label="Tagged release" id="tagged-release" data-lo="LO6 LO1" data-n="28" data-session="3">
+  <div class="kicker">Naming the version you published</div>
+  <h2>A tag gives one commit a permanent, readable name</h2>
+  <pre class="code" data-file="terminal"><code class="language-bash">git tag -a v1.0.0 -m <span class="hljs-string">&quot;Loans report 1.0.0&quot;</span>
+git push origin main --tags
+git <span class="hljs-built_in">log</span> --oneline --decorate -n 1
+git switch --detach v1.0.0     <span class="hljs-comment"># rebuild exactly what was released</span></code></pre>
+  <div class="callout tip mt"><b>For the head of branch services.</b> "The October numbers come from v1.0.0" can be checked by anyone, next year, in one command.</div>
+  <aside class="notes"><p>Annotated tags (-a) carry an author, a date and a message; the lab's check asks for one. A branch moves; a tag does not. The capstone's README should name the tag or commit its numbers came from.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-3" data-lo="LO6" data-n="29" data-session="3">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which README line lets a peer check the number?</h2>
+  <div class="quiz" data-type="single" data-lo="LO6" data-id="checkpoint-3-q1">
+    <p class="lead">Four versions of the same sentence in a README. Which one lets a peer reproduce the result?</p>
+    <div class="opts">
+      <div class="opt" data-why="Believes authority makes a number checkable: nobody can rerun a statement" data-k="A">"BR01's overdue rate in October is 19.5%, as checked by the team."</div>
+      <div class="opt" data-why="Believes a screenshot is evidence: it shows a result, not how to get it" data-k="B">"BR01's overdue rate in October is 19.5% (see the screenshot)."</div>
+      <div class="opt" data-ok data-k="C">"BR01's overdue rate in October is 19.5%: uv run python -m loans.report --month 2026-10, at v1.0.0."</div>
+      <div class="opt" data-why="Believes precision means reproducibility: more decimals are still a claim without a method" data-k="D">"BR01's overdue rate in October is 19.497%."</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A command and a version let anyone rerun the calculation on the same code and data and compare.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. 19.497% is 31 of 159 to three decimals: precise, and still not checkable without the command.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-3" data-auto="lab" data-lab="3.3" data-label="Lab 3.3" data-n="30" data-session="3">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.3 · 25 min</div><h2>Results with their command</h2><p class="lead small">Write the rebuild steps and a results table produced by one command, check the README against that command, and tag the first release.</p><a class="nb" href="../labs/D3_3_results_readme.html">D3_3_results_readme.html</a></div><ul class="checklist"><li>Write the rebuild steps from a clean clone <span class="min">6 min</span></li><li>Produce the results table with one command <span class="min">5 min</span></li><li>Put the table and its command in the README <span class="min">5 min</span></li><li>Check the README against the command <span class="min">4 min</span></li><li>A change log entry and the tag v1.0.0 <span class="min">5 min</span></li><li class="stretch">✱ Stretch: Write under the table the commit id the numbers came from</li></ul></div>
+  <aside class="notes"><p>Insist on pasting, not typing, the table. Usual problems: the marker line with a typo (the checker then finds no table); a blank line between the marker and the table (the table must start on the next line); a lightweight tag. Expected: check_readme says OK with 8 lines, and v1.0.0 is an annotated tag.</p></aside>
+</section>
+
+<!-- ======================= SESSION 4 ======================= -->
+<section class="slide section" id="s4" data-auto="section" data-session="4" data-n="31">
+  <div class="kicker">Session 4</div>
+  <h1>Reproduction from a README</h1>
+  <ul class="bullets outcomes"><li>Rebuild a project from its README alone</li><li>Write an issue with the step, the command, the output and the expected result</li><li>Plan the capstone repository against the rubric</li></ul>
+  <div class="sess-no">04</div>
+</section>
+
+<section class="slide" data-label="Reproduce" id="reproduction-is-the-test" data-lo="LO5 LO6" data-n="32" data-session="4">
+  <div class="kicker">The last test of a project</div>
+  <h2>A README is proven only when someone else rebuilds from it alone</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>A clean workspace</h4><p class="small mb0">An empty folder, a clone, nothing from your own setup.</p></div>
+    <div class="card c-cyan"><h4>Literal steps</h4><p class="small mb0">Type what is written, not what you know was meant.</p></div>
+    <div class="card c-coral"><h4>An issue per failure</h4><p class="small mb0">The author fixes the README, not you, silently.</p></div>
+  </div>
+  <aside class="notes"><p>Lab 3.4 is the method of the capstone's peer reproduction, worth 30 of the repository's 100: tell the room now. The case is the systems administrator's visits report, a second small project of the network, so nobody has seen it before.</p></aside>
+</section>
+
+<section class="slide" data-label="Literal" id="follow-literally" data-lo="LO5" data-n="33" data-session="4">
+  <div class="kicker">Why literally</div>
+  <h2>An expert's quiet workaround hides the defect from the author</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="README of the visits report, step 4"><code class="language-bash">uv run python visits/report.py --month 2026-10</code></pre>
+    <pre class="code s" data-file="what happens"><code class="language-bash">    from visits.counts import totals
+ModuleNotFoundError: No module named <span class="hljs-string">&#x27;visits&#x27;</span></code></pre>
+  </div>
+  <p class="small mt-s">You may know that <code>python -m visits.report</code> works. Use it to go on, and still file the issue: the next reader may not know.</p>
+  <aside class="notes"><p>Real output from the course's Lab 3.4 run. A script run by its path puts its own folder on the import path, not the project's; -m runs it as a module from the project folder. This is the checkpoint's misconception.</p></aside>
+</section>
+
+<section class="slide" data-label="Good issue" id="good-issue" data-lo="LO6" data-n="34" data-session="4">
+  <div class="kicker">An issue the author can act on</div>
+  <h2>Step, command, what happened, what was promised</h2>
+  <pre class="code s" data-file="issues/01-install.md"><code class="language-markdown"><span class="hljs-section"># uv sync --locked fails: the lock file is out of date</span>
+
+Step: 2, &quot;Install exactly what the lock file says&quot;
+Command:   uv sync --locked
+What happened:
+<span class="hljs-code">    error: The lockfile at `uv.lock` needs to be updated, but `--locked` was provided.
+What the README says should happen: the packages install from the lock file.
+Workaround: uv lock, then uv sync; but then I install versions nobody tested.</span></code></pre>
+  <aside class="notes"><p>From the reference issues of Lab 3.4 (labs/solutions/files/issue-1.md), with the real error. One problem per issue, so each can be fixed and closed on its own. "It doesn't work" with no command is the most common bad issue: ask the author of such an issue to rerun and paste.</p></aside>
+</section>
+
+<section class="slide" data-label="Measured" id="three-failed-steps" data-lo="LO5 LO6" data-n="35" data-session="4">
+  <div class="kicker">The visits report, from the course's run of Lab 3.4</div>
+  <h2>Three of five README steps failed on a clean workspace</h2>
+  <table class="t">
+    <tr><th>Step</th><th>Result</th><th>Cause</th></tr>
+    <tr><td>2 · <code>uv sync --locked</code></td><td>failed</td><td>pyproject.toml gained a package; the lock was not updated</td></tr>
+    <tr><td>3 · <code>uv run pytest</code></td><td>passed</td><td>(and, without <code>--frozen</code>, silently rewrote <code>uv.lock</code>)</td></tr>
+    <tr><td>4 · <code>python visits/report.py</code></td><td>failed</td><td>run by path: the package is not importable</td></tr>
+    <tr><td>5 · compare the table</td><td>failed</td><td>BR03: 4,611 printed, 5,023 in the README</td></tr>
+  </table>
+  <aside class="notes"><p>The systems administrator believed his README worked, because on his laptop the environment and the old table were already there. Every one of these faults would have been caught by a lock check in CI (step 2), a README command that he actually ran (step 4) and the README checker of Lab 3.3 (step 5).</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-4" data-lo="LO5" data-n="36" data-session="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Step 4 fails, and you know the fix</h2>
+  <div class="quiz" data-type="single" data-lo="LO5" data-id="checkpoint-4-q1">
+    <p class="lead">Reproducing the systems administrator's README, step 4 fails with <code>ModuleNotFoundError</code>. You know <code>python -m visits.report</code> works. What do you do?</p>
+    <div class="opts">
+      <div class="opt" data-why="Believes a known fix makes the failure unimportant: the README stays wrong for the next reader" data-k="A">Use -m and move on; the step works now</div>
+      <div class="opt" data-ok data-k="B">Use -m to go on, and file an issue with the command, the error and the workaround</div>
+      <div class="opt" data-why="Changes someone else's project without review: the author learns nothing and may not agree" data-k="C">Edit the README on main yourself</div>
+      <div class="opt" data-why="Believes one failure ends the reproduction: later steps can still be checked" data-k="D">Stop the reproduction: the README is broken</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The workaround lets you check the remaining steps; the issue makes sure the author fixes the README for everyone.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. The stretch of the lab is the polite version of C: a branch and a pull request that fix it, linked to the issue.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-4" data-auto="lab" data-lab="3.4" data-label="Lab 3.4" data-n="37" data-session="4">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.4 · 25 min</div><h2>Rebuild from the README alone</h2><p class="lead small">Rebuild a supplied project from its README alone on a clean workspace and file an issue for each failed step.</p><a class="nb" href="../labs/D3_4_reproduce_readme.html">D3_4_reproduce_readme.html</a></div><ul class="checklist"><li>Clone into a clean workspace <span class="min">3 min</span></li><li>Follow each step literally and log what happens <span class="min">10 min</span></li><li>File one issue per failed step <span class="min">8 min</span></li><li>Swap issues with a neighbour and confirm one <span class="min">4 min</span></li><li class="stretch">✱ Stretch: Propose the fix for one issue as a branch with a pull request description</li></ul></div>
+  <aside class="notes"><p>Keep it on time: the capstone kickoff follows. Usual problems: participants "fix" the README instead of filing issues; one issue for all three failures; uv run pytest rewriting uv.lock unnoticed (ask: did git status change after step 3?). Expected: three issues (install, run command, BR03).</p></aside>
+</section>
+
+<!-- ======================= CAPSTONE KICKOFF ======================= -->
+<section class="slide" data-label="Capstone" id="capstone-kickoff" data-lo="LO4 LO5 LO6" data-n="38" data-session="4">
+  <div class="kicker">Capstone kickoff</div>
+  <h2>Your own repository that a classmate rebuilds from its README</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Choose one</h4><p class="small mb0">Your own small project with synthetic or open data, or the loans report at v1.0.0 plus one new metric.</p></div>
+    <div class="card c-navy"><h4>Submit a public repository with</h4><p class="small mb0">a lock file; tests in a pipeline, green on main and red on a seeded defect; one merged pull request with answered review; a README of measured results.</p></div>
+  </div>
+  <div class="callout warn small mt"><b>Public means published.</b> No key, no personal data, no large output in any commit: <code>git log --all -p</code> is read.</div>
+  <aside class="notes"><p>The brief is in labs/capstone/README.md. Assessment: supervised AI-off check 30%, capstone repository 50% (peer reproduction 30, history and review 20, tests and CI 25, README with measured results 25), live defence 20%. Passing: 70% overall, at least 60% on the AI-off check, and a peer reproduction that succeeds after at most one round of fixes. AI may be used in the capstone, provided each step can be done live.</p></aside>
+</section>
+
+<section class="slide" data-label="Capstone day" id="capstone-day-plan" data-lo="LO1 LO4" data-n="39" data-session="4">
+  <div class="kicker">How the capstone day runs</div>
+  <h2>Morning: reproduce a peer's repository. Afternoon: a ten-minute defence</h2>
+  <div class="cols cols-2">
+    <div class="card c-cyan"><h4>Peer reproduction</h4><p class="small mb0">Clone a classmate's link into an empty folder, follow the README, file an issue per failure. One round of fixes, then reproduce again.</p></div>
+    <div class="card c-coral"><h4>The defence</h4><p class="small mb0">Four minutes on your repository and results, six minutes of live tasks the assessor chooses: an undo, and a conflict to resolve.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Tonight.</b> Make the repository public, push, and send the link; check that a fresh clone passes <code>uv sync --locked</code> and <code>uv run pytest</code>.</div>
+  <aside class="notes"><p>Collect the links before the end of the day and pair the reproductions so nobody reproduces their own friend's work only. The follow-up task after the course: close every issue the peer filed and record a second clean reproduction by another person.</p></aside>
+</section>
+
+<!-- ======================= CLOSE ======================= -->
+<section class="slide" data-label="Wrap-up" id="wrap-up" data-n="40" data-session="4">
+  <div class="kicker">Day 3 · What to keep</div>
+  <h2>Three things from today</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Test the edges</h4><p class="small mb0">Small hand-made data; the empty month and the boundary; a test that can fail.</p></div>
+    <div class="card c-cyan"><h4>Every push, a clean machine</h4><p class="small mb0">Install from the lock, run the tests, read the red runs.</p></div>
+    <div class="card c-coral"><h4>Numbers with their command</h4><p class="small mb0">A README a stranger follows to the same results, checked, tagged and reproduced.</p></div>
+  </div>
+  <aside class="notes"><p>Close the three days with the case: the folder the analyst left on Day 1 is now a repository the systems administrator can rebuild, the head of branch services can trust and the data protection officer can let others see. Ask each participant for the one habit they will keep.</p></aside>
+</section>
+
+<section class="slide dark" data-label="Next" id="next" data-n="41" data-session="4">
+  <div class="kicker">Before the capstone day</div>
+  <h2>Bring a public repository a stranger can rebuild</h2>
+  <ul class="bullets">
+    <li>Push your capstone repository and share the link with the trainer</li>
+    <li>Clone it into an empty folder and follow your own README, literally</li>
+    <li>Rehearse once: undo a commit with revert, merge a branch with a conflict</li>
+  </ul>
+  <aside class="notes"><p>Remind them of the AI policy for the capstone: assistants are allowed, but every step must be performed live in the defence. The supervised AI-off check is part of the capstone day's assessment as well.</p></aside>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T16:50:43Z","version":"2027.1.0","commit":"1e981af"},"course":{"id":"fn-102","code":"FN-102","title":"Command Line, Git and Reproducible Projects","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-102/","repo":"SDAIAAcademy/fn-102","home":"../index.html"},"deck":{"id":"day3","kind":"day","day":3,"label":"Day 3","title":"Test, automate, report","prev":"day2.html","next":"capstone.html","md":"day3.md","alt":{}},"sessions":[{"n":1,"label":"Session 1","title":"Tests for calculations","slide":"s1","outcomes":["Write unit tests that state an expected value","Build small synthetic test data by hand","Turn an edge case into a failing test before fixing it"],"minutes":50,"lab":{"id":"3.1","title":"Tests for the rates","minutes":25,"href":"../labs/D3_1_rate_tests.html"}},{"n":2,"label":"Session 2","title":"Continuous integration","slide":"s2","outcomes":["Read a workflow file: trigger, runner, steps","Write a pipeline that installs from the lock file and runs the tests","Read a failing run and find the failing test"],"minutes":50,"lab":{"id":"3.2","title":"A pipeline on every push","minutes":25,"href":"../labs/D3_2_ci_pipeline.html"}},{"n":3,"label":"Session 3","title":"A README that reports results","slide":"s3","outcomes":["Write rebuild steps that start from a clean clone","Report a result together with the command that produced it","Record a release in a change log and a tag"],"minutes":50,"lab":{"id":"3.3","title":"Results with their command","minutes":25,"href":"../labs/D3_3_results_readme.html"}},{"n":4,"label":"Session 4","title":"Reproduction from a README","slide":"s4","outcomes":["Rebuild a project from its README alone","Write an issue with the step, the command, the output and the expected result","Plan the capstone repository against the rubric"],"minutes":50,"lab":{"id":"3.4","title":"Rebuild from the README alone","minutes":25,"href":"../labs/D3_4_reproduce_readme.html"}}],"slides":[{"id":"title","n":1,"title":"Test, automate, report","kind":"title","session":0,"hash":"a53e87e9","md":"#### [day3#title] Test, automate, report\n\n*SDAIA Academy · Command Line, Git and Reproducible Projects*\n\nDay 3: Tests, a pipeline on every push, a README of measured results and a reproduction\n\nData & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4 labs · FN-102","notes":"Last teaching day. The report now has a history, a review, a lock and a clean past; today a machine checks it on every push and the README proves its numbers. The day ends with the capstone kickoff, so keep the last session on time.","minutes":null,"lo":[]},{"id":"agenda","n":2,"title":"Test, automate, report","kind":"content","session":0,"hash":"6b89493f","md":"#### [day3#agenda] Test, automate, report\n\n*Today*\n\n- **Session 1 · Tests for calculations**: Unit tests for the rate functions with small synthetic records, including the empty month that crashes the report\n- **Session 2 · Continuous integration**: A pipeline that installs from the lock file and runs the tests on every push, green on main and red on a defect\n- **Session 3 · A README that reports results**: Rebuild steps a stranger can follow, a results table produced by one command, a change log and a tagged release\n- **Session 4 · Reproduction from a README**: Following a README literally on a clean workspace, and filing issues another person can act on; the capstone brief","notes":"","minutes":null,"lo":[]},{"id":"review-day2","n":3,"title":"The lock and pyproject.toml disagree","kind":"quiz","session":0,"hash":"a8684e55","md":"#### [day3#review-day2] The lock and pyproject.toml disagree\n\n*Review of Day 2*\n\n**Question:** The systems administrator added a package to `pyproject.toml`, committed, and forgot `uv lock`. The analyst runs `uv sync --locked` on a fresh clone. What happens?\n\n- A. uv updates the lock and installs the new package\n- B. uv installs the old lock and ignores the new package\n- C. uv stops with an error: the lock needs to be updated\n- D. uv falls back to requirements.txt","notes":"Answer: C. This is also step 2 of Lab 3.4, where the systems administrator's visits report has exactly this fault.","minutes":null,"lo":["LO5"]},{"id":"s1","n":4,"title":"Tests for calculations","kind":"section","session":1,"hash":"ac6c2112","md":"#### [day3#s1] Tests for calculations\n\n*Session 1*\n\n- Write unit tests that state an expected value\n- Build small synthetic test data by hand\n- Turn an edge case into a failing test before fixing it","notes":"","minutes":null,"lo":["LO6"]},{"id":"why-tests","n":5,"title":"A test states one expected value, so a machine notices when it changes","kind":"content","session":1,"hash":"ca9a769e","md":"#### [day3#why-tests] A test states one expected value, so a machine notices when it changes\n\n*What Day 1's bug would have needed*\n\n```python\n# file: tests/test_metrics.py\ndef test_renewal_rate_is_renewals_per_loan():\n    events = [ev(\"LOAN\", item=f\"IT-{i}\") for i in range(4)] + [ev(\"RENEW\")]\n    assert metrics.renewal_rate(events, \"BR01\") == 0.25\n```\n\n- **On commit b99f2d3.** Renewals over all events: 1 of 5, so 0.2. The test fails.\n- **After the revert.** 1 renewal over 4 loans: 0.25. The test passes.","notes":"The test is from the reference test file of Lab 3.1. FN-101 introduced tests; here the point is what to test in a report: the calculations, on data small enough that you know the answer before running it. The head of branch services caught 9.5% from memory on Day 1; next time a test does.","minutes":null,"lo":["LO6"]},{"id":"small-synthetic-data","n":6,"title":"Build each test's records by hand, a handful at a time","kind":"content","session":1,"hash":"82fc9b32","md":"#### [day3#small-synthetic-data] Build each test's records by hand, a handful at a time\n\n*Test data you can check by eye*\n\n```python\n# file: tests/test_metrics.py\ndef ev(kind, day=\"2026-10-05\", due=\"2026-10-26\", branch=\"BR01\", member=\"M-1\", item=\"IT-1\"):\n    return Event(date.fromisoformat(day), branch, kind, item, member, date.fromisoformat(due))\n\ndef test_overdue_rate_counts_returns_after_the_due_date():\n    events = [ev(\"RETURN\", day=\"2026-10-20\"), ev(\"RETURN\", day=\"2026-10-28\", item=\"IT-2\")]\n    assert metrics.overdue_rate(events, \"BR01\") == 0.5\n```\n\n- **Fast.** The 9 cases run in a few hundredths of a second.\n- **Obvious.** One late of two: 0.5, no calculator needed.\n- **Safe.** No real member, no file to keep private.","notes":"The helper ev gives every field a default so each test writes only what matters to it. In the course's run, 9 passed in 0.03 seconds. Tests over the real logs have their place (the stretch), but they are slow, hide the edge cases among thousands of ordinary rows, and can contain personal data.","minutes":null,"lo":["LO6"]},{"id":"edge-cases","n":7,"title":"Test the edges: empty, one, the boundary, and the impossible","kind":"content","session":1,"hash":"bc2fe25f","md":"#### [day3#edge-cases] Test the edges: empty, one, the boundary, and the impossible\n\n*Where calculations break*\n\n| Edge | In the loans report | Expected |\n| --- | --- | --- |\n| Empty | BR05 in September: no events at all | no rate: None, shown as n/a |\n| The boundary | a return on the due day | on time, not overdue |\n| One | one loan, one member | 1.00 loans per member |\n| Impossible | a renewal with no loan that month | a rate above 100%: decide and test it |","notes":"The first two rows are tested in Lab 3.1; the boundary is exactly what Lab 3.2's seeded defect breaks. The last row is a question for the room: a renewal of an item lent last month is real, so the renewal rate can exceed 100% for a branch; the head of branch services must decide what she wants, and a test records the decision.","minutes":null,"lo":["LO6"]},{"id":"empty-month-crash","n":8,"title":"A branch with no loans stops the whole report","kind":"content","session":1,"hash":"35b561cb","md":"#### [day3#empty-month-crash] A branch with no loans stops the whole report\n\n*The September report, before Lab 3.1*\n\n```bash\n# file: terminal\n$ bash scripts/run_report.sh 2026-09\n  File \"loans/metrics.py\", in renewal_rate\n    return renewals / lent\nZeroDivisionError: division by zero\n```\n\n1. **1 · A failing test** `renewal_rate([], \"BR05\") is None`\n2. **2 · The fix** return None when nothing was lent\n3. **3 · Green** September runs; BR05 shows n/a","notes":"The traceback is shortened. Order matters: write the test first and watch it fail, so you know it can fail. The lab's check runs the participant's tests against the old code and expects a failure. In the course's run, 2 of 9 cases failed before the fix, 9 of 9 passed after.","minutes":null,"lo":["LO6"]},{"id":"parametrize","n":9,"title":"parametrize runs the same test over a table of inputs and answers","kind":"content","session":1,"hash":"4a19d8b3","md":"#### [day3#parametrize] parametrize runs the same test over a table of inputs and answers\n\n*One test, several cases*\n\n```python\n# file: tests/test_metrics.py\n@pytest.mark.parametrize(\"lent, borrowers, expected\", [(4, 2, 2.0), (3, 3, 1.0), (5, 2, 2.5)])\ndef test_loans_per_member(lent, borrowers, expected):\n    events = [ev(\"LOAN\", item=f\"IT-{i}\", member=f\"M-{i % borrowers}\") for i in range(lent)]\n    assert metrics.loans_per_member(events, \"BR01\") == expected\n```\n\npytest reports each row as its own case: `test_loans_per_member[4-2-2.0]`. A failing row names itself.","notes":"Each tuple is a row of a table a colleague can read and extend. unittest, the standard library's runner, has subTest for the same job; the course uses pytest as its example of the test-runner slot.","minutes":null,"lo":["LO6"]},{"id":"running-pytest","n":10,"title":"The exit code is the verdict; the summary line says why","kind":"content","session":1,"hash":"1c56db75","md":"#### [day3#running-pytest] The exit code is the verdict; the summary line says why\n\n*Reading pytest's answer*\n\n| You see | Exit code | Means |\n| --- | --- | --- |\n| `9 passed` | 0 | every case passed |\n| `2 failed, 7 passed` | 1 | read each FAILED line: test name and error |\n| `no tests ran` | 5 | nothing was collected: wrong folder or file name |\n\n```bash\n# file: terminal\nuv run pytest -q                       # short output\nuv run pytest -q -k empty_month        # only tests whose name matches\nuv run pytest -x                       # stop at the first failure\n```","notes":"The three lines are real outputs of the course's Lab 3.1 run: no tests ran (exit 5) on the empty file, 2 failed and 7 passed before the fix, 9 passed after. The exit code is what the pipeline reads in the next session.","minutes":null,"lo":["LO6"]},{"id":"checkpoint-1","n":11,"title":"Which test belongs in the unit tests?","kind":"quiz","session":1,"hash":"86b6a5f9","md":"#### [day3#checkpoint-1] Which test belongs in the unit tests?\n\n*Checkpoint*\n\n**Question:** You want a unit test that would catch the September crash. Which test is best?\n\n- A. Run the report on the October log and check it does not crash\n- B. Compare the printed September table with a saved copy\n- C. Check that renewal_rate exists in loans.metrics\n- D. Call renewal_rate with no events and expect None","notes":"Answer: D. If many pick A, ask which branch in October has no loans: none, so the test would pass and prove nothing about September.","minutes":null,"lo":["LO6"]},{"id":"lab-3-1","n":12,"title":"Tests for the rates","kind":"lab","session":1,"hash":"e5c79b56","md":"#### [day3#lab-3-1] Tests for the rates\n\nLab 3.1 · 25 min\n\nWrite tests for the loan-rate functions on small synthetic records, including an empty month, and fix the crash the empty month exposes.\n\n[D3_1_rate_tests.html](https://sdaiaacademy.github.io/fn-102/labs/D3_1_rate_tests.html)\n\n- [ ] Run pytest and read the empty test file (3 min)\n- [ ] Tests for the renewal and overdue rates (7 min)\n- [ ] One parametrized test over three cases (5 min)\n- [ ] The empty month: a failing test, then the fix (7 min)\n- [ ] Run everything and commit (3 min)\n- [ ] ✱ Stretch: Add a test that the report's October loan total equals the count of Lab 1.2","notes":"Usual problems: comparing floats that are not exact (use numbers like 0.25 or pytest.approx); tests that call the report and parse its printed table; fixing renewal_rate but not two_places, so the report still crashes in its formatting. Expected: 9 passed, BR05 n/a in September. Early finishers: the stretch, and ask whether it is a unit test.","minutes":null,"lo":[]},{"id":"s2","n":13,"title":"Continuous integration","kind":"section","session":2,"hash":"8ec98164","md":"#### [day3#s2] Continuous integration\n\n*Session 2*\n\n- Read a workflow file: trigger, runner, steps\n- Write a pipeline that installs from the lock file and runs the tests\n- Read a failing run and find the failing test","notes":"","minutes":null,"lo":["LO6","LO5"]},{"id":"what-ci-does","n":14,"title":"On every push, a clean machine installs the project and runs the tests","kind":"content","session":2,"hash":"9c8ac7de","md":"#### [day3#what-ci-does] On every push, a clean machine installs the project and runs the tests\n\n*What continuous integration is*\n\n1. **Push** or a pull request\n2. **Runner** a fresh machine, a fresh clone\n3. **Steps** install from the lock; run the tests\n4. **Verdict** green or red, on the commit and the request\n\n> **Why a clean machine.** It has only what is committed, so \"works on my laptop\" stops being a defence.","notes":"Forgejo Actions, GitLab CI and GitHub Actions are the examples of the slot; the systems administrator runs a Forgejo runner at Sanabel. The idea is old and durable; the syntax is the perishable part. The red or green mark appears on the pull request from Day 2, which is how reviewers use it.","minutes":null,"lo":["LO6"]},{"id":"workflow-file","n":15,"title":"A workflow names the trigger, the machine and the steps","kind":"content","session":2,"hash":"27ddeea5","md":"#### [day3#workflow-file] A workflow names the trigger, the machine and the steps\n\n*The pipeline of Lab 3.2*\n\n```yaml\n# file: .github/workflows/tests.yml\nname: tests\non:\n  push:\n  pull_request:\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n      - uses: astral-sh/setup-uv@v10\n      - name: Install exactly what the lock file says\n        run: uv sync --locked\n      - name: Run the tests\n        run: uv run pytest\n```","notes":"Sources: uv docs, Using uv in GitHub Actions (it installs with uv sync --locked); Forgejo Actions overview (Forgejo reads .forgejo/workflows and falls back to .github/workflows). Versions checked on 15 November 2026: checkout v7.0.1, setup-uv v10.3.3. In production teams pin actions to a commit id, as uv's guide does.","minutes":null,"lo":["LO6","LO5"]},{"id":"ci-installs-from-lock","n":16,"title":"Install from the lock in CI, or you test a different environment","kind":"content","session":2,"hash":"a520a515","md":"#### [day3#ci-installs-from-lock] Install from the lock in CI, or you test a different environment\n\n*The one line that ties Day 2 to Day 3*\n\n- **uv sync.** Relocks if `pyproject.toml` changed: CI tests versions nobody committed, and a stale lock goes unnoticed.\n- **uv sync --locked.** Installs exactly the committed lock, or stops: a forgotten `uv lock` turns the pipeline red.\n\n> **The same rule elsewhere.** Poetry: `poetry install` refuses a lock out of sync. pip-tools: `pip-sync requirements.txt`.","notes":"LO6's evidence is a passing pipeline, and LO5's is an identical install on a clean machine: the runner is that clean machine, every push. This is the checkpoint's misconception.","minutes":null,"lo":["LO5","LO6"]},{"id":"local-runner","n":17,"title":"The local runner does what the hosted one does, from a fresh clone","kind":"content","session":2,"hash":"2a7d5e5c","md":"#### [day3#local-runner] The local runner does what the hosted one does, from a fresh clone\n\n*Running the pipeline before you push*\n\n```bash\n# file: terminal\n$ uv run tools/ci_local.py\nlocal run of .github/workflows/tests.yml on HEAD, 4 steps\n[1] uses actions/checkout@v7: stood in for by this machine (fresh clone, uv on the path)\n[2] uses astral-sh/setup-uv@v10: stood in for by this machine (fresh clone, uv on the path)\n[3] run: uv sync --locked\n[4] run: uv run pytest\nPASS: every step succeeded\n```","notes":"Output of the course's run (the install lines are cut). tools/ci_local.py is about 120 lines of the course's own kit; tools such as act do the same for GitHub workflows with containers. With a class host, the hosted run is the real one: push and open the run's page.","minutes":null,"lo":["LO6"]},{"id":"red-run","n":18,"title":"A red run names the step, the test and the line","kind":"content","session":2,"hash":"84476e79","md":"#### [day3#red-run] A red run names the step, the test and the line\n\n*The membership officer's branch, seeded/overdue-boundary*\n\n```diff\n// file: git diff main -- loans/metrics.py\n-    return sum(1 for e in returns if e.day > e.due) / len(returns)\n+    return sum(1 for e in returns if e.day >= e.due) / len(returns)\n```\n\n```bash\n# file: the run\n[4] run: uv run pytest\nFAILED tests/test_metrics.py::test_return_on_the_due_day_is_on_time\nFAIL: step 4 exited with 1\n```\n\n> **Read before you rerun.** A red run is information. Rerunning until green hides a flaky test or a real bug.","notes":"From the course's Lab 3.2 run. One character: a return on the due day now counts as overdue. Without the boundary test of Lab 3.1 this would have passed CI. LO6 asks for exactly this pair: a passing pipeline and a failing run on a seeded defect.","minutes":null,"lo":["LO6"]},{"id":"pipeline-on-the-branch","n":19,"title":"The workflow file is code: a branch older than it has no pipeline","kind":"content","session":2,"hash":"480a89ed","md":"#### [day3#pipeline-on-the-branch] The workflow file is code: a branch older than it has no pipeline\n\n*A surprise of the lab, explained*\n\n1. **The branch starts** before tests.yml exists\n2. **Local run** \"no workflow file\"\n3. **git merge main** the pipeline arrives\n4. **Run again** red, for the right reason\n\n> **Hosts do the same.** A push runs the workflow file found in the pushed commit, so a branch older than the pipeline gets no run until main is merged into it.","notes":"The first local run on the seeded branch really does stop with \"no workflow file in .forgejo/workflows or .github/workflows\". It is a good moment to repeat Day 2: merge main into a feature branch to bring it up to date.","minutes":null,"lo":["LO6"]},{"id":"checkpoint-2","n":20,"title":"Green on the laptop, red in CI","kind":"quiz","session":2,"hash":"f14d9913","md":"#### [day3#checkpoint-2] Green on the laptop, red in CI\n\n*Checkpoint*\n\n**Question:** The membership officer's tests pass on his laptop but the pipeline, which runs `uv sync --locked` and `uv run pytest`, is red at the install step. What is the most likely cause?\n\n- A. He added a package to pyproject.toml and did not commit an updated uv.lock\n- B. The runner is slower than his laptop\n- C. The pipeline tested an older commit\n- D. One of his tests is flaky","notes":"Answer: A. Read the step number before the test names: an install failure and a test failure are different stories.","minutes":null,"lo":["LO6"]},{"id":"lab-3-2","n":21,"title":"A pipeline on every push","kind":"lab","session":2,"hash":"bf65895e","md":"#### [day3#lab-3-2] A pipeline on every push\n\nLab 3.2 · 25 min\n\nAdd a pipeline that installs from the lock file and runs the tests on every push, run it on main and on a seeded defect, and read both results.\n\n[D3_2_ci_pipeline.html](https://sdaiaacademy.github.io/fn-102/labs/D3_2_ci_pipeline.html)\n\n- [ ] Read a workflow file (4 min)\n- [ ] Write tests.yml: checkout, uv, sync from the lock, pytest (7 min)\n- [ ] Run it with the local runner (4 min)\n- [ ] Run it on the seeded defect and read the red run (5 min)\n- [ ] Push, and see the run on the hub (5 min)\n- [ ] ✱ Stretch: Push to the class host and compare the hosted run with the local one","notes":"Usual problems: the folder named .github/workflow (singular); tabs in YAML; forgetting to commit the workflow before the local run (the runner clones, so it sees nothing); confusion on the seeded branch until main is merged in. With a class host, ask the cohort's runner label (Forgejo runners often use runs-on: docker). Expected: green on main, red at step 4 on the seeded branch.","minutes":null,"lo":[]},{"id":"s3","n":22,"title":"A README that reports results","kind":"section","session":3,"hash":"a9e1df66","md":"#### [day3#s3] A README that reports results\n\n*Session 3*\n\n- Write rebuild steps that start from a clean clone\n- Report a result together with the command that produced it\n- Record a release in a change log and a tag","notes":"","minutes":null,"lo":["LO6"]},{"id":"readme-reader","n":23,"title":"A README is for the stranger who has to rebuild your numbers","kind":"content","session":3,"hash":"7f813162","md":"#### [day3#readme-reader] A README is for the stranger who has to rebuild your numbers\n\n*What the README is for*\n\n- **What it is.** Two sentences: what the project computes and for whom.\n- **How to rebuild it.** From a clean clone, every command in order, with what each prints.\n- **What it found.** The results, each with the command that produced it.\n\n> **The analyst's README today:** \"Monthly loans per branch. Go to scripts and run run_report.sh with the month.\"","notes":"That one line is the README of the fragile folder from Lab 1.1. Ask: what would the systems administrator need to know to run it? The capstone's README criterion (25) and the peer reproduction (30) both read this file.","minutes":null,"lo":["LO6"]},{"id":"rebuild-steps","n":24,"title":"Start from nothing, and write every command you actually ran","kind":"content","session":3,"hash":"1e54369a","md":"#### [day3#rebuild-steps] Start from nothing, and write every command you actually ran\n\n*The rebuild section of Lab 3.3*\n\n```markdown\n\u003c!-- file: README.md -->\n## Rebuild it on a clean machine\n\nYou need Git and uv; uv installs Python 3.12 by itself.\n\n    git clone \u003cthe repository's address> loans-report\n    cd loans-report\n    uv sync --locked\n    uv run pytest\n    uv run python -m loans.report --month 2026-10 --format markdown\n```","notes":"From the reference README of Lab 3.3. The test of every line is whether you ran it in a fresh clone; Lab 3.4 shows what happens when the author did not. Each command also says what success looks like in the text below it.","minutes":null,"lo":["LO6","LO5"]},{"id":"results-with-command","n":25,"title":"A result is reported together with the command that produced it","kind":"content","session":3,"hash":"744103de","md":"#### [day3#results-with-command] A result is reported together with the command that produced it\n\n*October 2026, from the README of Lab 3.3*\n\n```markdown\n\u003c!-- file: README.md -->\n\u003c!-- results: uv run python -m loans.report --month 2026-10 --format markdown -->\n| Branch   | Loans   | Renewal rate   | Loans per member   | Overdue rate   | Members   | Returns   |\n|----------|---------|----------------|--------------------|----------------|-----------|-----------|\n| BR01     | 156     | 21.2%          | 1.97               | 19.5%          | 79        | 159       |\n| BR05     | 65      | 7.7%           | 1.55               | 52.1%          | 42        | 73        |\n```\n\nTwo of the six rows shown. A number without its command cannot be checked; with it, anyone can rerun it and a script can compare.","notes":"Real output of the report at the end of Day 3. The marker comment names the command, so tools/check_readme.py can rerun it and compare line by line. That is LO6's README: measured results with the command that produced them, which a peer follows to the same numbers.","minutes":null,"lo":["LO6"]},{"id":"readme-goes-stale","n":26,"title":"A README table goes stale the moment the code or the data changes","kind":"content","session":3,"hash":"0c3d2d90","md":"#### [day3#readme-goes-stale] A README table goes stale the moment the code or the data changes\n\n*What goes wrong*\n\n```bash\n# file: terminal\n$ uv run tools/check_readme.py\nSTALE: uv run python -m loans.report --month 2026-10 --format markdown\n  line 3 of the README table: | BR01 | 156 | 21.9% ...\n  the command prints:          | BR01 | 156 | 21.2% ...\n```\n\n- **Check it.** Run the checker before each release, or as a pipeline step.\n- **Never retype.** Paste the command's output; a hand-copied table drifts.","notes":"The STALE message is the format check_readme.py prints; the 21.9% is a deliberately wrong number to show it (the lab asks participants to change one number and watch it fail). Adding the checker as a third step of the workflow is a natural extension for the capstone.","minutes":null,"lo":["LO6"]},{"id":"changelog","n":27,"title":"A change log tells the report's readers what changed in each version","kind":"content","session":3,"hash":"b8c018d2","md":"#### [day3#changelog] A change log tells the report's readers what changed in each version\n\n*What changed, for people*\n\n```markdown\n\u003c!-- file: CHANGELOG.md -->\n## [1.0.0]\n\n### Added\n- Overdue rate, members and returns columns.\n- Tests for every rate, run on every push.\n\n### Fixed\n- A month with no loans at a branch no longer\n  stops the report (BR05, September 2026).\n```\n\n- The commit log is for developers; the change log is for the head of branch services\n- Grouped by Added, Fixed, Removed (Keep a Changelog)\n- Versions as MAJOR.MINOR.PATCH (Semantic Versioning): a changed column is a major change for whoever reads the CSV","notes":"Sources: Keep a Changelog 1.1.0; Semantic Versioning 2.0.0. Excerpt of the reference change log of Lab 3.3. Ask: if a column is renamed, which number goes up? Major, because a reader's spreadsheet that reads the CSV breaks.","minutes":null,"lo":["LO6"]},{"id":"tagged-release","n":28,"title":"A tag gives one commit a permanent, readable name","kind":"content","session":3,"hash":"70d60379","md":"#### [day3#tagged-release] A tag gives one commit a permanent, readable name\n\n*Naming the version you published*\n\n```bash\n# file: terminal\ngit tag -a v1.0.0 -m \"Loans report 1.0.0\"\ngit push origin main --tags\ngit log --oneline --decorate -n 1\ngit switch --detach v1.0.0     # rebuild exactly what was released\n```\n\n> **For the head of branch services.** \"The October numbers come from v1.0.0\" can be checked by anyone, next year, in one command.","notes":"Annotated tags (-a) carry an author, a date and a message; the lab's check asks for one. A branch moves; a tag does not. The capstone's README should name the tag or commit its numbers came from.","minutes":null,"lo":["LO6","LO1"]},{"id":"checkpoint-3","n":29,"title":"Which README line lets a peer check the number?","kind":"quiz","session":3,"hash":"675c57a4","md":"#### [day3#checkpoint-3] Which README line lets a peer check the number?\n\n*Checkpoint*\n\n**Question:** Four versions of the same sentence in a README. Which one lets a peer reproduce the result?\n\n- A. \"BR01's overdue rate in October is 19.5%, as checked by the team.\"\n- B. \"BR01's overdue rate in October is 19.5% (see the screenshot).\"\n- C. \"BR01's overdue rate in October is 19.5%: uv run python -m loans.report --month 2026-10, at v1.0.0.\"\n- D. \"BR01's overdue rate in October is 19.497%.\"","notes":"Answer: C. 19.497% is 31 of 159 to three decimals: precise, and still not checkable without the command.","minutes":null,"lo":["LO6"]},{"id":"lab-3-3","n":30,"title":"Results with their command","kind":"lab","session":3,"hash":"8a1f9a1e","md":"#### [day3#lab-3-3] Results with their command\n\nLab 3.3 · 25 min\n\nWrite the rebuild steps and a results table produced by one command, check the README against that command, and tag the first release.\n\n[D3_3_results_readme.html](https://sdaiaacademy.github.io/fn-102/labs/D3_3_results_readme.html)\n\n- [ ] Write the rebuild steps from a clean clone (6 min)\n- [ ] Produce the results table with one command (5 min)\n- [ ] Put the table and its command in the README (5 min)\n- [ ] Check the README against the command (4 min)\n- [ ] A change log entry and the tag v1.0.0 (5 min)\n- [ ] ✱ Stretch: Write under the table the commit id the numbers came from","notes":"Insist on pasting, not typing, the table. Usual problems: the marker line with a typo (the checker then finds no table); a blank line between the marker and the table (the table must start on the next line); a lightweight tag. Expected: check_readme says OK with 8 lines, and v1.0.0 is an annotated tag.","minutes":null,"lo":[]},{"id":"s4","n":31,"title":"Reproduction from a README","kind":"section","session":4,"hash":"5b7f1a83","md":"#### [day3#s4] Reproduction from a README\n\n*Session 4*\n\n- Rebuild a project from its README alone\n- Write an issue with the step, the command, the output and the expected result\n- Plan the capstone repository against the rubric","notes":"","minutes":null,"lo":["LO5","LO6"]},{"id":"reproduction-is-the-test","n":32,"title":"A README is proven only when someone else rebuilds from it alone","kind":"content","session":4,"hash":"4a9731fc","md":"#### [day3#reproduction-is-the-test] A README is proven only when someone else rebuilds from it alone\n\n*The last test of a project*\n\n- **A clean workspace.** An empty folder, a clone, nothing from your own setup.\n- **Literal steps.** Type what is written, not what you know was meant.\n- **An issue per failure.** The author fixes the README, not you, silently.","notes":"Lab 3.4 is the method of the capstone's peer reproduction, worth 30 of the repository's 100: tell the room now. The case is the systems administrator's visits report, a second small project of the network, so nobody has seen it before.","minutes":null,"lo":["LO5","LO6"]},{"id":"follow-literally","n":33,"title":"An expert's quiet workaround hides the defect from the author","kind":"content","session":4,"hash":"71042e71","md":"#### [day3#follow-literally] An expert's quiet workaround hides the defect from the author\n\n*Why literally*\n\n```bash\n# file: README of the visits report, step 4\nuv run python visits/report.py --month 2026-10\n```\n\n```bash\n# file: what happens\n    from visits.counts import totals\nModuleNotFoundError: No module named 'visits'\n```\n\nYou may know that `python -m visits.report` works. Use it to go on, and still file the issue: the next reader may not know.","notes":"Real output from the course's Lab 3.4 run. A script run by its path puts its own folder on the import path, not the project's; -m runs it as a module from the project folder. This is the checkpoint's misconception.","minutes":null,"lo":["LO5"]},{"id":"good-issue","n":34,"title":"Step, command, what happened, what was promised","kind":"content","session":4,"hash":"632816e0","md":"#### [day3#good-issue] Step, command, what happened, what was promised\n\n*An issue the author can act on*\n\n```markdown\n\u003c!-- file: issues/01-install.md -->\n# uv sync --locked fails: the lock file is out of date\n\nStep: 2, \"Install exactly what the lock file says\"\nCommand:   uv sync --locked\nWhat happened:\n    error: The lockfile at `uv.lock` needs to be updated, but `--locked` was provided.\nWhat the README says should happen: the packages install from the lock file.\nWorkaround: uv lock, then uv sync; but then I install versions nobody tested.\n```","notes":"From the reference issues of Lab 3.4 (labs/solutions/files/issue-1.md), with the real error. One problem per issue, so each can be fixed and closed on its own. \"It doesn't work\" with no command is the most common bad issue: ask the author of such an issue to rerun and paste.","minutes":null,"lo":["LO6"]},{"id":"three-failed-steps","n":35,"title":"Three of five README steps failed on a clean workspace","kind":"content","session":4,"hash":"2203a5f3","md":"#### [day3#three-failed-steps] Three of five README steps failed on a clean workspace\n\n*The visits report, from the course's run of Lab 3.4*\n\n| Step | Result | Cause |\n| --- | --- | --- |\n| 2 · `uv sync --locked` | failed | pyproject.toml gained a package; the lock was not updated |\n| 3 · `uv run pytest` | passed | (and, without `--frozen`, silently rewrote `uv.lock`) |\n| 4 · `python visits/report.py` | failed | run by path: the package is not importable |\n| 5 · compare the table | failed | BR03: 4,611 printed, 5,023 in the README |","notes":"The systems administrator believed his README worked, because on his laptop the environment and the old table were already there. Every one of these faults would have been caught by a lock check in CI (step 2), a README command that he actually ran (step 4) and the README checker of Lab 3.3 (step 5).","minutes":null,"lo":["LO5","LO6"]},{"id":"checkpoint-4","n":36,"title":"Step 4 fails, and you know the fix","kind":"quiz","session":4,"hash":"f9f035d0","md":"#### [day3#checkpoint-4] Step 4 fails, and you know the fix\n\n*Checkpoint*\n\n**Question:** Reproducing the systems administrator's README, step 4 fails with `ModuleNotFoundError`. You know `python -m visits.report` works. What do you do?\n\n- A. Use -m and move on; the step works now\n- B. Use -m to go on, and file an issue with the command, the error and the workaround\n- C. Edit the README on main yourself\n- D. Stop the reproduction: the README is broken","notes":"Answer: B. The stretch of the lab is the polite version of C: a branch and a pull request that fix it, linked to the issue.","minutes":null,"lo":["LO5"]},{"id":"lab-3-4","n":37,"title":"Rebuild from the README alone","kind":"lab","session":4,"hash":"2c5c495d","md":"#### [day3#lab-3-4] Rebuild from the README alone\n\nLab 3.4 · 25 min\n\nRebuild a supplied project from its README alone on a clean workspace and file an issue for each failed step.\n\n[D3_4_reproduce_readme.html](https://sdaiaacademy.github.io/fn-102/labs/D3_4_reproduce_readme.html)\n\n- [ ] Clone into a clean workspace (3 min)\n- [ ] Follow each step literally and log what happens (10 min)\n- [ ] File one issue per failed step (8 min)\n- [ ] Swap issues with a neighbour and confirm one (4 min)\n- [ ] ✱ Stretch: Propose the fix for one issue as a branch with a pull request description","notes":"Keep it on time: the capstone kickoff follows. Usual problems: participants \"fix\" the README instead of filing issues; one issue for all three failures; uv run pytest rewriting uv.lock unnoticed (ask: did git status change after step 3?). Expected: three issues (install, run command, BR03).","minutes":null,"lo":[]},{"id":"capstone-kickoff","n":38,"title":"Your own repository that a classmate rebuilds from its README","kind":"content","session":4,"hash":"7cb28b26","md":"#### [day3#capstone-kickoff] Your own repository that a classmate rebuilds from its README\n\n*Capstone kickoff*\n\n- **Choose one.** Your own small project with synthetic or open data, or the loans report at v1.0.0 plus one new metric.\n- **Submit a public repository with.** a lock file; tests in a pipeline, green on main and red on a seeded defect; one merged pull request with answered review; a README of measured results.\n\n> **Public means published.** No key, no personal data, no large output in any commit: `git log --all -p` is read.","notes":"The brief is in labs/capstone/README.md. Assessment: supervised AI-off check 30%, capstone repository 50% (peer reproduction 30, history and review 20, tests and CI 25, README with measured results 25), live defence 20%. Passing: 70% overall, at least 60% on the AI-off check, and a peer reproduction that succeeds after at most one round of fixes. AI may be used in the capstone, provided each step can be done live.","minutes":null,"lo":["LO4","LO5","LO6"]},{"id":"capstone-day-plan","n":39,"title":"Morning: reproduce a peer's repository. Afternoon: a ten-minute defence","kind":"content","session":4,"hash":"c210cbb3","md":"#### [day3#capstone-day-plan] Morning: reproduce a peer's repository. Afternoon: a ten-minute defence\n\n*How the capstone day runs*\n\n- **Peer reproduction.** Clone a classmate's link into an empty folder, follow the README, file an issue per failure. One round of fixes, then reproduce again.\n- **The defence.** Four minutes on your repository and results, six minutes of live tasks the assessor chooses: an undo, and a conflict to resolve.\n\n> **Tonight.** Make the repository public, push, and send the link; check that a fresh clone passes `uv sync --locked` and `uv run pytest`.","notes":"Collect the links before the end of the day and pair the reproductions so nobody reproduces their own friend's work only. The follow-up task after the course: close every issue the peer filed and record a second clean reproduction by another person.","minutes":null,"lo":["LO1","LO4"]},{"id":"wrap-up","n":40,"title":"Three things from today","kind":"content","session":4,"hash":"12b11580","md":"#### [day3#wrap-up] Three things from today\n\n*Day 3 · What to keep*\n\n- **Test the edges.** Small hand-made data; the empty month and the boundary; a test that can fail.\n- **Every push, a clean machine.** Install from the lock, run the tests, read the red runs.\n- **Numbers with their command.** A README a stranger follows to the same results, checked, tagged and reproduced.","notes":"Close the three days with the case: the folder the analyst left on Day 1 is now a repository the systems administrator can rebuild, the head of branch services can trust and the data protection officer can let others see. Ask each participant for the one habit they will keep.","minutes":null,"lo":[]},{"id":"next","n":41,"title":"Bring a public repository a stranger can rebuild","kind":"content","session":4,"hash":"285e85ae","md":"#### [day3#next] Bring a public repository a stranger can rebuild\n\n*Before the capstone day*\n\n- Push your capstone repository and share the link with the trainer\n- Clone it into an empty folder and follow your own README, literally\n- Rehearse once: undo a commit with revert, merge a branch with a conflict","notes":"Remind them of the AI policy for the capstone: assistants are allowed, but every step must be performed live in the defence. The supervised AI-off check is part of the capstone day's assessment as well.","minutes":null,"lo":[]}],"activities":[{"id":"review-day2-q1","slide":"review-day2","type":"single","prompt":"The systems administrator added a package to pyproject.toml, committed, and forgot uv lock. The analyst runs uv sync --locked on a fresh clone. What happens?","options":[{"key":"A","text":"uv updates the lock and installs the new package"},{"key":"B","text":"uv installs the old lock and ignores the new package"},{"key":"C","text":"uv stops with an error: the lock needs to be updated"},{"key":"D","text":"uv falls back to requirements.txt"}],"correct":[2],"explanation":"--locked checks that the lock still matches the declared dependencies and refuses to go on when it does not. Today's pipeline uses exactly that.","misconceptions":["Believes --locked updates the lock: it refuses to","Believes the lock wins silently: that is --frozen, without the check","","Believes uv falls back to pip: it never reads requirements files on its own"],"lo":["LO5"]},{"id":"checkpoint-1-q1","slide":"checkpoint-1","type":"single","prompt":"You want a unit test that would catch the September crash. Which test is best?","options":[{"key":"A","text":"Run the report on the October log and check it does not crash"},{"key":"B","text":"Compare the printed September table with a saved copy"},{"key":"C","text":"Check that renewal_rate exists in loans.metrics"},{"key":"D","text":"Call renewal_rate with no events and expect None"}],"correct":[3],"explanation":"The edge is an empty month. A test that builds exactly that case, by hand, fails for the right reason and runs in a moment.","misconceptions":["Believes realistic data finds edges: the October log has no empty branch at all","Tests the screen, not the calculation: the crash happens before anything is printed","Believes coverage of names proves behaviour: an existing function can still divide by zero",""],"lo":["LO6"]},{"id":"checkpoint-2-q1","slide":"checkpoint-2","type":"single","prompt":"The membership officer's tests pass on his laptop but the pipeline, which runs uv sync --locked and uv run pytest, is red at the install step. What is the most likely cause?","options":[{"key":"A","text":"He added a package to pyproject.toml and did not commit an updated uv.lock"},{"key":"B","text":"The runner is slower than his laptop"},{"key":"C","text":"The pipeline tested an older commit"},{"key":"D","text":"One of his tests is flaky"}],"correct":[0],"explanation":"--locked stops when the lock does not match pyproject.toml. His laptop relocked silently; the runner refuses.","misconceptions":["","Blames the runner for a step it reports clearly: the install step failed, not the tests","Believes CI runs tests on old code: it runs the pushed commit","Thinks a red run means a failing test: the tests never ran"],"lo":["LO6"]},{"id":"checkpoint-3-q1","slide":"checkpoint-3","type":"single","prompt":"Four versions of the same sentence in a README. Which one lets a peer reproduce the result?","options":[{"key":"A","text":"\"BR01's overdue rate in October is 19.5%, as checked by the team.\""},{"key":"B","text":"\"BR01's overdue rate in October is 19.5% (see the screenshot).\""},{"key":"C","text":"\"BR01's overdue rate in October is 19.5%: uv run python -m loans.report --month 2026-10, at v1.0.0.\""},{"key":"D","text":"\"BR01's overdue rate in October is 19.497%.\""}],"correct":[2],"explanation":"A command and a version let anyone rerun the calculation on the same code and data and compare.","misconceptions":["Believes authority makes a number checkable: nobody can rerun a statement","Believes a screenshot is evidence: it shows a result, not how to get it","","Believes precision means reproducibility: more decimals are still a claim without a method"],"lo":["LO6"]},{"id":"checkpoint-4-q1","slide":"checkpoint-4","type":"single","prompt":"Reproducing the systems administrator's README, step 4 fails with ModuleNotFoundError. You know python -m visits.report works. What do you do?","options":[{"key":"A","text":"Use -m and move on; the step works now"},{"key":"B","text":"Use -m to go on, and file an issue with the command, the error and the workaround"},{"key":"C","text":"Edit the README on main yourself"},{"key":"D","text":"Stop the reproduction: the README is broken"}],"correct":[1],"explanation":"The workaround lets you check the remaining steps; the issue makes sure the author fixes the README for everyone.","misconceptions":["Believes a known fix makes the failure unimportant: the README stays wrong for the next reader","","Changes someone else's project without review: the author learns nothing and may not agree","Believes one failure ends the reproduction: later steps can still be checked"],"lo":["LO5"]}],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"day3.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

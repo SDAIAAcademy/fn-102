@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="lab" data-track="foundations">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1.4 · Recover and revert · Command Line, Git and Reproducible Projects</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="D1_4_recover_revert.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo"></div><nav><a href="../index.html">Course page</a><a href="../slides/day1.html#lab-1-4">Back to the slides</a></nav></div>
+<span class="tag">Lab 1.4</span>
+<h1>Recover and revert</h1>
+<p>Recover a deleted function and revert a bad commit on a supplied repository, keeping every existing commit. AI off for the first attempt.</p>
+<div class="meta"><span>25 minutes</span><span>Day 1</span><span>Session 4: Reading and undoing history</span></div>
+</div>
+</header>
+<main class="wrap">
+<article class="lab" data-lab="1.4">
+  <div class="box goal">
+    <h3>Goal</h3>
+    <p>The head of branch services says two things are wrong with the October report: the "Loans per member" column has vanished, and the renewal rates look too low. Find the two commits responsible in a repository the team already shares, and undo each without losing any commit.</p>
+  </div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>The workspace; this lab starts from the tag <code>start/1.4</code> (commit <code>c755138</code>): ten commits by the analyst, the systems administrator and the membership officer</li>
+    <li>AI policy: <b>off</b> for the first attempt. Use <code>git help &lt;command&gt;</code>; ask the trainer after ten minutes</li>
+  </ul>
+
+  <div class="step">
+    <h3>Read the graph with git log --oneline --graph <span class="min">4 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run lab.py start 1.4
+cd 1.4/loans-report
+git log --oneline --graph
+git log --stat -n 3</code></pre>
+    <p>Which commits touched <code>loans/metrics.py</code>? <code>git log --oneline -- loans/metrics.py</code> answers it.</p>
+  </div>
+
+  <div class="step">
+    <h3>Find the commit that deleted loans_per_member <span class="min">5 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">git log --oneline -S'def loans_per_member' -- loans/metrics.py
+git show 0b35a88</code></pre>
+    <p><code>-S</code> finds the commits that added or removed the text. The newest one is the deletion. Read the whole commit: what else did it change that you want to keep?</p>
+  </div>
+
+  <div class="step">
+    <h3>Restore the function from the commit before it <span class="min">6 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">git show 0b35a88^:loans/metrics.py | less     # the file just before the deletion</code></pre>
+    <p>Copy <code>loans_per_member</code> back into <code>loans/metrics.py</code> (give it a docstring like its neighbours) and put the column back in <code>loans/report.py</code>: the commit's diff shows the two lines. Run the report, then commit.</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run --with-requirements requirements.txt python -m loans.report --month 2026-10
+git commit -am "Restore loans_per_member and its report column"</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Find the renewal-rate commit and revert it <span class="min">6 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">git log --oneline --grep='renewal'
+git show b99f2d3
+git revert b99f2d3</code></pre>
+    <p>The renewal rate now divides by every event, not by loans. <code>git revert</code> adds a new commit that undoes it; the bad commit stays in the history, where everyone can see what happened.</p>
+  </div>
+
+  <div class="step">
+    <h3>Check: the report is right and no commit was lost <span class="min">4 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">git log --oneline --graph | head -n 4
+git merge-base --is-ancestor start/1.4 HEAD &amp;&amp; echo "every old commit is still here"
+uv run ../../lab.py check 1.4</code></pre>
+    <p>BR01's renewal rate should read 21.2%.</p>
+  </div>
+
+  <div class="step stretch">
+    <h3>✱ Stretch</h3>
+    <p>Write one line for the head of branch services on why <code>git reset --hard 0b35a88^</code> would have been wrong here once others have pulled the branch, even though it "fixes" both problems at once.</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <ol class="checks">
+    <li>Why not <code>git revert 0b35a88</code> for the deleted function?</li>
+    <li>What does <code>0b35a88^</code> mean?</li>
+    <li>After your revert, how many commits does the history have, and which one would a newcomer read to learn what happened?</li>
+    <li>On paper, without a terminal: annotate the graph of <code>labs/practice/history_graph.md</code> with the commit and the command for each of its three mistakes.</li>
+  </ol>
+
+  <details class="instructor">
+    <summary>For the trainer</summary>
+    <p>The ids are the same on every machine: the tidy commit is <code>0b35a88</code>, the bad renewal commit <code>b99f2d3</code>, the membership officer's Markdown commit <code>f593423</code> in between. Before the revert BR01 shows 9.5% (33 renewals over 348 events); after, 21.2% (33 over 156 loans).</p>
+    <p>Reverting the tidy commit would bring the function back but throw away its docstrings and may conflict with the Markdown commit: let a participant try it and read the result. <code>git reset</code> rewrites shared history: on a pushed branch, everyone else's copy disagrees with yours. Hold the AI-off rule for the first ten minutes; the supervised check asks the same questions. Solution: <code>labs/solutions/S1_4.sh</code>.</p>
+  </details>
+</article>
+<nav class="pager"><a href="D1_3_first_commits.html" rel="prev">← Previous lab</a><a href="D2_1_pull_request.html" rel="next">Next lab →</a></nav>
+</main>
+<footer><div class="wrap">SDAIA Academy · Data &amp; AI Foundations Track · Command Line, Git and Reproducible Projects<br><span class="muted">Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 1e981af</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T16:50:43Z","version":"2027.1.0","commit":"1e981af"},"course":{"id":"fn-102","code":"FN-102","title":"Command Line, Git and Reproducible Projects","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-102/","repo":"SDAIAAcademy/fn-102","home":"../index.html"},"lab":{"id":"1.4","title":"Recover and revert","summary":"Recover a deleted function and revert a bad commit on a supplied repository, keeping every existing commit. AI off for the first attempt.","minutes":25,"day":1,"unit":"Day 1","session":4,"deck":"../slides/day1.html#lab-1-4","prev":"D1_3_first_commits.html","next":"D2_1_pull_request.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

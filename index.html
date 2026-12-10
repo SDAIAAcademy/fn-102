@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="page" data-track="foundations">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command Line, Git and Reproducible Projects · SDAIA Academy</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<meta name="description" content="Turn a fragile analysis folder into a project another person can rebuild, review and trust">
+<link rel="icon" href="_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="describedby" href="llms.txt">
+<link rel="stylesheet" href="_engine/academy.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo" id="logo"></div><nav><a href="slides/day1.html">Slides</a><a href="practice.html">Practice</a><a href="index.md" type="text/markdown">Markdown</a></nav></div>
+<div class="kicker">Data &amp; AI Foundations Track · SDAIA Academy · FN-102</div>
+<h1>Command Line, Git and Reproducible Projects<span class="sub ar" lang="ar" dir="rtl">سطر الأوامر وGit والمشاريع القابلة لإعادة الإنتاج</span></h1>
+<p>Turn a fragile analysis folder into a project another person can rebuild, review and trust</p>
+<div class="meta"><span class="track">Data &amp; AI Foundations Track</span><span>3 teaching days + capstone day</span><span>21 hours</span><span>Level 100</span><span>Foundations badge</span></div>
+</div>
+</header>
+<main class="wrap">
+<h2>About the course</h2>
+<p>Participants take a working but fragile analysis project and make it something another person can rebuild, review and trust. The case is a fictional public library network whose monthly loans report sits in one folder with hard-coded paths, no history, unpinned packages and a key in a configuration file. Over three days they script the shell, put the project under version control, review and merge through pull requests, lock the environment, add tests that run on every push, and write a README that reports measured results. A peer then rebuilds it on a clean machine.</p>
+<p><b>Who it is for:</b> Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.</p>
+<p><b>Format:</b> Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task</p>
+<h2>The case study</h2>
+<div class="note info"><b>Sanabel Public Library Network.</b> Sanabel Public Library Network is a fictional network of six branch libraries whose monthly loans report lives in one analyst's folder: a drive path in the configuration, no history, unpinned packages, an access key in a settings file and a dump of borrower records beside the code. Participants make it reproducible: they script the shell over the loan logs, put the report under Git, review and merge through pull requests, lock the environment, clean the history, add tests that run on every push and write a README whose numbers a colleague reproduces. All data is synthetic and generated with a fixed seed.</div>
+<h2>The course</h2>
+<div class="day">
+<div class="day-head c-teal"><div><div class="t">Day 1 · 4 sessions · 4 labs</div><h3>Shell and history</h3></div><a class="btn" href="slides/day1.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Working in the shell</b><br>Paths, the working folder, permissions and environment variables, on the loans report as it was found<ul><li>Navigate a project tree with absolute and relative paths</li><li>Read a permission error and change a file's permissions</li><li>Set an environment variable for one command and for a session</li></ul></td><td><a href="labs/D1_1_three_faults.html">Lab 1.1 · Three faults in the project tree</a> <span class="muted">(25 min)</span></td></tr>
+<tr><td>2</td><td><b>Pipelines over text</b><br>Streams, pipes, redirection, filters and exit codes over three months of loan logs<ul><li>Chain filters with pipes to answer a counting question</li><li>Redirect output and errors to files</li><li>Use exit codes to make a script stop or continue</li></ul></td><td><a href="labs/D1_2_loan_pipelines.html">Lab 1.2 · One pipeline per question</a> <span class="muted">(25 min)</span></td></tr>
+<tr><td>3</td><td><b>First commits</b><br>The working tree, the staging area and commits, with an ignore file that keeps outputs, dumps and keys out<ul><li>Explain what the working tree, the staging area and a commit each hold</li><li>Write an ignore file for outputs, caches, dumps and secrets</li><li>Make small commits with messages that say why</li></ul></td><td><a href="labs/D1_3_first_commits.html">Lab 1.3 · Five small commits</a> <span class="muted">(25 min)</span></td></tr>
+<tr><td>4</td><td><b>Reading and undoing history</b><br>Reading the graph, finding the commit that changed a line, restoring and reverting without rewriting shared history<ul><li>Read a history graph and name what each commit changed</li><li>Find the commit that removed a function and restore it</li><li>Undo a pushed commit with revert instead of reset</li></ul></td><td><a href="labs/D1_4_recover_revert.html">Lab 1.4 · Recover and revert</a> <span class="muted">(25 min)</span></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-cyan"><div><div class="t">Day 2 · 4 sessions · 4 labs</div><h3>Collaborate and lock</h3></div><a class="btn" href="slides/day2.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Branches and pull requests</b><br>Branches as pointers, remotes, pushing over SSH, and pull requests with a review that is answered<ul><li>Create a branch, commit on it and push it to a remote</li><li>Write a pull request description a reviewer can act on</li><li>Answer review comments with new commits, not new branches</li></ul></td><td><a href="labs/D2_1_pull_request.html">Lab 2.1 · A pull request for the overdue rate</a> <span class="muted">(25 min)</span></td></tr>
+<tr><td>2</td><td><b>Merge conflicts</b><br>How a three-way merge decides, what conflict markers mean, and resolving so that both sides' work survives<ul><li>Explain how a three-way merge uses the common ancestor</li><li>Read conflict markers and resolve them by hand</li><li>Verify after a merge that both changes still work</li></ul></td><td><a href="labs/D2_2_merge_conflict.html">Lab 2.2 · Both changes survive</a> <span class="muted">(25 min)</span></td></tr>
+<tr><td>3</td><td><b>Environments and lock files</b><br>Virtual environments, declared dependencies, lock files and a pinned interpreter, so that a clean machine installs the same thing<ul><li>Explain the difference between a declared range and a locked version</li><li>Declare dependencies, pin the interpreter and lock them with one tool</li><li>Rebuild an environment from nothing and compare the output</li></ul></td><td><a href="labs/D2_3_lock_rebuild.html">Lab 2.3 · Lock and rebuild</a> <span class="muted">(25 min)</span></td></tr>
+<tr><td>4</td><td><b>Secrets and large files</b><br>Where keys, personal data, large outputs and machine paths leak into a project, and the order of the fix: rotate, then clean, then block<ul><li>Find a secret and a data dump anywhere in a repository's history</li><li>Rotate a leaked key before rewriting history</li><li>Add a hook that blocks the same mistake next time</li></ul></td><td><a href="labs/D2_4_leaks_history.html">Lab 2.4 · Leaks out of history</a> <span class="muted">(25 min)</span></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-coral"><div><div class="t">Day 3 · 4 sessions · 4 labs</div><h3>Test, automate, report</h3></div><a class="btn" href="slides/day3.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Tests for calculations</b><br>Unit tests for the rate functions with small synthetic records, including the empty month that crashes the report<ul><li>Write unit tests that state an expected value</li><li>Build small synthetic test data by hand</li><li>Turn an edge case into a failing test before fixing it</li></ul></td><td><a href="labs/D3_1_rate_tests.html">Lab 3.1 · Tests for the rates</a> <span class="muted">(25 min)</span></td></tr>
+<tr><td>2</td><td><b>Continuous integration</b><br>A pipeline that installs from the lock file and runs the tests on every push, green on main and red on a defect<ul><li>Read a workflow file: trigger, runner, steps</li><li>Write a pipeline that installs from the lock file and runs the tests</li><li>Read a failing run and find the failing test</li></ul></td><td><a href="labs/D3_2_ci_pipeline.html">Lab 3.2 · A pipeline on every push</a> <span class="muted">(25 min)</span></td></tr>
+<tr><td>3</td><td><b>A README that reports results</b><br>Rebuild steps a stranger can follow, a results table produced by one command, a change log and a tagged release<ul><li>Write rebuild steps that start from a clean clone</li><li>Report a result together with the command that produced it</li><li>Record a release in a change log and a tag</li></ul></td><td><a href="labs/D3_3_results_readme.html">Lab 3.3 · Results with their command</a> <span class="muted">(25 min)</span></td></tr>
+<tr><td>4</td><td><b>Reproduction from a README</b><br>Following a README literally on a clean workspace, and filing issues another person can act on; the capstone brief<ul><li>Rebuild a project from its README alone</li><li>Write an issue with the step, the command, the output and the expected result</li><li>Plan the capstone repository against the rubric</li></ul></td><td><a href="labs/D3_4_reproduce_readme.html">Lab 3.4 · Rebuild from the README alone</a> <span class="muted">(25 min)</span></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-amber"><div><div class="t">Capstone</div><h3>Capstone: a reproducible repository and its defence</h3></div><a class="btn" href="slides/capstone.html">Open the slides</a></div>
+<div class="scroll"><table><tr><td>Peer reproduction in the morning, a ten-minute defence with an undo and a conflict in the afternoon</td></tr></table></div>
+</div>
+<h2>Capstone</h2>
+<div class="two">
+<div><p>The participant's own small project, or the library report extended with one new metric, submitted as a public repository with a lock file, passing continuous integration and a README of measured results; assessed by a peer reproduction and a ten-minute defence in which the participant undoes a change and resolves a conflict on request</p><p><b>What you submit:</b> A public repository link (GitHub, or the cohort's Forgejo or GitLab when it uses one) with a lock file, a passing pipeline, the history and review of at least one merged pull request, and a README of measured results with the command that produced them. Capstone data must be synthetic or open.</p><p><b>Format:</b> 4 min talk and demo · 6 min Q&amp;A</p></div>
+<div><h3>Rubric</h3><div class="bar c-teal"><span>Peer reproduction<i style="--w:100%"></i></span><b>30%</b></div><div class="bar c-cyan"><span>History and review<i style="--w:67%"></i></span><b>20%</b></div><div class="bar c-coral"><span>Tests and continuous integration<i style="--w:83%"></i></span><b>25%</b></div><div class="bar c-purple"><span>README with measured results<i style="--w:83%"></i></span><b>25%</b></div></div>
+</div>
+<h2>Outcomes</h2>
+<p>By the end of the course, participants can:</p>
+<div class="day"><div class="scroll"><table>
+<tr><th></th><th>Outcomes</th><th>Level</th><th>Evidence</th></tr>
+<tr><td><b>LO1</b></td><td>Explain what a commit, a branch, a merge and a pull request record, and how each can be undone safely, given a printed history graph of a shared repository and three described mistakes</td><td>Awareness</td><td>an annotated graph naming the commit to restore and the command to use for each mistake</td></tr>
+<tr><td><b>LO2</b></td><td>Identify where secrets, personal data, large outputs and machine-specific paths leak into a project, given a seeded repository</td><td>Awareness</td><td>a findings list that matches at least five of six seeded problems, with the fix for each</td></tr>
+<tr><td><b>LO3</b></td><td>Use shell pipelines, redirection and exit codes to inspect and summarise files without writing a program, given a folder of synthetic loan logs</td><td>Applied</td><td>a script of five commands whose outputs match the reference counts</td></tr>
+<tr><td><b>LO4</b></td><td>Use branches, pull requests and review comments to integrate a change, resolving a merge conflict without losing either side's work, given a shared repository worked on in teams of three</td><td>Applied</td><td>a merged pull request with review comments answered and a readable history</td></tr>
+<tr><td><b>LO5</b></td><td>Configure a project environment with declared dependencies and a lock file so that it installs identically on a clean machine, given the library project with unpinned packages</td><td>Applied</td><td>a lock file and an install log from a second machine that runs the report unchanged</td></tr>
+<tr><td><b>LO6</b></td><td>Implement tests that run in continuous integration and a README that reports measured results with the command that produced them, given the report's calculation functions</td><td>Applied</td><td>a passing pipeline, a failing run on a seeded defect, and a README a peer follows to reproduce the same numbers</td></tr>
+</table></div></div>
+<h2>Tools</h2>
+<div class="grid">
+<div class="card c-teal"><h3>Version control and hosting</h3><p>Git with Forgejo or Gitea · Git with GitLab or GitHub</p></div>
+<div class="card c-cyan"><h3>Shell</h3><p>Bash or Zsh · Git Bash or a Linux subsystem on Windows</p></div>
+<div class="card c-coral"><h3>Environment and lock-file manager</h3><p>uv · Poetry · pip-tools</p></div>
+<div class="card c-purple"><h3>Test runner</h3><p>pytest · unittest</p></div>
+<div class="card c-green"><h3>Continuous integration</h3><p>Forgejo Actions · GitLab CI · GitHub Actions</p></div>
+<div class="card c-teal"><h3>Secret scanning and hooks</h3><p>gitleaks with pre-commit · the host's built-in secret scanning</p></div>
+</div>
+<h2>Before you start</h2>
+<h3>Prerequisites</h3>
+<ul><li>FN-101 Python for Data and AI Work</li><li>Opens a terminal and runs a Python script with arguments</li><li>Setup: a laptop with Git, a Bash shell (Git Bash on Windows) and uv. Run the setup check of Day 1 before the course; see labs/README.md. Nothing downloads a model and no lab needs a key.</li></ul>
+<div class="note tip">The labs are pages in your browser, linked from the table above and from the slides.</div>
+<h2>Sources</h2>
+<h3>Shell and Git</h3>
+<ul><li><a href="https://www.gnu.org/software/bash/manual/bash.html">GNU Bash Reference Manual</a></li><li><a href="https://git-scm.com/book/en/v2">Pro Git, second edition</a></li><li><a href="https://git-scm.com/docs/git-revert">git revert documentation</a></li><li><a href="https://git-scm.com/docs/git-restore">git restore documentation</a></li><li><a href="https://git-scm.com/docs/gitignore">gitignore documentation</a></li><li><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent">GitHub Docs: Generating a new SSH key</a></li></ul>
+<h3>Environments and lock files</h3>
+<ul><li><a href="https://docs.astral.sh/uv/concepts/projects/sync/">uv: Locking and syncing</a></li><li><a href="https://docs.astral.sh/uv/concepts/projects/layout/">uv: Project structure and files</a></li><li><a href="https://docs.python.org/3/library/venv.html">Python docs: venv</a></li><li><a href="https://packaging.python.org/en/latest/specifications/pylock-toml/">Python Packaging User Guide: pylock.toml specification</a></li><li><a href="https://python-poetry.org/docs/basic-usage/">Poetry: Basic usage</a></li><li><a href="https://pip-tools.readthedocs.io/en/stable/">pip-tools documentation</a></li></ul>
+<h3>Tests and continuous integration</h3>
+<ul><li><a href="https://docs.pytest.org/en/stable/">pytest documentation</a></li><li><a href="https://docs.astral.sh/uv/guides/integration/github/">uv: Using uv in GitHub Actions</a></li><li><a href="https://forgejo.org/docs/latest/user/actions/overview/">Forgejo Actions overview</a></li><li><a href="https://docs.gitea.com/usage/actions/overview">Gitea Actions overview</a></li><li><a href="https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions">GitHub Actions: Workflow syntax</a></li><li><a href="https://docs.gitlab.com/ci/">GitLab CI/CD</a></li></ul>
+<h3>Secrets and releases</h3>
+<ul><li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">GitHub Docs: Removing sensitive data from a repository</a></li><li><a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection">GitHub Docs: About push protection</a></li><li><a href="https://github.com/newren/git-filter-repo">git-filter-repo</a></li><li><a href="https://github.com/gitleaks/gitleaks">gitleaks</a></li><li><a href="https://pre-commit.com/">pre-commit</a></li><li><a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog 1.1.0</a></li><li><a href="https://semver.org/">Semantic Versioning 2.0.0</a></li></ul>
+<h3>National references</h3>
+<ul><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/DataClassificationPolicy.pdf">SDAIA: Data Classification Policy</a></li><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf">SDAIA: Personal Data Protection Law</a></li><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf">SDAIA: Implementing Regulation of the Personal Data Protection Law</a></li><li><a href="https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/Academic-Programs-Standards-Framework-Q3.pdf">SDAIA: Academic Programs Standards Framework</a></li></ul>
+<h2>Files and links</h2>
+<div class="files">
+<a href="practice.html"><b>practice.html</b><span>Practice questions with feedback</span></a>
+<a href="index.md"><b>index.md</b><span>This page as Markdown, for an AI assistant</span></a>
+<a href="llms.txt"><b>llms.txt</b><span>The course for AI assistants (llms.txt)</span></a>
+<a href="https://github.com/SDAIAAcademy/fn-102"><b>SDAIAAcademy/fn-102</b><span>The course repository</span></a>
+</div>
+</main>
+<footer><div class="wrap">SDAIA Academy · Data &amp; AI Foundations Track · Command Line, Git and Reproducible Projects<br><span class="muted">Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 1e981af</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T16:50:43Z","version":"2027.1.0","commit":"1e981af"},"course":{"id":"fn-102","code":"FN-102","title":"Command Line, Git and Reproducible Projects","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-102/","repo":"SDAIAAcademy/fn-102","home":"index.html"},"ai":{"context":{"course":"context/course.md","courseJs":"context/course.js","day":null,"llms":"llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="_engine/academy.js"></script>
+</body>
+</html>
