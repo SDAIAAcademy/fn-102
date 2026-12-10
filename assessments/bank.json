@@ -1,0 +1,1026 @@
+{
+  "format": "academy-bank",
+  "version": 1,
+  "questions": [
+    {
+      "id": "fn102-d1-relative-path",
+      "type": "single",
+      "prompt": "The systems administrator copies the loans report to his own laptop and runs it from the project folder. The settings say data_dir = D:/LibraryShare/loans/raw. What is the best fix?",
+      "options": [
+        "Change data_dir to data/raw, read relative to the project",
+        "Change data_dir to his own full path",
+        "Copy the logs to a D: drive on his laptop",
+        "Run the report from the scripts folder"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A path relative to the project works on every machine that has the project; a full path only works on one.",
+      "misconceptions": [
+        "",
+        "Swaps one machine's path for another's: the next colleague hits the same fault",
+        "Bends the machine to fit the file: the fault stays for everyone else",
+        "Believes the working folder changes where an absolute path points"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day1",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d1-env-one-command",
+      "type": "single",
+      "prompt": "The analyst runs LOANS_DATA_DIR=data/raw uv run python -m loans.report --month 2026-10, then, in the same terminal, uv run python -m loans.report --month 2026-09. Which data folder does the second run use?",
+      "options": [
+        "data/raw, because the variable was set earlier in this terminal",
+        "The data_dir of the settings file, because the variable was set for one command only",
+        "None: the second run fails because the variable was removed",
+        "The folder the terminal is in"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "VAR=value before a command sets it for that command only; export would keep it for the session.",
+      "misconceptions": [
+        "Confuses a variable set for one command with an exported one",
+        "",
+        "Believes an unset variable is an error: the report falls back to its settings",
+        "Confuses an environment variable with the working folder"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day1",
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d1-uniq-sort",
+      "type": "single",
+      "prompt": "The head of branch services wants loans per branch for October. Which pipeline gives one line per branch with its count?",
+      "options": [
+        "grep '|LOAN|' loans-2026-10.log | cut -d'|' -f2 | uniq -c",
+        "grep -c '|LOAN|' loans-2026-10.log | sort | uniq",
+        "grep '|LOAN|' loans-2026-10.log | cut -d'|' -f2 | sort | uniq -c",
+        "cut -d'|' -f2 loans-2026-10.log | sort | uniq -c"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "uniq counts neighbouring equal lines, so sort first; the grep keeps loans only.",
+      "misconceptions": [
+        "Believes uniq counts all equal lines: it counts runs, so the interleaved branches give many rows",
+        "Believes grep -c gives per-group counts: it prints one total",
+        "",
+        "Forgets the filter: renewals, returns and the header are counted too"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d1-exit-code",
+      "type": "single",
+      "prompt": "A monthly script starts with set -e. Its third line is grep -c 'br0' data/raw/loans-2026-10.log, and October has no lower-case codes. What happens?",
+      "options": [
+        "It prints 0 and goes on",
+        "It prints nothing and goes on",
+        "It stops with a syntax error",
+        "It prints 0 and stops, because grep exits with 1 when nothing matches"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "grep exits with 1 when no line matches, and set -e stops the script at the first command that exits with anything but 0.",
+      "misconceptions": [
+        "Believes a printed 0 means success: the exit code, not the output, decides",
+        "Believes grep -c prints nothing when there is no match",
+        "Mistakes a failing command for a syntax error",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d1-redirect-both",
+      "type": "single",
+      "prompt": "You want the whole output of uv sync --locked, errors included, in install.log. Which command does it?",
+      "options": [
+        "uv sync --locked > install.log 2>&1",
+        "uv sync --locked > install.log",
+        "uv sync --locked 2> install.log > install.log",
+        "uv sync --locked | install.log"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "> sends stdout to the file, and 2>&1 then sends stderr to the same place.",
+      "misconceptions": [
+        "",
+        "Forgets that errors go to a second stream",
+        "Opens the file twice: the two streams overwrite each other",
+        "Confuses a pipe, which feeds a program, with a redirection to a file"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day1",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d1-staging",
+      "type": "single",
+      "prompt": "You edit loans/metrics.py and README.md, then run git add README.md and git commit -m \"Say how to run the report\". Where is the change to metrics.py now?",
+      "options": [
+        "In the commit, with the README",
+        "Only in the working tree, not staged and not committed",
+        "In the staging area, waiting for the next commit",
+        "Lost: git commit discards unstaged changes"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Only staged changes go into a commit; the edit to metrics.py stays in the working tree until you add it.",
+      "misconceptions": [
+        "Believes a commit takes every changed file",
+        "",
+        "Believes editing a file stages it",
+        "Believes a commit throws away what it did not take"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 3,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d1-ignore-tracked",
+      "type": "single",
+      "prompt": "The key in config/settings.ini went into the first commit. The analyst then adds config/settings.ini to .gitignore and deletes the key line. Is the key still a problem?",
+      "options": [
+        "No: the ignore file hides it",
+        "No: the line is deleted",
+        "Yes: it is still in the first commit, which anyone with the repository can read",
+        "Yes, but only until the next push"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Deleting a line or ignoring a file changes the future, not the commits already made; the key must be rotated and removed from history.",
+      "misconceptions": [
+        "Believes ignoring rewrites history",
+        "Believes deleting a line deletes it from earlier commits",
+        "",
+        "Believes a push cleans history"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 3,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d1-revert-shared",
+      "type": "single",
+      "prompt": "Commit b99f2d3 broke the renewal rate. It was pushed on Sunday and two colleagues have committed on top of it since. What should the analyst run?",
+      "options": [
+        "git reset --hard b99f2d3^ and push",
+        "git commit --amend",
+        "git restore --source=b99f2d3^ .",
+        "git revert b99f2d3 and push"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "revert adds a new commit that undoes b99f2d3 and keeps everyone's later commits.",
+      "misconceptions": [
+        "Uses a local-only undo on shared history: the colleagues' commits are thrown away",
+        "Believes amend reaches older commits: it replaces only the last one",
+        "Rolls every file back to before the bug, losing the colleagues' later changes too",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d1-log-s",
+      "type": "single",
+      "prompt": "The function loans_per_member has disappeared from loans/metrics.py. Which command names the commit that removed it?",
+      "options": [
+        "git log -S'def loans_per_member' -- loans/metrics.py",
+        "git status",
+        "git diff",
+        "git log --grep='loans_per_member'"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "-S lists the commits that added or removed the text; the newest one is the deletion.",
+      "misconceptions": [
+        "",
+        "Believes status shows history: it shows uncommitted changes only",
+        "Believes diff searches history: without arguments it shows uncommitted changes",
+        "Searches the messages: the deleting commit may not mention the function"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d1-parent",
+      "type": "single",
+      "prompt": "In git show 0b35a88^:loans/metrics.py, what does 0b35a88^ name?",
+      "options": [
+        "The commit after 0b35a88",
+        "The parent of 0b35a88: the commit just before it",
+        "The first commit of the repository",
+        "The branch 0b35a88 is on"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "^ means the parent, so the command prints the file as it was just before the commit.",
+      "misconceptions": [
+        "Reads ^ as next: history only points backwards",
+        "",
+        "Confuses the parent with the root commit",
+        "Confuses a commit with a branch"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 4,
+      "level": "remember",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d2-branch-pointer",
+      "type": "single",
+      "prompt": "The analyst runs git switch -c feature/overdue-rate on main and makes two commits. What does main point at now?",
+      "options": [
+        "The second of his new commits",
+        "A copy of the files from before the branch",
+        "The commit it pointed at before he created the branch",
+        "Nothing until he merges"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A branch is a name for one commit; only the branch you commit on moves.",
+      "misconceptions": [
+        "Believes every branch moves with each commit",
+        "Believes a branch is a copy of the files",
+        "",
+        "Believes main is emptied while another branch is in use"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d2-pr-record",
+      "type": "single",
+      "prompt": "After the circulation officer's pull request is merged with a merge commit, what does Git itself keep of it?",
+      "options": [
+        "The review comments and approvals",
+        "Nothing: pull requests exist only on the host",
+        "Only the description, as a file",
+        "The merge commit with two parents, and the branch's commits"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The host keeps the conversation; Git keeps the commits and the merge commit that joins them.",
+      "misconceptions": [
+        "Believes the conversation is stored in Git",
+        "Forgets the merge commit, which records the integration",
+        "Believes the description becomes a file in the repository",
+        ""
+      ],
+      "lo": [
+        "LO1",
+        "LO4"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d2-review-answer",
+      "type": "single",
+      "prompt": "The head of branch services comments on your pull request: 'Call the column Overdue rate.' How do you answer so that the history shows it?",
+      "options": [
+        "Commit the rename on the same branch with a message that says so, push, and reply with the commit id",
+        "Edit the file on the host's web page without a message",
+        "Open a second pull request with the rename",
+        "Reply 'done' and rename it after the merge"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A commit on the same branch updates the request and leaves a readable answer in the history.",
+      "misconceptions": [
+        "",
+        "Believes web edits need no message: they still make a commit, but an unclear one",
+        "Splits the conversation across two requests",
+        "Promises a change the reviewer cannot check before approving"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day2",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d2-conflict-when",
+      "type": "single",
+      "prompt": "The membership officer's branch changed loans/metrics.py at the end of the file. The systems administrator's branch changed only README.md. Both started from the same commit. Merging both into main gives:",
+      "options": [
+        "A conflict, because both branches changed the repository",
+        "No conflict: they changed different files",
+        "A conflict in README.md only",
+        "No merge is possible until one branch is rebased"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Git conflicts only where both sides changed the same lines differently.",
+      "misconceptions": [
+        "Believes any two parallel branches conflict",
+        "",
+        "Believes the later merge always conflicts",
+        "Believes branches from the same commit must be rebased"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d2-markers",
+      "type": "single",
+      "prompt": "During the merge of the returns branch into main, loans/report.py shows <<<<<<< HEAD, a HEADER with Members, =======, a HEADER with Returns, >>>>>>> origin/feature/returns-column. What is the correct resolution?",
+      "options": [
+        "Keep the line under HEAD",
+        "Keep the line under =======",
+        "Write one HEADER with both Members and Returns, delete the markers, run the report",
+        "Keep both HEADER lines and delete only the markers"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Both columns are wanted, so one line must hold both, and running the report proves the cells match.",
+      "misconceptions": [
+        "Drops the returns column",
+        "Drops the members column",
+        "",
+        "Leaves two assignments: Python keeps only the second, and the columns no longer match the cells"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d2-rebase-shared",
+      "type": "single",
+      "prompt": "The membership officer's branch is on the host and the circulation officer has based her work on it. He wants a straight history and runs git rebase main, then pushes with --force. What is the problem?",
+      "options": [
+        "Nothing: rebase only tidies the graph",
+        "The push removes main's commits",
+        "Rebase deletes the conflicts, so his changes are lost",
+        "His commits get new ids, so her work now builds on commits that no longer exist on the host"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Rebasing rewrites commits; anyone who built on the old ones must untangle their work.",
+      "misconceptions": [
+        "Believes rebase changes only how the graph looks",
+        "Believes a branch push can rewrite main",
+        "Believes rebase skips conflicts",
+        ""
+      ],
+      "lo": [
+        "LO4",
+        "LO1"
+      ],
+      "day": "day2",
+      "session": 2,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d2-range-not-lock",
+      "type": "single",
+      "prompt": "pyproject.toml says tabulate>=0.10.0 and uv.lock says tabulate 0.10.0. A new tabulate is released. What does uv sync --locked install on a clean machine?",
+      "options": [
+        "0.10.0, because the lock says so",
+        "The new release, because the range allows it",
+        "Nothing until someone runs uv lock",
+        "Whichever version is already on the machine"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The lock fixes the resolution; the range only says which versions are acceptable when someone locks again.",
+      "misconceptions": [
+        "",
+        "Reads the range as the install instruction",
+        "Believes a new release makes the lock stale: it is stale only when pyproject.toml changes",
+        "Believes environments are shared between projects or machines"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day2",
+      "session": 3,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d2-locked-fails",
+      "type": "single",
+      "prompt": "The systems administrator added python-dateutil to pyproject.toml and committed, but did not run uv lock. In CI, uv sync --locked fails. Why is that failure useful?",
+      "options": [
+        "It is not: --frozen would have been better",
+        "It shows that the lock no longer describes the declared dependencies, before anyone installs something untested",
+        "It shows that python-dateutil does not exist",
+        "It shows that the runner has no network"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "--locked refuses an out-of-date lock, so the mismatch surfaces in CI rather than on a colleague's laptop.",
+      "misconceptions": [
+        "Prefers silence: --frozen would install a lock that misses the new dependency",
+        "",
+        "Misreads the error as a missing package",
+        "Misreads the error as a network failure"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day2",
+      "session": 3,
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d2-venv-commit",
+      "type": "single",
+      "prompt": "Which of these belong in the loans report's repository?",
+      "options": [
+        ".venv and uv.lock",
+        "pyproject.toml and .venv",
+        "pyproject.toml, uv.lock and .python-version",
+        "uv.lock only"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The declaration, the lock and the interpreter pin are the recipe; the environment is rebuilt from them.",
+      "misconceptions": [
+        "Commits the environment: it holds paths and binaries of one machine",
+        "Commits the environment instead of the lock",
+        "",
+        "Drops the declaration and the interpreter pin"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day2",
+      "session": 3,
+      "level": "remember",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d2-six-leaks",
+      "type": "single",
+      "prompt": "The data protection officer audits the loans report repository and lists four files. Which one belongs in the repository and should stay?",
+      "options": [
+        "A run log that lists borrowers and their overdue items",
+        "cd D:/LibraryShare/loans-report in a script",
+        "A 2.1 MB output of every month",
+        "Three months of synthetic loan logs used by the tests"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Small synthetic data that the code needs is part of the recipe; the others are personal data, a machine path and a large output.",
+      "misconceptions": [
+        "Misses personal data in an output file",
+        "Misses a machine-specific path",
+        "Misses a large output",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 4,
+      "level": "analyse",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d2-rotate-first",
+      "type": "single",
+      "prompt": "A catalogue key has been in the repository's history for three months and the repository has been cloned by six people. Which order is right?",
+      "options": [
+        "Rotate the key, rewrite history, verify, then add a hook",
+        "Rewrite history, force-push, then rotate the key",
+        "Add a hook, then rotate the key",
+        "Delete the key in a new commit, then rotate it"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Rotation makes every existing copy harmless; cleaning and blocking follow.",
+      "misconceptions": [
+        "",
+        "Believes rewriting reaches existing clones",
+        "Believes a hook acts on the past",
+        "Believes a new commit removes the key from history"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d2-public-repo",
+      "type": "single",
+      "prompt": "Under the national Data Classification Policy, which data may a public capstone repository hold?",
+      "options": [
+        "Any data the participant collected at work",
+        "Only data classified Public, such as synthetic or open data",
+        "Restricted data, if names are removed",
+        "Secret data, if the repository is renamed"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A public repository is publication, so only data whose disclosure has no impact, classified Public, belongs in it.",
+      "misconceptions": [
+        "Treats work data as the participant's own",
+        "",
+        "Believes removing names makes restricted data public",
+        "Believes a name change controls access"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day2",
+      "session": 4,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d3-test-data",
+      "type": "single",
+      "prompt": "You are writing a unit test for overdue_rate. Which test data is best?",
+      "options": [
+        "The full October log, expecting the rate the report printed last month",
+        "A random sample of 100 real returns, expecting a rate near 20%",
+        "Two returns written by hand in the test, one late and one on time, expecting 0.5",
+        "No data: check that the function returns a number"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Hand-made records give an answer you know before running, run in a moment and contain no personal data.",
+      "misconceptions": [
+        "Believes the report's own past output is a correct expected value",
+        "Believes realistic data makes a better unit test; the expected answer is unknown",
+        "",
+        "Believes checking the type proves the calculation"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day3",
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d3-empty-month",
+      "type": "single",
+      "prompt": "The September report stops with ZeroDivisionError because BR05 lent nothing that month. Which test would have caught this before September?",
+      "options": [
+        "A test that the October report runs to the end",
+        "A test that renewal_rate of four loans and one renewal is 0.25",
+        "A test that the report prints six branches",
+        "A test that renewal_rate with no events returns None"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The fault is an edge case, the empty month; only a test that builds that case exercises the division by zero.",
+      "misconceptions": [
+        "Believes a real month contains every edge case; October has no empty branch",
+        "Tests only the ordinary case, which already worked",
+        "Tests the output's shape, not the calculation that fails",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day3",
+      "session": 1,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d3-pytest-exit",
+      "type": "single",
+      "prompt": "uv run pytest prints \"no tests ran\" and exits with code 5. What does that mean?",
+      "options": [
+        "pytest collected no test: the file or function names do not match what it looks for",
+        "Five tests failed",
+        "The tests passed but slowly",
+        "The lock file is out of date"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Exit code 5 means nothing was collected; a pipeline treats it as a failure, which is right, because nothing was checked.",
+      "misconceptions": [
+        "",
+        "Reads the exit code as a count of failures",
+        "Believes no output means success",
+        "Confuses a test-runner result with an install error"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day3",
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d3-test-can-fail",
+      "type": "single",
+      "prompt": "The analyst writes a test for the empty month and it passes the first time he runs it, before he has changed any code. What should he do?",
+      "options": [
+        "Commit it: a passing test is the goal",
+        "Check that the test really exercises the empty month, since the code at that point still crashes",
+        "Delete it: the code must already be correct",
+        "Run it again until it fails"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Against code known to crash, a passing test is testing something else; a test that cannot fail proves nothing.",
+      "misconceptions": [
+        "Believes green always means correct",
+        "",
+        "Trusts the code over the evidence of the crash",
+        "Believes test results vary by chance here; the calculation is deterministic"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day3",
+      "session": 1,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d3-ci-locked",
+      "type": "single",
+      "prompt": "Why does the pipeline install with uv sync --locked rather than uv sync?",
+      "options": [
+        "--locked is faster on a runner",
+        "--locked upgrades every package to its latest version",
+        "--locked installs exactly the committed lock, or stops if it no longer matches pyproject.toml",
+        "--locked is needed to run pytest"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The pipeline should test the environment that was committed; a stale lock should turn it red, not be fixed silently.",
+      "misconceptions": [
+        "Believes the flag is about speed",
+        "Confuses locked installs with upgrades",
+        "",
+        "Believes the flag is required by the test runner"
+      ],
+      "lo": [
+        "LO6",
+        "LO5"
+      ],
+      "day": "day3",
+      "session": 2,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d3-red-run",
+      "type": "single",
+      "prompt": "A pipeline on the membership officer's branch fails at step 4, uv run pytest, naming test_return_on_the_due_day_is_on_time. What is the best first action?",
+      "options": [
+        "Rerun the pipeline until it passes",
+        "Remove the failing test so the branch can merge",
+        "Upgrade pytest",
+        "Read the diff of the function the test covers, starting with the comparison against the due date"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A red run names the step and the test; the test names the boundary, so the cause is in the comparison.",
+      "misconceptions": [
+        "Treats a deterministic failure as flaky",
+        "Treats the test as the problem rather than the evidence",
+        "Blames the tool for a failure in the project's code",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day3",
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d3-old-branch",
+      "type": "single",
+      "prompt": "The membership officer created his branch on Monday. The pipeline file was added to main on Tuesday. On Wednesday his branch shows no pipeline run at all. Why?",
+      "options": [
+        "His branch does not contain the workflow file; merging main into it brings the file in",
+        "Pipelines run only on main",
+        "The runner skips branches older than a day",
+        "He must enable the pipeline separately for each branch"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The workflow file is part of the code, so a branch that predates it has no pipeline until it is updated.",
+      "misconceptions": [
+        "",
+        "Believes pipelines are a property of main only",
+        "Invents an age limit for branches",
+        "Believes the pipeline is a host setting rather than a committed file"
+      ],
+      "lo": [
+        "LO6",
+        "LO4"
+      ],
+      "day": "day3",
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d3-results-command",
+      "type": "single",
+      "prompt": "Which README line lets a peer check BR01's October overdue rate?",
+      "options": [
+        "\"BR01's overdue rate is 19.5%, reviewed by the head of branch services.\"",
+        "\"BR01's overdue rate is 19.5%: uv run python -m loans.report --month 2026-10, at v1.0.0.\"",
+        "\"BR01's overdue rate is 19.5% (screenshot below).\"",
+        "\"BR01's overdue rate is 19.497%.\""
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Only the command and the version let someone rerun the calculation on the same code and data.",
+      "misconceptions": [
+        "Believes a reviewer's name makes a number checkable",
+        "",
+        "Believes a picture of a result is evidence of how to get it",
+        "Confuses precision with reproducibility"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day3",
+      "session": 3,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d3-stale-readme",
+      "type": "single",
+      "prompt": "The circulation officer fixes the renewal rate. The README's results table was pasted from the old output. What keeps the README from going stale unnoticed?",
+      "options": [
+        "Asking reviewers to read the table carefully",
+        "Rounding all numbers to whole percents so they change less",
+        "A checker that reruns the command in the README's marker and compares it with the table, run before each release",
+        "Moving the table to a separate document"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A machine comparison catches every changed number; people miss them.",
+      "misconceptions": [
+        "Relies on human attention for an exact comparison",
+        "Hides changes instead of detecting them",
+        "",
+        "Moves the problem without solving it"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day3",
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d3-semver",
+      "type": "single",
+      "prompt": "The report is at version 1.0.0. The next release renames the column \"Renewal rate\" in the CSV that the spreadsheet of the head of branch services reads. Under Semantic Versioning, which version is next?",
+      "options": [
+        "1.0.1",
+        "1.1.0",
+        "1.0.0 again, with a new commit",
+        "2.0.0"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Renaming a column breaks anyone who reads it, which is an incompatible change: the major number goes up.",
+      "misconceptions": [
+        "Treats a breaking change as a bug fix",
+        "Treats a breaking change as a compatible addition",
+        "Believes a version name can point at different code",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": "day3",
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d3-literal",
+      "type": "single",
+      "prompt": "Reproducing the systems administrator's README, step 4 fails with ModuleNotFoundError. You know python -m visits.report works. What do you do?",
+      "options": [
+        "Use -m to go on, and file an issue with the command, the error and the workaround",
+        "Use -m and say nothing: the step works now",
+        "Edit the README on main yourself",
+        "Stop the reproduction"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The workaround lets you check the later steps; the issue makes the author fix the README for the next reader.",
+      "misconceptions": [
+        "",
+        "Believes a known fix makes the failure unimportant",
+        "Changes another person's project without review",
+        "Believes one failure ends the reproduction"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day3",
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d3-silent-relock",
+      "type": "single",
+      "prompt": "In a fresh clone, uv sync --locked fails. You run uv run pytest next, and it passes. Afterwards git status shows uv.lock as modified. What happened?",
+      "options": [
+        "pytest wrote its results into uv.lock",
+        "uv run updated the lock to match pyproject.toml before running, so you tested versions nobody committed",
+        "The clone was damaged",
+        "Git changed the line endings of uv.lock only"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Without --locked or --frozen, uv run relocks and syncs first; the passing tests ran on a new, uncommitted lock.",
+      "misconceptions": [
+        "Believes the test runner writes the lock",
+        "",
+        "Blames the clone for a change made by a later command",
+        "Explains a content change as a line-ending change"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day3",
+      "session": 4,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "fn102-d3-good-issue",
+      "type": "single",
+      "prompt": "Which issue lets the systems administrator fix his README without asking you anything?",
+      "options": [
+        "\"The install doesn't work on my laptop.\"",
+        "\"Steps 2, 4 and 5 are all broken, please fix.\"",
+        "\"Step 2: uv sync --locked printed: the lockfile needs to be updated. The README says it installs from the lock.\"",
+        "\"Please use Poetry instead of uv.\""
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A useful issue names the step, the exact command, what happened and what the README promised, one problem at a time.",
+      "misconceptions": [
+        "Gives no command or output to reproduce",
+        "Bundles three problems into one issue that cannot be closed piece by piece",
+        "",
+        "Proposes a change of tool instead of reporting the failure"
+      ],
+      "lo": [
+        "LO5",
+        "LO6"
+      ],
+      "day": "day3",
+      "session": 4,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+ "seed": 102,
+ "pipelines": {
+  "q1_october_loans": 640,
+  "q2_loans_per_month": {
+   "2026-08": 613,
+   "2026-09": 567,
+   "2026-10": 640
+  },
+  "q3_loans_per_branch_month": {
+   "2026-08|BR01": 146,
+   "2026-08|BR02": 94,
+   "2026-08|BR03": 117,
+   "2026-08|BR04": 85,
+   "2026-08|BR05": 62,
+   "2026-08|BR06": 109,
+   "2026-09|BR01": 158,
+   "2026-09|BR02": 101,
+   "2026-09|BR03": 119,
+   "2026-09|BR04": 77,
+   "2026-09|BR06": 112,
+   "2026-10|BR01": 156,
+   "2026-10|BR02": 102,
+   "2026-10|BR03": 112,
+   "2026-10|BR04": 87,
+   "2026-10|BR05": 65,
+   "2026-10|BR06": 118
+  },
+  "q4_busiest": {
+   "key": "2026-09|BR01",
+   "loans": 158
+  },
+  "q5_malformed_lines": 2,
+  "october_per_branch": {
+   "BR01": 156,
+   "BR02": 102,
+   "BR03": 112,
+   "BR04": 87,
+   "BR05": 65,
+   "BR06": 118
+  }
+ },
+ "report": {
+  "2026-08": {
+   "BR01": {
+    "loans": 146,
+    "renewals": 13,
+    "returns": 60,
+    "overdue": 3,
+    "members": 77
+   },
+   "BR02": {
+    "loans": 94,
+    "renewals": 11,
+    "returns": 45,
+    "overdue": 6,
+    "members": 67
+   },
+   "BR03": {
+    "loans": 117,
+    "renewals": 16,
+    "returns": 52,
+    "overdue": 4,
+    "members": 68
+   },
+   "BR04": {
+    "loans": 85,
+    "renewals": 6,
+    "returns": 43,
+    "overdue": 7,
+    "members": 56
+   },
+   "BR05": {
+    "loans": 62,
+    "renewals": 2,
+    "returns": 26,
+    "overdue": 3,
+    "members": 45
+   },
+   "BR06": {
+    "loans": 109,
+    "renewals": 10,
+    "returns": 53,
+    "overdue": 4,
+    "members": 66
+   }
+  },
+  "2026-09": {
+   "BR01": {
+    "loans": 158,
+    "renewals": 24,
+    "returns": 155,
+    "overdue": 33,
+    "members": 76
+   },
+   "BR02": {
+    "loans": 101,
+    "renewals": 14,
+    "returns": 92,
+    "overdue": 22,
+    "members": 63
+   },
+   "BR03": {
+    "loans": 119,
+    "renewals": 18,
+    "returns": 121,
+    "overdue": 30,
+    "members": 70
+   },
+   "BR04": {
+    "loans": 77,
+    "renewals": 15,
+    "returns": 78,
+    "overdue": 15,
+    "members": 56
+   },
+   "BR05": {
+    "loans": 0,
+    "renewals": 0,
+    "returns": 0,
+    "overdue": 0,
+    "members": 0
+   },
+   "BR06": {
+    "loans": 112,
+    "renewals": 17,
+    "returns": 107,
+    "overdue": 23,
+    "members": 71
+   }
+  },
+  "2026-10": {
+   "BR01": {
+    "loans": 156,
+    "renewals": 33,
+    "returns": 159,
+    "overdue": 31,
+    "members": 79
+   },
+   "BR02": {
+    "loans": 102,
+    "renewals": 23,
+    "returns": 113,
+    "overdue": 22,
+    "members": 60
+   },
+   "BR03": {
+    "loans": 112,
+    "renewals": 23,
+    "returns": 112,
+    "overdue": 26,
+    "members": 68
+   },
+   "BR04": {
+    "loans": 87,
+    "renewals": 14,
+    "returns": 86,
+    "overdue": 22,
+    "members": 64
+   },
+   "BR05": {
+    "loans": 65,
+    "renewals": 5,
+    "returns": 73,
+    "overdue": 38,
+    "members": 42
+   },
+   "BR06": {
+    "loans": 118,
+    "renewals": 29,
+    "returns": 112,
+    "overdue": 19,
+    "members": 71
+   }
+  }
+ },
+ "planted": {
+  "seven_fields": "2026-08-10|BR01|RETURN|IT-000125|M-10457|2026-08-22|late fee waived",
+  "truncated": "2026-10-17|BR06|LOAN"
+ },
+ "borrower_rows": 158,
+ "visits_2026_10": {
+  "BR01": 5669,
+  "BR02": 3577,
+  "BR03": 4611,
+  "BR04": 2621,
+  "BR05": 1703,
+  "BR06": 3995
+ }
+}

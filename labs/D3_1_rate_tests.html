@@ -1,0 +1,83 @@
+<article class="lab" data-lab="3.1">
+  <div class="box goal">
+    <h3>Goal</h3>
+    <p>Write tests for the rate functions on a handful of records written by hand, including the empty month that still stops the September report, and fix the crash the test exposes.</p>
+  </div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>The workspace; this lab starts from the tag <code>start/3.1</code>: the locked project with an empty <code>tests/test_metrics.py</code></li>
+    <li>pytest, already in the lock as a development dependency</li>
+    <li>AI policy: tutor. An assistant may explain an assertion error; you write the tests</li>
+  </ul>
+
+  <div class="step">
+    <h3>Run pytest and read the empty test file <span class="min">3 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run lab.py start 3.1
+cd 3.1/loans-report
+uv run pytest; echo "exit code $?"
+bash scripts/run_report.sh 2026-09</code></pre>
+    <p>pytest exits with 5 when it finds no test. The September report stops with <code>ZeroDivisionError</code>: BR05 was closed all month.</p>
+  </div>
+
+  <div class="step">
+    <h3>Tests for the renewal and overdue rates <span class="min">7 min</span></h3>
+    <p>Build each test's data by hand, a few <code>Event</code>s, so that you know the answer before you run it:</p>
+    <pre class="code" data-file="tests/test_metrics.py"><code class="language-python">from datetime import date
+from loans import metrics
+from loans.load import Event
+
+def ev(kind, day="2026-10-05", due="2026-10-26", branch="BR01", member="M-1", item="IT-1"):
+    return Event(date.fromisoformat(day), branch, kind, item, member, date.fromisoformat(due))
+
+def test_renewal_rate_is_renewals_per_loan():
+    events = [ev("LOAN", item=f"IT-{i}") for i in range(4)] + [ev("RENEW")]
+    assert metrics.renewal_rate(events, "BR01") == 0.25</code></pre>
+    <p>Add one for the overdue rate with one late and one on-time return, and one for a return on the due day itself.</p>
+  </div>
+
+  <div class="step">
+    <h3>One parametrized test over three cases <span class="min">5 min</span></h3>
+    <pre class="code" data-file="tests/test_metrics.py"><code class="language-python">import pytest
+
+@pytest.mark.parametrize("lent, borrowers, expected", [(4, 2, 2.0), (3, 3, 1.0), (5, 2, 2.5)])
+def test_loans_per_member(lent, borrowers, expected):
+    events = [ev("LOAN", item=f"IT-{i}", member=f"M-{i % borrowers}") for i in range(lent)]
+    assert metrics.loans_per_member(events, "BR01") == expected</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>The empty month: a failing test, then the fix <span class="min">7 min</span></h3>
+    <pre class="code" data-file="tests/test_metrics.py"><code class="language-python">def test_an_empty_month_has_no_rates():
+    assert metrics.loans([], "BR05") == 0
+    assert metrics.renewal_rate([], "BR05") is None
+    assert metrics.loans_per_member([], "BR05") is None</code></pre>
+    <p>Run it and watch it fail. Then change <code>renewal_rate</code> and <code>loans_per_member</code> to return None when the branch lent nothing, and <code>two_places</code> to print n/a for None, as <code>percent</code> already does. Run again.</p>
+  </div>
+
+  <div class="step">
+    <h3>Run everything and commit <span class="min">3 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run pytest -q
+bash scripts/run_report.sh 2026-09 | grep BR05
+git add tests loans &amp;&amp; git commit -m "Test the rate functions and give no rate for an empty month"
+uv run ../../lab.py check 3.1</code></pre>
+  </div>
+
+  <div class="step stretch">
+    <h3>✱ Stretch</h3>
+    <p>Add a test that reads the real October log and checks that the report's total of loans equals 640, the count of Lab 1.2. Is it a unit test? Where would you run it, and how often?</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <ol class="checks">
+    <li>Why build test data by hand instead of using the October log?</li>
+    <li>What did the failing test tell you that the crash in the report did not?</li>
+    <li>Which of your tests would have caught the "simplified" renewal rate of Day 1?</li>
+  </ol>
+
+  <details class="instructor">
+    <summary>For the trainer</summary>
+    <p>The reference file (<code>labs/kit/files/test_metrics.py</code>) has 7 test functions and 9 cases; against the code at <code>start/3.1</code>, 2 fail (the empty month, and n/a for None). After the fix: 9 passed, and BR05 shows n/a in September. The lab's check also runs your tests against the old code and expects them to fail: a test that cannot fail proves nothing.</p>
+    <p>Common errors: comparing floats that are not exact (use <code>pytest.approx</code>, or numbers like 0.25 that are); testing through the report's printed table; a test that only checks the function exists. The test on the due day protects the boundary that Lab 3.2's seeded defect breaks. Solution: <code>labs/solutions/S3_1.sh</code>.</p>
+  </details>
+</article>

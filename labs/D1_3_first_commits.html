@@ -1,0 +1,85 @@
+<article class="lab" data-lab="1.3">
+  <div class="box goal">
+    <h3>Goal</h3>
+    <p>Put the loans report under version control so that its history starts clean: an ignore file first, the access key out of the settings before anything is committed, then five small commits that each say why.</p>
+  </div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>The workspace; this lab starts from the tag <code>start/1.3</code>: the report after lab 1.1, still with its outputs, the borrower export and the key</li>
+    <li>Your Git identity set (<code>git config user.name</code> prints your name)</li>
+    <li>AI policy: tutor</li>
+  </ul>
+
+  <div class="step">
+    <h3>git init, and a first look with git status <span class="min">3 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run lab.py start 1.3
+cd 1.3/loans-report
+git init -b main
+git status</code></pre>
+    <p>Everything is "untracked". Before you add anything, list what must never be committed.</p>
+  </div>
+
+  <div class="step">
+    <h3>Write .gitignore for outputs, exports, caches and .env <span class="min">6 min</span></h3>
+    <pre class="code" data-file=".gitignore"><code class="language-bash"># outputs: rebuilt by the report
+output/
+# borrower records: personal data
+exports/
+# secrets
+.env
+# Python caches and environments
+__pycache__/
+.venv/</code></pre>
+    <pre class="code" data-file="terminal"><code class="language-bash">git status --short
+git status --ignored --short</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Move the key from settings.ini into .env <span class="min">4 min</span></h3>
+    <p><code>config/settings.ini</code> holds <code>api_key = SNBL-...</code>. Move the line's value into <code>.env</code> as <code>SANABEL_API_KEY=...</code>, delete the line from the settings, and write a <code>.env.example</code> that names the variable with no value.</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">grep -n api_key config/settings.ini
+git check-ignore -v .env      # proves .env is ignored, and by which line</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Five small commits with clear messages <span class="min">9 min</span></h3>
+    <p>One idea per commit, a subject in the imperative that says what and why. For example:</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">git add loans scripts requirements.txt .gitattributes
+git commit -m "Add the loans report code"
+git add .gitignore
+git commit -m "Ignore outputs, exports, caches and the .env file"
+git add config .env.example
+git commit -m "Keep the catalogue key in .env, not in settings.ini"
+git add data
+git commit -m "Add the synthetic loan logs and the branch list"
+git add README.md
+git commit -m "Say how to run the report"
+git log --oneline</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Check that nothing ignored is tracked <span class="min">3 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">git ls-files | grep -E 'output/|exports/|\.env$'    # prints nothing
+git log --all -p | grep -c SNBL-                    # 0
+uv run ../../lab.py check 1.3</code></pre>
+  </div>
+
+  <div class="step stretch">
+    <h3>✱ Stretch</h3>
+    <p>Change two unrelated lines of <code>README.md</code>, then use <code>git add -p</code> to put them into two separate commits.</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <ol class="checks">
+    <li>What is in the staging area right after <code>git add .gitignore</code>, and what is in the last commit?</li>
+    <li>You add <code>output/</code> to <code>.gitignore</code> after committing a file in it. Is the file still tracked?</li>
+    <li>Why commit the ignore file before the code, not after?</li>
+  </ol>
+
+  <details class="instructor">
+    <summary>For the trainer</summary>
+    <p>Expected: five commits, <code>git status --ignored</code> lists <code>.env</code>, <code>exports/</code>, <code>output/</code>. The key is in no commit. A file committed before it was ignored stays tracked: <code>git rm --cached &lt;file&gt;</code> untracks it, and the old commit still holds it (that is Lab 2.4).</p>
+    <p>Common errors: <code>git add .</code> as the first command, before the ignore file (then <code>git rm -r --cached output exports</code> and commit again; if the key went in, start the lab again with <code>--discard</code>); messages like "update" or "changes"; one giant commit. Solution: <code>labs/solutions/S1_3.sh</code>.</p>
+  </details>
+</article>

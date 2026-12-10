@@ -1,0 +1,562 @@
+<!-- ======================= OPENING ======================= -->
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Welcome back. Yesterday the report got a history; today other people change it with you. Ask who created an SSH key on a Git host last night. Everyone starts each lab from its checkpoint, so nobody is behind.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda"></section>
+
+<section class="slide" id="review-day1" data-lo="LO1">
+  <div class="kicker">Review of Day 1</div>
+  <h2>Which undo fits this mistake?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1">
+    <p class="lead">The analyst edited <code>loans/report.py</code> and ran <code>git add</code> on it, but has not committed. He wants the staged change out of the next commit and the edit kept in his file. What does he run?</p>
+    <div class="opts">
+      <div class="opt" data-why="Reaches for the shared-history tool: there is no commit to revert yet">git revert HEAD</div>
+      <div class="opt" data-ok>git restore --staged loans/report.py</div>
+      <div class="opt" data-why="Throws the edit away: restore without --staged resets the file in the working tree">git restore loans/report.py</div>
+      <div class="opt" data-why="Moves the branch and discards work: a hard reset loses the edit">git reset --hard</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The change is only in the staging area. <code>restore --staged</code> takes it out of the next commit and leaves the file as he edited it.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. Two minutes. If many pick C, demonstrate the difference on the projector with git status after each: C loses the edit, which has no undo.</p></aside>
+</section>
+
+<!-- ======================= SESSION 1 ======================= -->
+<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+
+<section class="slide" data-label="Branches" id="branch-is-a-pointer" data-lo="LO1 LO4">
+  <div class="kicker">What a branch is</div>
+  <h2>A branch is a movable name for one commit, not a copy of the files</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>8cac2a0</b>Revert "Simplify the renewal rate"</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>33526f2</b>Add the overdue rate</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>1426e5b</b>Show n/a when no returns</div>
+  </div>
+  <div class="cols cols-3 gap-s mt">
+    <div class="card c-navy flat"><h4>main</h4><p class="small mb0">Still points at <code>8cac2a0</code>.</p></div>
+    <div class="card c-teal flat"><h4>feature/overdue-rate</h4><p class="small mb0">Moves forward with each commit you make on it.</p></div>
+    <div class="card c-coral flat"><h4>HEAD</h4><p class="small mb0">The branch you are on: where the next commit goes.</p></div>
+  </div>
+  <aside class="notes"><p>The ids are the real ones of the course's solution run of Lab 2.1 (start/2.1 is 8cac2a0 everywhere; the two later ids depend on the participant's commits). Creating a branch costs nothing: it writes one name. That is why a branch per change is the habit.</p></aside>
+</section>
+
+<section class="slide" data-label="Switching" id="switch-and-commit" data-lo="LO4">
+  <div class="kicker">Working on a branch</div>
+  <h2>Create the branch first, then commit; main stays as it was</h2>
+  <pre class="code" data-file="terminal"><code class="language-bash">git switch -c feature/overdue-rate    # create and move onto it
+# edit loans/metrics.py and loans/report.py
+git commit -am "Add the overdue rate to the report"
+git switch main                        # the files go back to main's version
+git switch feature/overdue-rate        # and forward again
+git branch -v                          # every branch and its last commit</code></pre>
+  <div class="callout warn small mt"><b>Uncommitted work travels.</b> Switching with edits not committed carries them along, or refuses if they would be overwritten. Commit first.</div>
+  <aside class="notes"><p>Demonstrate that switching changes the files on disk: open loans/metrics.py on each branch. Name branches after the change, not the person: feature/overdue-rate, not a branch named after its author. git switch is the modern command; older tutorials say git checkout -b.</p></aside>
+</section>
+
+<section class="slide" data-label="Remotes" id="remotes-push-pull" data-lo="LO4">
+  <div class="kicker">Sharing commits</div>
+  <h2>A remote is another copy of the repository; push and fetch move commits between them</h2>
+  <table class="t">
+    <tr><th>Command</th><th>Moves</th></tr>
+    <tr><td><code>git clone &lt;address&gt;</code></td><td>a whole copy, with <code>origin</code> pointing back to it</td></tr>
+    <tr><td><code>git push -u origin feature/overdue-rate</code></td><td>your branch's new commits to the remote</td></tr>
+    <tr><td><code>git fetch origin</code></td><td>the remote's new commits, without touching your files</td></tr>
+    <tr><td><code>git pull</code></td><td>fetch, then merge into your branch</td></tr>
+  </table>
+  <p class="small mt-s">In the labs, <code>hub/loans-report.git</code> stands for the class Git host: a bare repository with no working files, which is all a host stores.</p>
+  <aside class="notes"><p>Forgejo, Gitea, GitLab and GitHub all keep bare repositories like the hub, and add accounts, permissions, pull requests and pipelines around them. That is why the labs work offline: everything Git does happens with the hub; only the pull request page needs a host.</p></aside>
+</section>
+
+<section class="slide" data-label="SSH or HTTPS" id="ssh-remote-address" data-lo="LO4">
+  <div class="kicker">How your laptop proves who you are</div>
+  <h2>A remote address over SSH uses your key; over HTTPS, a token</h2>
+  <pre class="code s" data-file="terminal"><code class="language-bash">git remote -v
+git remote set-url origin git@git.sanabel.example:loans/loans-report.git
+ssh -T git@git.sanabel.example</code></pre>
+  <div class="cols cols-2 gap-s mt-s">
+    <div class="card c-teal flat"><h4>SSH</h4><p class="small mb0">The public key you added on Day 1. Nothing to type on each push.</p></div>
+    <div class="card c-cyan flat"><h4>HTTPS</h4><p class="small mb0">An access token from the host, kept by Git's credential helper, never in a file of the project.</p></div>
+  </div>
+  <aside class="notes"><p>git.sanabel.example is a made-up host for the slide; use the cohort's real host address. On a server you log into, the same key works with ssh user@server. A private key or a token in a repository is a leak of the kind session 4 removes.</p></aside>
+</section>
+
+<section class="slide" data-label="Pull requests" id="pull-request-is-a-request" data-lo="LO4 LO1">
+  <div class="kicker">What a pull request records</div>
+  <h2>A pull request asks to merge a branch, and keeps the conversation about it</h2>
+  <div class="cols cols-4 gap-s">
+    <div class="card c-teal"><h4>The branch</h4><p class="small mb0">Its commits; new pushes update the request.</p></div>
+    <div class="card c-cyan"><h4>The description</h4><p class="small mb0">What, why, how to check it.</p></div>
+    <div class="card c-purple"><h4>The review</h4><p class="small mb0">Comments on lines, answers, approval.</p></div>
+    <div class="card c-coral"><h4>The checks</h4><p class="small mb0">The pipeline's result (Day 3).</p></div>
+  </div>
+  <div class="callout note mt"><b>Not a Git object.</b> The host keeps the pull request; Git keeps the branch and, after the merge, a merge commit that names it.</div>
+  <aside class="notes"><p>GitHub and Forgejo call it a pull request, GitLab a merge request; same idea. The merge commit message "Merge pull request 1: the overdue rate" is what stays in Git's own history, which is why its message matters. LO1 asks participants to explain what a pull request records: this slide is that answer.</p></aside>
+</section>
+
+<section class="slide" data-label="Description" id="pull-request-description" data-lo="LO4">
+  <div class="kicker">A description a reviewer can act on</div>
+  <h2>Say what changes, why, and the command that shows it works</h2>
+  <pre class="code s" data-file="pull-request.md"><code class="language-markdown">## What changes
+overdue_rate in loans/metrics.py and an "Overdue rate" column.
+
+## Why
+The branch heads want to see whether reminder letters work.
+
+## How to check it
+    uv run --with-requirements requirements.txt python -m loans.report --month 2026-10
+BR01 shows 19.5% (31 of 159 returns late).</code></pre>
+  <aside class="notes"><p>Taken from the reference answer of Lab 2.1 (labs/solutions/files/pull-request.md); the number is from the solution run. The test of a description: can a reviewer check it in two minutes without asking you anything? The number to expect is what makes the check possible.</p></aside>
+</section>
+
+<section class="slide" data-label="Review etiquette" id="review-etiquette" data-lo="LO4">
+  <div class="kicker">Reviewing and being reviewed</div>
+  <h2>Comment on the code with a reason; answer with a commit</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>As the reviewer</h4><p class="small mb0">Point at a line. Say what happens and why it matters: "BR05 had no returns in September; this divides by zero." Ask, or suggest a fix. Approve when your comments are answered.</p></div>
+    <div class="card c-coral"><h4>As the author</h4><p class="small mb0">One commit per comment, on the same branch, pushed. Reply with the commit id. Disagree with a reason, not silence.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Readable history.</b> The answers are commits a later reader can find with <code>git log</code>, not edits that vanish.</div>
+  <aside class="notes"><p>The quoted comment is comment 1 of Lab 2.1 (2.1/review-comments.md). The capstone's history and review criterion (20) reads exactly this: comments answered, by commits, with messages that say so. Keep comments about the code, never about the person.</p></aside>
+</section>
+
+<section class="slide" data-label="Measured" id="overdue-rate-measured" data-lo="LO4">
+  <div class="kicker">October 2026, from the lab run</div>
+  <h2>BR05's overdue rate shows why comment 1 mattered</h2>
+  <div class="bars">
+    <div class="row"><span>BR01</span><div class="bar c-teal" style="--w:37%"></div><span class="val">19.5%</span></div>
+    <div class="row"><span>BR03</span><div class="bar c-teal" style="--w:45%"></div><span class="val">23.2%</span></div>
+    <div class="row"><span>BR04</span><div class="bar c-teal" style="--w:49%"></div><span class="val">25.6%</span></div>
+    <div class="row"><span>BR05</span><div class="bar c-coral" style="--w:100%"></div><span class="val">52.1%</span></div>
+    <div class="row"><span>BR06</span><div class="bar c-teal" style="--w:33%"></div><span class="val">17.0%</span></div>
+  </div>
+  <p class="small mt">BR05 was closed in September: no returns at all that month, then 38 of 73 October returns late. Without comment 1, September's report stops on a division by zero.</p>
+  <aside class="notes"><p>Numbers from the report after Lab 2.1 (BR02 is 19.5% as well; left out to keep the chart short). BR05's 52.1% is a real effect of the closure, not a bug: returns piled up while the branch was shut.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-1" data-lo="LO4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Two reviewers left comments on your pull request</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">Your pull request from <code>feature/overdue-rate</code> has two review comments. What is the best way to answer them?</p>
+    <div class="opts">
+      <div class="opt" data-why="Believes a review needs a fresh start: a new branch splits the conversation and loses the comments' context">Open a new branch and a new pull request with the fixes</div>
+      <div class="opt" data-why="Bypasses review: committing to main skips the request the reviewers are reading">Fix it on main and close the pull request</div>
+      <div class="opt" data-ok>Commit each fix on feature/overdue-rate and push; reply with the commit ids</div>
+      <div class="opt" data-why="Thinks replies are enough: the code is unchanged until a commit changes it">Reply to each comment explaining the fix you intend</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A pull request follows its branch: new commits pushed to it appear in the request, next to the comments they answer.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. If someone picks D, ask what a reviewer can approve: only code that exists.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
+  <aside class="notes"><p>If the cohort has a host, push there and open real pull requests; paste the two comments from 2.1/review-comments.md onto the lines yourself. Offline, the hub plus pull-request.md is the evidence. Usual problems: committing on main before creating the branch (git switch -c moves the commits with you; then reset the local main to origin/main); "no upstream branch" on push (use -u the first time); one commit for both comments. Expected: BR01 19.5%.</p></aside>
+</section>
+
+<!-- ======================= SESSION 2 ======================= -->
+<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+
+<section class="slide" data-label="Two branches" id="two-colleagues-same-lines" data-lo="LO4">
+  <div class="kicker">The situation of Lab 2.2</div>
+  <h2>Two colleagues each added a column, in the same lines, from the same commit</h2>
+  <pre class="code s" data-file="git log --oneline --graph --all"><code class="language-bash">* 96b02e6 (origin/feature/returns-column) Add the returns column
+| * 3494e26 (origin/feature/members-column) Add the members column
+|/
+*   2ee4598 (main) Merge pull request 1: the overdue rate</code></pre>
+  <div class="cols cols-2 gap-s mt-s">
+    <div class="card c-teal flat"><h4>Membership officer</h4><p class="small mb0">"Members": members who borrowed that month.</p></div>
+    <div class="card c-coral flat"><h4>Circulation officer</h4><p class="small mb0">"Returns": items that came back.</p></div>
+  </div>
+  <aside class="notes"><p>Real ids of the lab's hub, the same on every laptop. Both branches start at 2ee4598, the merge of yesterday's style of pull request. Ask: which one will merge cleanly, and which will conflict? The first merge always goes through; the second meets the first's changes.</p></aside>
+</section>
+
+<section class="slide" data-label="Three-way merge" id="three-way-merge" data-lo="LO4 LO1">
+  <div class="kicker">How Git merges</div>
+  <h2>A merge compares both sides with their common ancestor</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>Base</b>2ee4598, where both started</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>Ours</b>main, now with the Members column</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Theirs</b>the returns branch</div>
+  </div>
+  <table class="t small mt">
+    <tr><th>A line changed on</th><th>Git does</th></tr>
+    <tr><td>one side only</td><td>takes that side</td></tr>
+    <tr><td>both sides, the same way</td><td>takes it once</td></tr>
+    <tr class="hl"><td>both sides, differently</td><td>stops: a conflict for a person to decide</td></tr>
+  </table>
+  <aside class="notes"><p>The base is why Git can merge most changes by itself: it knows what each side changed, not just how the files look now. A merge commit has two parents, which is what LO1 asks: what a merge records.</p></aside>
+</section>
+
+<section class="slide" data-label="Fast-forward" id="fast-forward-or-merge-commit" data-lo="LO4">
+  <div class="kicker">Two ways a merge can end</div>
+  <h2>With nothing new on main, a merge can just move the name forward</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Fast-forward</h4><p class="small mb0"><code>main</code> moves to the members commit. No merge commit; the graph is a line. You cannot see later that it was a pull request.</p></div>
+    <div class="card c-navy"><h4>A merge commit (<code>--no-ff</code>)</h4><p class="small mb0">A commit with two parents, "Merge pull request 2: the members column". The pull request stays visible in the history.</p></div>
+  </div>
+  <div class="callout note mt"><b>In the labs.</b> Use <code>--no-ff</code>: the check reads the merge commits. Hosts offer both, plus "squash".</div>
+  <aside class="notes"><p>Teams choose a policy; the course uses merge commits because the capstone's "readable history" criterion is easier to see in them. Squash merging is common too: one commit per pull request on main, the branch's small commits gone.</p></aside>
+</section>
+
+<section class="slide" data-label="Markers" id="conflict-markers" data-lo="LO4">
+  <div class="kicker">The real conflict in loans/report.py</div>
+  <h2>Conflict markers show both versions of the lines; neither is wrong</h2>
+  <pre class="code s" data-file="loans/report.py"><code class="language-python">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+HEADER = ["Branch", "Loans", "Renewal rate", "Loans per member", "Overdue rate", "Members"]
+=======
+HEADER = ["Branch", "Loans", "Renewal rate", "Loans per member", "Overdue rate", "Returns"]
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/feature/returns-column</code></pre>
+  <div class="cols cols-3 gap-s mt-s">
+    <div class="card c-teal flat"><h4>Above =======</h4><p class="small mb0">HEAD: main, with the Members column.</p></div>
+    <div class="card c-coral flat"><h4>Below =======</h4><p class="small mb0">The branch you are merging: the returns branch.</p></div>
+    <div class="card c-navy flat"><h4>The answer</h4><p class="small mb0">One line with both: "Members", "Returns".</p></div>
+  </div>
+  <aside class="notes"><p>Copied from the solution run of Lab 2.2. The cells of the row conflict the same way a few lines below, and loans/metrics.py conflicts where both added a function at the end. git status lists the files under "both modified".</p></aside>
+</section>
+
+<section class="slide" data-label="Resolve" id="resolve-steps" data-lo="LO4">
+  <div class="kicker">Resolving, step by step</div>
+  <h2>Edit, remove the markers, run it, then commit the merge</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · Read</b><code>git status</code>, <code>git diff</code></div>
+    <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Edit</b>keep both intents, one version</div>
+    <div class="arrow frag" data-frag="c">→</div><div class="step c-purple frag" data-frag="c"><b>3 · Verify</b>no markers left; the report runs</div>
+    <div class="arrow frag" data-frag="d">→</div><div class="step c-coral frag" data-frag="d"><b>4 · Commit</b><code>git add</code>, <code>git commit</code></div>
+  </div>
+  <div class="callout tip mt frag" data-frag="d"><b>Way out.</b> <code>git merge --abort</code> puts everything back as it was before the merge.</div>
+  <aside class="notes"><p>Step 3 is the one people skip: Python takes the last of two HEADER lines silently, and the columns then no longer match the cells. In the lab the Tester checks BR01: Members 79, Returns 159. Mention the merge tools in editors (VS Code shows "Accept both"): useful, but read the result.</p></aside>
+</section>
+
+<section class="slide" data-label="Ours or theirs" id="ours-theirs-loses-work" data-lo="LO4">
+  <div class="kicker">What goes wrong</div>
+  <h2>Taking one side for the whole file silently deletes the other person's work</h2>
+  <pre class="code s" data-file="terminal"><code class="language-bash">git checkout --theirs loans/report.py   # the returns branch's file, whole
+git add loans/report.py
+git commit                              # the Members column is gone, and no error says so</code></pre>
+  <div class="callout warn mt"><b>The test of a resolution.</b> Both colleagues' changes still work after the merge. LO4's evidence is exactly that: integrated, with neither side's work lost.</div>
+  <aside class="notes"><p>Run it on the projector in a scratch copy: the merge "succeeds", the report runs, the Members column has vanished. The membership officer only notices next month. This is the checkpoint's misconception.</p></aside>
+</section>
+
+<section class="slide" data-label="Rebase" id="merge-or-rebase" data-lo="LO4 LO1">
+  <div class="kicker">The other way to integrate</div>
+  <h2>Rebase replays your commits on top of main; never rebase what others have pulled</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>git rebase main</h4><p class="small mb0">Your branch's commits are copied onto the newest main, with new ids. A straight line, and conflicts one commit at a time.</p></div>
+    <div class="card c-coral"><h4>The rule</h4><p class="small mb0">Rebase your own branch before you share it. Once others have it, new ids mean their copies disagree with yours.</p></div>
+  </div>
+  <aside class="notes"><p>One slide only at this level: it is the stretch of the lab. The same rule as Day 1's revert against reset: shared history is not rewritten.</p></aside>
+</section>
+
+<section class="slide" data-label="Fewer conflicts" id="fewer-conflicts" data-lo="LO4">
+  <div class="kicker">Prevention</div>
+  <h2>Small, short-lived branches meet fewer conflicts</h2>
+  <ul class="bullets">
+    <li><b>Merge often:</b> a branch that lives a day meets a day of others' changes</li>
+    <li><b>One change per pull request:</b> a column, not a column and a refactoring</li>
+    <li><b>Pull before you start:</b> <code>git switch main</code>, <code>git pull</code>, then branch</li>
+    <li><b>Talk:</b> two people editing <code>HEADER</code> the same morning is a conversation, not a merge</li>
+  </ul>
+  <aside class="notes"><p>Conflicts are normal and the lab makes one on purpose. Long-lived branches are what make them painful: dozens of conflicts in code nobody remembers writing.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-2" data-lo="LO4">
+  <div class="kicker">Checkpoint</div>
+  <h2>The quickest way out of the conflict</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">Merging the returns branch conflicts in <code>loans/report.py</code>. The analyst runs <code>git checkout --theirs loans/report.py</code>, then <code>git add</code> and <code>git commit</code>. The report runs. What happened?</p>
+    <div class="opts">
+      <div class="opt" data-why="Believes a running report proves the merge: the Members column is gone without an error">Both columns are in the report</div>
+      <div class="opt" data-why="Mixes up the sides: theirs is the branch being merged, the returns branch">The Returns column was dropped</div>
+      <div class="opt" data-why="Believes Git refuses a one-sided resolution: it accepts whatever is added">Git refused the commit because of the conflict</div>
+      <div class="opt" data-ok>The Members column was silently dropped from report.py</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> <code>--theirs</code> takes the returns branch's whole file, written before the members change was on main. Nothing fails, so only reading the result shows the loss.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. Then ask how they would have caught it: run the report and check both columns, which is the Tester's role in the lab.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
+  <aside class="notes"><p>Form teams of three; each person works in their own lab folder, and the roles decide who types and who checks. AI off for the first attempt. Usual problems: two HEADER lines left; a marker left in metrics.py; a merge aborted in panic (fine: start the merge again). Expected: BR01 Members 79, Returns 159, and a graph with two merge commits on top of 2ee4598.</p></aside>
+</section>
+
+<!-- ======================= SESSION 3 ======================= -->
+<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
+
+<section class="slide" data-label="Same code, other result" id="what-decides-a-run" data-lo="LO5">
+  <div class="kicker">Why "it works on my machine"</div>
+  <h2>The same code gives another result when the interpreter or a package differs</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-navy"><h4>The interpreter</h4><p class="small mb0">Python 3.11 or 3.14: syntax and the standard library change.</p></div>
+    <div class="card c-teal"><h4>The packages</h4><p class="small mb0">Which ones, and which version of each: <code>requirements.txt</code> says <code>tabulate</code>, nothing more.</p></div>
+    <div class="card c-coral"><h4>Their dependencies</h4><p class="small mb0">pytest alone brings five more packages.</p></div>
+  </div>
+  <div class="callout tip mt"><b>The aim of today's lab.</b> A clean machine installs exactly what yours has, and the report matches byte for byte.</div>
+  <aside class="notes"><p>The five come from the course's lock: pytest 9.2.0 brings colorama, iniconfig, packaging, pluggy and pygments. Ask the room which Python they have: the answers differ, which is the point.</p></aside>
+</section>
+
+<section class="slide" data-label="Virtual environments" id="virtual-environments" data-lo="LO5">
+  <div class="kicker">One environment per project</div>
+  <h2>A virtual environment is a folder with its own Python and packages</h2>
+  <pre class="code s" data-file="terminal"><code class="language-bash">python -m venv .venv          # the standard library way
+uv venv                       # the same, with uv
+uv sync                       # create it and install the project's packages
+uv run python -m loans.report # run inside it, no activation</code></pre>
+  <div class="cols cols-2 gap-s mt-s">
+    <div class="card c-teal flat"><h4>Per project</h4><p class="small mb0">Two projects can need two versions of one package.</p></div>
+    <div class="card c-coral flat"><h4>Never committed</h4><p class="small mb0"><code>.venv/</code> is rebuilt from the lock, and holds paths of this machine.</p></div>
+  </div>
+  <aside class="notes"><p>Sources: Python docs, venv; uv docs, project structure. The environment is a result, like an output file: you keep the recipe (pyproject.toml and uv.lock) and rebuild the dish.</p></aside>
+</section>
+
+<section class="slide" data-label="Declared and locked" id="declared-and-locked" data-lo="LO5">
+  <div class="kicker">Two files, two jobs</div>
+  <h2>pyproject.toml says what you accept; uv.lock says exactly what you got</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="pyproject.toml"><code class="language-toml">[project]
+name = "loans-report"
+requires-python = "&gt;=3.12"
+dependencies = ["tabulate&gt;=0.10.0"]
+
+[dependency-groups]
+dev = ["pytest&gt;=9.2.0"]</code></pre>
+    <pre class="code s" data-file="uv.lock (an excerpt)"><code class="language-toml">[[package]]
+name = "tabulate"
+version = "0.10.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "...", hash = "sha256:..." }</code></pre>
+  </div>
+  <p class="small mt-s">Both are committed. The lock is written by the tool, never by hand.</p>
+  <aside class="notes"><p>From the course's own Lab 2.3 run (November 2026). A range in pyproject lets the project stay installable as new versions appear; the lock pins one resolution of that range, with hashes, so the next install is the same. This is the checkpoint's misconception: a lower bound is not a lock.</p></aside>
+</section>
+
+<section class="slide" data-label="Pinned interpreter" id="pinned-interpreter" data-lo="LO5">
+  <div class="kicker">The interpreter is a dependency too</div>
+  <h2>.python-version pins the interpreter; uv installs it if it is missing</h2>
+  <pre class="code" data-file="terminal"><code class="language-bash">uv init --bare --name loans-report --python 3.12   # requires-python = "&gt;=3.12"
+uv python pin 3.12                                 # writes .python-version
+cat .python-version
+3.12</code></pre>
+  <div class="callout warn small mt"><b>Trap from the lab run.</b> Without <code>--python 3.12</code>, <code>uv init</code> took the newest Python on the laptop (3.14) as the lower bound, and the pin to 3.12 then failed.</div>
+  <aside class="notes"><p>The trap is real: the first solution run of Lab 2.3 stopped with "The requested Python version 3.12 is incompatible with the project requires-python value of >=3.14". On a machine without 3.12, uv downloads a standalone build of it on the first sync.</p></aside>
+</section>
+
+<section class="slide" data-label="uv commands" id="uv-commands" data-lo="LO5">
+  <div class="kicker">The commands of the lab</div>
+  <h2>Five commands cover the life of a locked project</h2>
+  <table class="t">
+    <tr><th>Command</th><th>Does</th></tr>
+    <tr><td><code>uv add tabulate</code></td><td>declares it in pyproject.toml, updates the lock, installs</td></tr>
+    <tr><td><code>uv lock</code></td><td>resolves pyproject.toml into uv.lock</td></tr>
+    <tr><td><code>uv sync --locked</code></td><td>installs exactly the lock; fails if the lock is out of date</td></tr>
+    <tr><td><code>uv sync --frozen</code></td><td>installs the lock without checking it against pyproject.toml</td></tr>
+    <tr><td><code>uv run &lt;command&gt;</code></td><td>runs inside the project's environment, syncing first</td></tr>
+  </table>
+  <aside class="notes"><p>Source: uv docs, Locking and syncing (checked 15 November 2026): --locked errors when the lock is not up to date; --frozen uses it without checking. CI uses --locked (Day 3), so a forgotten uv lock fails the pipeline instead of a colleague's install. Command names of tools change: re-check before each cohort.</p></aside>
+</section>
+
+<section class="slide" data-label="Other tools" id="lock-tools-compared" data-lo="LO5">
+  <div class="kicker">The tool slot, not the tool</div>
+  <h2>Every lock-file manager does the same three things</h2>
+  <table class="t small">
+    <tr><th>Job</th><th>uv</th><th>Poetry</th><th>pip-tools</th></tr>
+    <tr><td>Declare</td><td><code>pyproject.toml</code></td><td><code>pyproject.toml</code></td><td><code>requirements.in</code></td></tr>
+    <tr><td>Lock</td><td><code>uv lock</code> → <code>uv.lock</code></td><td><code>poetry lock</code> → <code>poetry.lock</code></td><td><code>pip-compile</code> → <code>requirements.txt</code></td></tr>
+    <tr><td>Install exactly</td><td><code>uv sync --locked</code></td><td><code>poetry install</code></td><td><code>pip-sync</code></td></tr>
+  </table>
+  <p class="small mt-s"><code>pylock.toml</code> (PEP 751) is a standard lock format; <code>uv export --format pylock.toml</code> writes one.</p>
+  <aside class="notes"><p>Sources: Poetry basic usage, pip-tools documentation, the pylock.toml specification, uv export --help (uv 0.13). The durable idea is declare, lock, install exactly; the commands are the perishable part.</p></aside>
+</section>
+
+<section class="slide" data-label="Proof" id="rebuild-from-nothing" data-lo="LO5">
+  <div class="kicker">How you know it worked</div>
+  <h2>Rebuild in a fresh clone and compare the output byte for byte</h2>
+  <pre class="code s" data-file="terminal"><code class="language-bash">git clone . ../fresh &amp;&amp; cd ../fresh
+uv sync --locked &gt; ../install.log 2&gt;&amp;1
+uv run --locked python -m loans.report --month 2026-10
+cmp output/report-2026-10.csv ../loans-report/output/report-2026-10.csv &amp;&amp; echo same</code></pre>
+  <div class="cols cols-2 gap-s mt-s">
+    <div class="card c-teal flat"><h4>A clone, not a copy</h4><p class="small mb0">Only committed files arrive, as on a colleague's laptop.</p></div>
+    <div class="card c-coral flat"><h4>The evidence</h4><p class="small mb0">The lock and the install log: LO5 asks for both.</p></div>
+  </div>
+  <aside class="notes"><p>In the course's run the two report files were identical. A copy of the folder would carry .venv and ignored files with it and prove nothing. The best second machine is a colleague's laptop: ask a neighbour to run the same lines from the hub.</p></aside>
+</section>
+
+<section class="slide" data-label="Data and outputs" id="data-outputs-outside-code" data-lo="LO5 LO2">
+  <div class="kicker">What the repository holds</div>
+  <h2>Code and small synthetic data in the repository; real data and outputs outside it</h2>
+  <table class="t small">
+    <tr><th>Kind</th><th>Where</th><th>Why</th></tr>
+    <tr><td>Code, configuration, lock</td><td>the repository</td><td>the recipe</td></tr>
+    <tr><td>Small synthetic or open sample data</td><td>the repository</td><td>so a stranger can rebuild and test</td></tr>
+    <tr><td>Real branch logs, borrower records</td><td>a data store, read through <code>LOANS_DATA_DIR</code></td><td>personal data; size</td></tr>
+    <tr><td>Outputs, environments</td><td>ignored; rebuilt</td><td>they follow from the rest</td></tr>
+  </table>
+  <aside class="notes"><p>The course's logs are synthetic, so they live in data/raw. At Sanabel the real logs would stay on the shared drive and the environment variable from Day 1 would point at them. Capstone data must be synthetic or open, because the capstone repository is public.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-3" data-lo="LO5">
+  <div class="kicker">Checkpoint</div>
+  <h2>Is the version pinned?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">The analyst's <code>pyproject.toml</code> says <code>dependencies = ["tabulate&gt;=0.10.0"]</code> and he commits no lock file. The systems administrator installs the project next year. What does he get?</p>
+    <div class="opts">
+      <div class="opt" data-why="Reads a lower bound as a pin: >= accepts every later version">tabulate 0.10.0, as the analyst had</div>
+      <div class="opt" data-ok>The newest tabulate at that time, which may print differently</div>
+      <div class="opt" data-why="Believes a missing lock stops the install: only --locked refuses to run without one">Nothing: the install fails without a lock file</div>
+      <div class="opt" data-why="Thinks the tool remembers the analyst's install: each machine resolves on its own">The version the analyst installed, recorded in his .venv</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A range says what is acceptable, not what was used. Only a committed lock makes the next install repeat the last one.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. If anyone picks D, recall that .venv is never committed and lives on the analyst's laptop only.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-3" data-auto="lab" data-lab="2.3">
+  <aside class="notes"><p>Needs the network once (PyPI). Usual problems: forgetting --python 3.12; committing .venv (add it to .gitignore); a proxy blocking PyPI (set UV_INDEX_URL to the class mirror); on Windows, a path too long inside .venv (git config --global core.longpaths true, or a shorter workspace). Expected: tabulate 0.10.0 and pytest 9.2.0 in the lock, and "same" from cmp.</p></aside>
+</section>
+
+<!-- ======================= SESSION 4 ======================= -->
+<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
+
+<section class="slide" data-label="Where leaks hide" id="where-leaks-hide" data-lo="LO2">
+  <div class="kicker">The six seeded problems of Lab 2.4, by kind</div>
+  <h2>Four kinds of thing leak into a project, often without anyone noticing</h2>
+  <div class="cols cols-4 gap-s">
+    <div class="card c-coral"><h4>Secrets</h4><p class="small mb0">A catalogue key in a settings file; a mailer password in <code>.env</code>.</p></div>
+    <div class="card c-purple"><h4>Personal data</h4><p class="small mb0">A borrower export; borrower records in a run log.</p></div>
+    <div class="card c-cyan"><h4>Large outputs</h4><p class="small mb0">A 2.1 MB file of every month's output.</p></div>
+    <div class="card c-navy"><h4>Machine paths</h4><p class="small mb0"><code>cd D:/LibraryShare/...</code> in a script.</p></div>
+  </div>
+  <aside class="notes"><p>These are LO2's four kinds, and the lab's six problems. The evidence of LO2 is a findings list that matches at least five of six with a fix for each. Do not hand out the list: the audit is the first step of the lab.</p></aside>
+</section>
+
+<section class="slide" data-label="History keeps it" id="history-keeps-everything" data-lo="LO2 LO1">
+  <div class="kicker">Why deleting is not enough</div>
+  <h2>A file deleted in a later commit is still in every earlier one</h2>
+  <pre class="code s" data-file="git log --oneline (start/2.4)"><code class="language-bash">b60dfac Add the course secret scanner
+e1941b8 Delete the borrower export
+f4d74e9 Remove the settings file from the repository
+...
+f2797f9 Add the borrower export for the overdue letters
+aae981d First version of the loans report</code></pre>
+  <pre class="code s mt-s" data-file="terminal"><code class="language-bash">git show aae981d:config/settings.ini | grep api_key    # the key, still there</code></pre>
+  <aside class="notes"><p>Real ids of the lab's repository. The analyst did delete both files, in good faith; anyone who clones gets every commit, so the key and the borrower records are one git show away. Ask: who has a clone? Everyone who pulled since August.</p></aside>
+</section>
+
+<section class="slide" data-label="Rotate, then clean" id="rotate-then-clean" data-lo="LO2">
+  <div class="kicker">The order of the fix</div>
+  <h2>Rotate the secret first, then clean history, then block a repeat</h2>
+  <div class="flow">
+    <div class="step c-coral"><b>1 · Rotate</b>revoke the key; issue a new one into a secret store</div>
+    <div class="arrow">→</div>
+    <div class="step c-navy"><b>2 · Clean</b>remove the files from every commit</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>3 · Verify</b>search all history again</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>4 · Block</b>a hook and the host's scanning</div>
+  </div>
+  <div class="callout warn mt"><b>Why rotation comes first.</b> Rewriting history cannot reach copies that already exist. A revoked key is useless in all of them.</div>
+  <aside class="notes"><p>Source: GitHub Docs, Removing sensitive data from a repository: a leaked secret is revoked or rotated first; rewriting history needs coordination with everyone who has cloned, and cannot clean their copies. Personal data cannot be rotated: report it to the data protection officer as well as removing it.</p></aside>
+</section>
+
+<section class="slide" data-label="filter-repo" id="filter-repo" data-lo="LO2">
+  <div class="kicker">Rewriting history, once, on purpose</div>
+  <h2>git-filter-repo removes paths from every commit; every id after them changes</h2>
+  <pre class="code s" data-file="terminal"><code class="language-bash">uvx --from git-filter-repo git-filter-repo --invert-paths \
+  --path config/settings.ini --path exports/borrowers_2026-10.csv --force
+git rev-list --all -- config/settings.ini      # nothing
+git remote add origin ../hub/loans-report.git
+git push --force origin main</code></pre>
+  <div class="cols cols-2 gap-s mt-s">
+    <div class="card c-coral flat"><h4>It removes origin</h4><p class="small mb0">On purpose, so a rewrite is not pushed by accident.</p></div>
+    <div class="card c-navy flat"><h4>Everyone re-clones</h4><p class="small mb0">Old clones still hold the old commits.</p></div>
+  </div>
+  <aside class="notes"><p>The one time in the course a force-push is right: after a deliberate, announced rewrite. Contrast with Day 1: never rewrite shared history to undo an ordinary mistake. Hosts also keep cached views of old pull requests; their support removes them. git-filter-repo is the tool GitHub's guidance names; it runs from PyPI through uvx.</p></aside>
+</section>
+
+<section class="slide" data-label="Hooks" id="hooks-block-repeats" data-lo="LO2">
+  <div class="kicker">Making the mistake hard to repeat</div>
+  <h2>A pre-commit hook scans what you are about to commit, and can refuse it</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file=".githooks/pre-commit"><code class="language-bash">#!/bin/sh
+exec uv run --quiet tools/scan_secrets.py --staged</code></pre>
+    <pre class="code s" data-file=".pre-commit-config.yaml"><code class="language-yaml">repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks</code></pre>
+  </div>
+  <div class="cols cols-2 gap-s mt-s">
+    <div class="card c-teal flat"><h4>On your laptop</h4><p class="small mb0"><code>git config core.hooksPath .githooks</code>; or the pre-commit framework with gitleaks.</p></div>
+    <div class="card c-cyan flat"><h4>On the host</h4><p class="small mb0">Secret scanning and push protection refuse a push that carries a known kind of key.</p></div>
+  </div>
+  <aside class="notes"><p>gitleaks v8.30.1 was its latest release when the course was checked (15 November 2026); its repository ships the gitleaks hook for the pre-commit framework. Hooks are local and can be skipped, so the host's check is the second line. The course scanner is about 100 lines on purpose: read it to see that a scanner is patterns, and patterns miss things.</p></aside>
+</section>
+
+<section class="slide" data-label="Public is publication" id="public-repository-is-publication" data-lo="LO2">
+  <div class="kicker">The national rules behind it</div>
+  <h2>A public repository is publication: only data classified Public may be in it</h2>
+  <div class="cols cols-2">
+    <div class="card c-navy"><h4>Data Classification Policy</h4><p class="small mb0">Four levels: Top Secret, Secret, Restricted, Public. Data is Public only when its disclosure has no impact. The policy names encryption keys among its Top Secret examples.</p></div>
+    <div class="card c-purple"><h4>Personal Data Protection Law</h4><p class="small mb0">Borrowers' names and phone numbers are personal data: a dump in a repository is a disclosure to be reported, not only a file to delete.</p></div>
+  </div>
+  <div class="callout tip mt"><b>For the capstone.</b> Your repository is public: its data is synthetic or open, and nothing else.</div>
+  <aside class="notes"><p>Sources: SDAIA, Data Classification Policy (the four levels and the impact rule were read in the PDF on 15 November 2026); SDAIA, Personal Data Protection Law. Do not go further into the law here; FN-106 covers responsible data practice. What matters today: classify before you commit.</p></aside>
+</section>
+
+<section class="slide" data-label="Large files" id="large-outputs" data-lo="LO2">
+  <div class="kicker">The third kind of leak</div>
+  <h2>A large output in a commit makes every clone pay for it, for ever</h2>
+  <pre class="code s" data-file="terminal"><code class="language-bash">git rev-list --objects --all | git cat-file --batch-check='%(objectsize) %(rest)' | sort -rn | head -n 3
+2100034 output/loans_all_months.csv
+72676 data/raw/loans-2026-10.log
+61712 data/raw/loans-2026-09.log</code></pre>
+  <div class="callout tip mt"><b>Fix.</b> <code>git rm --cached</code> it, ignore <code>output/</code>, and rebuild it with the report. If it is already pushed, removing it from history is the same filter-repo step.</div>
+  <aside class="notes"><p>Real output from the lab's audit step. Outputs follow from code and data, so they are rebuilt, not stored. Large data files that must be versioned belong in a data store or a large-file extension, which is outside this course.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-4" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>A key has been in the history since August</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">The data protection officer finds the catalogue key in a commit from August. Several colleagues have cloned the repository since. What comes first?</p>
+    <div class="opts">
+      <div class="opt" data-why="Believes a new commit removes the past: the old commits still hold the key">Delete the key from the file in a new commit</div>
+      <div class="opt" data-why="Believes rewriting reaches every copy: existing clones keep the key">Rewrite history with git-filter-repo and force-push</div>
+      <div class="opt" data-ok>Revoke the key and issue a new one</div>
+      <div class="opt" data-why="Believes blocking the future fixes the past: a hook only stops new commits">Add a pre-commit hook that blocks keys</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Only revoking the key makes every existing copy harmless. Cleaning history and adding a hook come after.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. All four options are steps of the fix; the question is the order. If many pick B, ask how a force-push reaches the laptops of the people who cloned in September.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">
+  <aside class="notes"><p>The first run of uvx downloads git-filter-repo from PyPI. Usual problems: running filter-repo before rotating (talk about the order; the check still passes, the habit does not); pushing without re-adding origin; a hook without the executable bit on Linux and macOS; on Windows, a hook saved with CRLF endings (it fails with "bad interpreter": save as LF). Discuss what the lab cannot clean: other clones, forks, the host's caches.</p></aside>
+</section>
+
+<!-- ======================= CLOSE ======================= -->
+<section class="slide" data-label="Wrap-up" id="wrap-up">
+  <div class="kicker">Day 2 · What to keep</div>
+  <h2>Three things from today</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Branch, request, answer</h4><p class="small mb0">One change per branch; a description with a command; review comments answered by commits.</p></div>
+    <div class="card c-cyan"><h4>Keep both sides</h4><p class="small mb0">A conflict is two intents; the resolution keeps both and is checked by running it.</p></div>
+    <div class="card c-coral"><h4>Lock and clean</h4><p class="small mb0">Declare, lock, rebuild from nothing; rotate before you rewrite, then block a repeat.</p></div>
+  </div>
+  <aside class="notes"><p>Ask which of today's commands they will be asked to type in the defence: a merge with a conflict, and an undo. Both were today and yesterday.</p></aside>
+</section>
+
+<section class="slide dark" data-label="Next" id="next">
+  <div class="kicker">Before Day 3</div>
+  <h2>Tomorrow the report gets tests, a pipeline and a README of results</h2>
+  <ul class="bullets">
+    <li>Choose your capstone: your own small project with synthetic or open data, or the loans report plus one metric</li>
+    <li>If it is your own: create its repository tonight, with an ignore file and a lock</li>
+    <li>Read <code>labs/capstone/README.md</code>: the rubric and how the defence runs</li>
+  </ul>
+  <aside class="notes"><p>The capstone kickoff is at the end of Day 3; this is a heads-up so that people with their own project bring it. Labs 3.1 to 3.4 start from their own checkpoints as usual.</p></aside>
+</section>

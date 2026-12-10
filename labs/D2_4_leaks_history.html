@@ -1,0 +1,80 @@
+<article class="lab" data-lab="2.4">
+  <div class="box goal">
+    <h3>Goal</h3>
+    <p>Before the course, the analyst had put the report in Git on the shared server. The data protection officer asks what leaked. Find all six seeded problems, then do what the order demands for the two worst: rotate the key, remove the key file and the borrower export from every commit, and add a hook that blocks a repeat.</p>
+  </div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>The workspace; this lab starts from the tag <code>start/2.4</code>: eight commits with seeded leaks</li>
+    <li><code>2.4/findings.md</code> (the table to fill), <code>2.4/keyservice.py</code> (a stand-in for the catalogue's key console)</li>
+    <li>git-filter-repo, run through uv: <code>uvx --from git-filter-repo git-filter-repo</code></li>
+    <li>AI policy: tutor</li>
+  </ul>
+
+  <div class="step">
+    <h3>Audit the repository for six problems <span class="min">7 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run lab.py start 2.4
+cd 2.4/loans-report
+git log --oneline --stat
+uv run tools/scan_secrets.py --history
+git rev-list --objects --all | git cat-file --batch-check='%(objectsize) %(rest)' | sort -rn | head -n 3
+grep -rn 'D:/' scripts config</code></pre>
+    <p>The scanner finds some; reading finds the rest. Fill one row of <code>../findings.md</code> per problem: where (file, and commit if it is only in history), what, and the fix.</p>
+  </div>
+
+  <div class="step">
+    <h3>Rotate the key <span class="min">3 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run ../keyservice.py status
+uv run ../keyservice.py rotate
+uv run ../keyservice.py try SNBL-7Hq2Vx9Lm4Rt8Wc3Nb6Kp1Zd</code></pre>
+    <p>Rotate first: the key has been readable by everyone with a clone since August. Cleaning history does not reach their copies; revoking it does.</p>
+  </div>
+
+  <div class="step">
+    <h3>Remove the key file and the dump from every commit <span class="min">7 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uvx --from git-filter-repo git-filter-repo --invert-paths \
+  --path config/settings.ini --path exports/borrowers_2026-10.csv --force
+git log --oneline</code></pre>
+    <p>Every commit id from the first one on changes. git-filter-repo also removes the <code>origin</code> remote on purpose, so that you do not push by accident.</p>
+  </div>
+
+  <div class="step">
+    <h3>Verify that nothing is left <span class="min">3 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">git rev-list --all -- config/settings.ini exports/borrowers_2026-10.csv   # prints nothing
+git log --all -p | grep -c SNBL-7Hq2                                       # 0
+uv run tools/scan_secrets.py --history</code></pre>
+    <p>What does the scanner still report, and which row of your findings is it?</p>
+  </div>
+
+  <div class="step">
+    <h3>Add a hook that blocks a repeat <span class="min">5 min</span></h3>
+    <pre class="code" data-file=".githooks/pre-commit"><code class="language-bash">#!/bin/sh
+# Block a commit that adds a key, a password or borrower records.
+exec uv run --quiet tools/scan_secrets.py --staged</code></pre>
+    <pre class="code" data-file="terminal"><code class="language-bash">chmod +x .githooks/pre-commit
+git config core.hooksPath .githooks
+git add .githooks &amp;&amp; git commit -m "Block keys and borrower records before they are committed"
+git remote add origin ../hub/loans-report.git
+git push --force origin main
+uv run ../../lab.py check 2.4</code></pre>
+  </div>
+
+  <div class="step stretch">
+    <h3>✱ Stretch</h3>
+    <p>Do the same with the tools teams use: a <code>.pre-commit-config.yaml</code> with the <code>gitleaks</code> hook of the gitleaks repository, installed with <code>uvx pre-commit install</code>. Compare what gitleaks finds with the course scanner.</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <ol class="checks">
+    <li>Why rotate before rewriting history, not after?</li>
+    <li>After your force-push, which copies of the old history still exist, and what must happen to each?</li>
+    <li>Which two of the six problems does no scanner find, and how did you find them?</li>
+  </ol>
+
+  <details class="instructor">
+    <summary>For the trainer</summary>
+    <p>The six: the key in <code>config/settings.ini</code> (history only, deleted in "Remove the settings file"); the borrower export, 158 borrower rows with phone numbers (history only); <code>output/loans_all_months.csv</code> (2.1 MB); <code>logs/run-2026-10.log</code> (borrowers with their overdue items); <code>.env</code> with the SMTP password (current tree); <code>scripts/run_report.sh</code> with <code>cd D:/LibraryShare/...</code>. The course scanner reports the key, the password and the export's phone header; the run log and the drive path are found by reading. A findings list with five of six meets the outcome's evidence.</p>
+    <p>Talk through what the lab cannot do: other people's clones, forks and the host's cached views of pull requests still hold the old commits (the host's support removes cached views; colleagues re-clone). The SMTP password needs rotating too. Under the data classification policy, borrower records are not Public data, so a repository that holds them must never become public; tell the data protection officer what was exposed and to whom. In this synthetic copy the export's name column and the run log hold coded labels (Borrower B-0503) where a real export holds names: treat them as names. Solution: <code>labs/solutions/S2_4.sh</code>.</p>
+  </details>
+</article>

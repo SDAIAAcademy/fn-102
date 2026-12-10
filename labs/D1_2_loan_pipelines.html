@@ -1,0 +1,75 @@
+<article class="lab" data-lab="1.2">
+  <div class="box goal">
+    <h3>Goal</h3>
+    <p>Answer five questions the head of branch services asks every month from the raw branch logs, each with one pipeline of small commands and no program, and save the five as a script whose outputs match the reference counts.</p>
+  </div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>The workspace; this lab starts from the tag <code>start/1.2</code>: three months of logs in <code>data/raw</code></li>
+    <li><code>grep</code>, <code>cut</code>, <code>sort</code>, <code>uniq</code>, <code>tr</code>, <code>wc</code>, <code>awk</code> (all in Git Bash)</li>
+    <li>AI policy: tutor. Ask what a flag does; build the pipelines yourself</li>
+  </ul>
+
+  <div class="step">
+    <h3>Look at the logs with head, wc and grep <span class="min">4 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run lab.py start 1.2
+cd 1.2/loan-logs
+head -n 5 data/raw/loans-2026-10.log
+wc -l data/raw/*.log
+grep -v '^20' data/raw/*.log | head</code></pre>
+    <p>One event per line: <code>date|branch|event|item|member|due</code>. The last command shows the lines that do not start with a date. What are they?</p>
+  </div>
+
+  <div class="step">
+    <h3>Question 1: loans in October <span class="min">3 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">grep -c '|LOAN|' data/raw/loans-2026-10.log</code></pre>
+    <p>Why <code>'|LOAN|'</code> with the bars, and why in single quotes?</p>
+  </div>
+
+  <div class="step">
+    <h3>Question 2: loans per month <span class="min">5 min</span></h3>
+    <p>Build it one command at a time and look at the output after each <code>|</code>:</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">grep -h '|LOAN|' data/raw/*.log | head -n 3
+grep -h '|LOAN|' data/raw/*.log | cut -c1-7 | head -n 3
+grep -h '|LOAN|' data/raw/*.log | cut -c1-7 | sort | uniq -c</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Question 3: loans per month and branch, with lower-case codes handled <span class="min">5 min</span></h3>
+    <p>Keep the first two fields, cut the day out of the date, then count. Run it once without <code>tr</code> and look at BR04.</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">grep -h '|LOAN|' data/raw/*.log | cut -d'|' -f1,2 | cut -c1-7,11- | tr 'a-z' 'A-Z' | sort | uniq -c</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Questions 4 and 5: the busiest branch-month, and malformed lines <span class="min">5 min</span></h3>
+    <p>Question 4: add <code>sort -rn | head -n 1</code> to question 3. Question 5: how many lines are neither the header, nor a comment, nor six fields?</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">grep -h -v -E '^(#|date[|])' data/raw/*.log | awk -F'|' 'NF != 6' | wc -l</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Save the five as counts.sh and check its exit code <span class="min">3 min</span></h3>
+    <p>Put an <code>echo</code> with the question before each pipeline, in a file <code>counts.sh</code>, then:</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">bash counts.sh > counts.txt
+echo $?
+uv run ../../lab.py check 1.2</code></pre>
+  </div>
+
+  <div class="step stretch">
+    <h3>✱ Stretch</h3>
+    <p>Make <code>counts.sh</code> end with exit code 1 when any log holds a malformed line, so that a monthly job stops before a wrong report goes out. <code>grep -q</code> and <code>exit</code> are enough.</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <ol class="checks">
+    <li>What does <code>uniq -c</code> print if you leave out the <code>sort</code> before it, and why?</li>
+    <li>Which question would have been wrong if you had forgotten <code>tr</code>?</li>
+    <li>Your script starts with <code>set -e</code> and one <code>grep -c</code> finds nothing. What happens?</li>
+  </ol>
+
+  <details class="instructor">
+    <summary>For the trainer</summary>
+    <p>Reference: 640 October loans; 613, 567, 640 per month; 17 branch-month rows (BR05 has none in September); busiest <code>158 2026-09|BR01</code>; 2 malformed lines (a seven-field return in August, a truncated loan in October). Without <code>sort</code>, <code>uniq -c</code> on the October branch column prints 178 rows, not six. Without <code>tr</code>, August and September show BR04 twice.</p>
+    <p>Common errors: <code>grep LOAN</code> without the bars also matches nothing else here but would match an item called LOAN; double quotes around the pattern work but single quotes are the habit to keep; <code>uniq</code> before <code>sort</code>; <code>cut -c1-7</code> on the whole line before filtering. <code>set -e</code> with a <code>grep -c</code> that finds nothing stops the script, because grep exits with 1. Solution: <code>labs/solutions/S1_2.sh</code>, reference script <code>labs/solutions/files/counts.sh</code>.</p>
+  </details>
+</article>

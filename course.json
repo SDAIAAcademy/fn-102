@@ -1,0 +1,848 @@
+{
+  "$schema": "https://sdaiaacademy.github.io/engine/schemas/course.schema.json",
+  "engine": "1",
+  "id": "fn-102",
+  "code": "FN-102",
+  "version": "2027.1.0",
+  "lang": "en",
+  "title": {
+    "en": "Command Line, Git and Reproducible Projects",
+    "ar": "سطر الأوامر وGit والمشاريع القابلة لإعادة الإنتاج"
+  },
+  "tagline": "Turn a fragile analysis folder into a project another person can rebuild, review and trust",
+  "description": "Participants take a working but fragile analysis project and make it something another person can rebuild, review and trust. The case is a fictional public library network whose monthly loans report sits in one folder with hard-coded paths, no history, unpinned packages and a key in a configuration file. Over three days they script the shell, put the project under version control, review and merge through pull requests, lock the environment, add tests that run on every push, and write a README that reports measured results. A peer then rebuilds it on a clean machine.",
+  "track": "foundations",
+  "level": 100,
+  "badge": {
+    "name": "Foundations"
+  },
+  "audience": "Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
+  "prerequisites": [
+    "FN-101 Python for Data and AI Work",
+    "Opens a terminal and runs a Python script with arguments",
+    "Setup: a laptop with Git, a Bash shell (Git Bash on Windows) and uv. Run the setup check of Day 1 before the course; see labs/README.md. Nothing downloads a model and no lab needs a key."
+  ],
+  "site": {
+    "url": "https://sdaiaacademy.github.io/fn-102/",
+    "repo": "SDAIAAcademy/fn-102"
+  },
+  "outcomes": [
+    {
+      "id": "LO1",
+      "text": "Explain what a commit, a branch, a merge and a pull request record, and how each can be undone safely, given a printed history graph of a shared repository and three described mistakes",
+      "level": "Awareness",
+      "evidence": "an annotated graph naming the commit to restore and the command to use for each mistake"
+    },
+    {
+      "id": "LO2",
+      "text": "Identify where secrets, personal data, large outputs and machine-specific paths leak into a project, given a seeded repository",
+      "level": "Awareness",
+      "evidence": "a findings list that matches at least five of six seeded problems, with the fix for each"
+    },
+    {
+      "id": "LO3",
+      "text": "Use shell pipelines, redirection and exit codes to inspect and summarise files without writing a program, given a folder of synthetic loan logs",
+      "level": "Applied",
+      "evidence": "a script of five commands whose outputs match the reference counts"
+    },
+    {
+      "id": "LO4",
+      "text": "Use branches, pull requests and review comments to integrate a change, resolving a merge conflict without losing either side's work, given a shared repository worked on in teams of three",
+      "level": "Applied",
+      "evidence": "a merged pull request with review comments answered and a readable history"
+    },
+    {
+      "id": "LO5",
+      "text": "Configure a project environment with declared dependencies and a lock file so that it installs identically on a clean machine, given the library project with unpinned packages",
+      "level": "Applied",
+      "evidence": "a lock file and an install log from a second machine that runs the report unchanged"
+    },
+    {
+      "id": "LO6",
+      "text": "Implement tests that run in continuous integration and a README that reports measured results with the command that produced them, given the report's calculation functions",
+      "level": "Applied",
+      "evidence": "a passing pipeline, a failing run on a seeded defect, and a README a peer follows to reproduce the same numbers"
+    }
+  ],
+  "case_study": {
+    "name": "Sanabel Public Library Network",
+    "summary": "Sanabel Public Library Network is a fictional network of six branch libraries whose monthly loans report lives in one analyst's folder: a drive path in the configuration, no history, unpinned packages, an access key in a settings file and a dump of borrower records beside the code. Participants make it reproducible: they script the shell over the loan logs, put the report under Git, review and merge through pull requests, lock the environment, clean the history, add tests that run on every push and write a README whose numbers a colleague reproduces. All data is synthetic and generated with a fixed seed."
+  },
+  "format": "intensive",
+  "format_note": "Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
+  "hours": {
+    "instruction": 5,
+    "lab": 5,
+    "guided_self_study": 5,
+    "assessment": 1,
+    "capstone": 5
+  },
+  "unit": "day",
+  "days": [
+    {
+      "id": "day1",
+      "kind": "day",
+      "title": "Shell and history",
+      "deck": "slides/day1.html",
+      "sessions": [
+        {
+          "title": "Working in the shell",
+          "summary": "Paths, the working folder, permissions and environment variables, on the loans report as it was found",
+          "outcomes": [
+            "Navigate a project tree with absolute and relative paths",
+            "Read a permission error and change a file's permissions",
+            "Set an environment variable for one command and for a session"
+          ],
+          "lo": [
+            "LO3",
+            "LO2"
+          ],
+          "lab": {
+            "id": "1.1",
+            "title": "Three faults in the project tree",
+            "minutes": 25,
+            "summary": "Navigate the report's project tree and fix three seeded faults: a drive path, a read-only output, a script tied to one folder.",
+            "href": "D1_1_three_faults.html",
+            "steps": [
+              {
+                "text": "Start the lab and look around with pwd, ls and cd",
+                "minutes": 4
+              },
+              {
+                "text": "Run the report as its README says, and read the error",
+                "minutes": 4
+              },
+              {
+                "text": "Fault 1: a drive path in the configuration",
+                "minutes": 6
+              },
+              {
+                "text": "Fault 2: a read-only output file",
+                "minutes": 4
+              },
+              {
+                "text": "Fault 3: a script that runs from one folder only",
+                "minutes": 5
+              },
+              {
+                "text": "Run it from another folder to prove the fixes",
+                "minutes": 2
+              }
+            ],
+            "stretch": "Give run_report.sh a shebang and the executable bit, and compare ls -l before and after"
+          }
+        },
+        {
+          "title": "Pipelines over text",
+          "summary": "Streams, pipes, redirection, filters and exit codes over three months of loan logs",
+          "outcomes": [
+            "Chain filters with pipes to answer a counting question",
+            "Redirect output and errors to files",
+            "Use exit codes to make a script stop or continue"
+          ],
+          "lo": [
+            "LO3"
+          ],
+          "lab": {
+            "id": "1.2",
+            "title": "One pipeline per question",
+            "minutes": 25,
+            "summary": "Count loans per branch and month from raw logs, one pipeline per question, and save the five pipelines as a script whose outputs match the reference counts.",
+            "href": "D1_2_loan_pipelines.html",
+            "steps": [
+              {
+                "text": "Look at the logs with head, wc and grep",
+                "minutes": 4
+              },
+              {
+                "text": "Question 1: loans in October",
+                "minutes": 3
+              },
+              {
+                "text": "Question 2: loans per month",
+                "minutes": 5
+              },
+              {
+                "text": "Question 3: loans per month and branch, with lower-case codes handled",
+                "minutes": 5
+              },
+              {
+                "text": "Questions 4 and 5: the busiest branch-month, and malformed lines",
+                "minutes": 5
+              },
+              {
+                "text": "Save the five as counts.sh and check its exit code",
+                "minutes": 3
+              }
+            ],
+            "stretch": "Make counts.sh exit with 1 when any log holds a malformed line"
+          }
+        },
+        {
+          "title": "First commits",
+          "summary": "The working tree, the staging area and commits, with an ignore file that keeps outputs, dumps and keys out",
+          "outcomes": [
+            "Explain what the working tree, the staging area and a commit each hold",
+            "Write an ignore file for outputs, caches, dumps and secrets",
+            "Make small commits with messages that say why"
+          ],
+          "lo": [
+            "LO1",
+            "LO2"
+          ],
+          "lab": {
+            "id": "1.3",
+            "title": "Five small commits",
+            "minutes": 25,
+            "summary": "Put the library project under version control with an ignore file and five small commits, moving the access key into an ignored file before the first commit.",
+            "href": "D1_3_first_commits.html",
+            "steps": [
+              {
+                "text": "git init, and a first look with git status",
+                "minutes": 3
+              },
+              {
+                "text": "Write .gitignore for outputs, exports, caches and .env",
+                "minutes": 6
+              },
+              {
+                "text": "Move the key from settings.ini into .env",
+                "minutes": 4
+              },
+              {
+                "text": "Five small commits with clear messages",
+                "minutes": 9
+              },
+              {
+                "text": "Check that nothing ignored is tracked",
+                "minutes": 3
+              }
+            ],
+            "stretch": "Use git add -p to split the changes of one file into two commits"
+          }
+        },
+        {
+          "title": "Reading and undoing history",
+          "summary": "Reading the graph, finding the commit that changed a line, restoring and reverting without rewriting shared history",
+          "outcomes": [
+            "Read a history graph and name what each commit changed",
+            "Find the commit that removed a function and restore it",
+            "Undo a pushed commit with revert instead of reset"
+          ],
+          "lo": [
+            "LO1"
+          ],
+          "lab": {
+            "id": "1.4",
+            "title": "Recover and revert",
+            "minutes": 25,
+            "summary": "Recover a deleted function and revert a bad commit on a supplied repository, keeping every existing commit. AI off for the first attempt.",
+            "href": "D1_4_recover_revert.html",
+            "steps": [
+              {
+                "text": "Read the graph with git log --oneline --graph",
+                "minutes": 4
+              },
+              {
+                "text": "Find the commit that deleted loans_per_member",
+                "minutes": 5
+              },
+              {
+                "text": "Restore the function from the commit before it",
+                "minutes": 6
+              },
+              {
+                "text": "Find the renewal-rate commit and revert it",
+                "minutes": 6
+              },
+              {
+                "text": "Check: the report is right and no commit was lost",
+                "minutes": 4
+              }
+            ],
+            "stretch": "Write one line on why git reset --hard would be wrong here once the branch is shared"
+          }
+        }
+      ],
+      "subtitle": "Paths, pipelines and the first history of the loans report"
+    },
+    {
+      "id": "day2",
+      "kind": "day",
+      "title": "Collaborate and lock",
+      "deck": "slides/day2.html",
+      "sessions": [
+        {
+          "title": "Branches and pull requests",
+          "summary": "Branches as pointers, remotes, pushing over SSH, and pull requests with a review that is answered",
+          "outcomes": [
+            "Create a branch, commit on it and push it to a remote",
+            "Write a pull request description a reviewer can act on",
+            "Answer review comments with new commits, not new branches"
+          ],
+          "lo": [
+            "LO4",
+            "LO1"
+          ],
+          "lab": {
+            "id": "2.1",
+            "title": "A pull request for the overdue rate",
+            "minutes": 25,
+            "summary": "Open a pull request that adds an overdue-rate metric to the report and answer two review comments with commits on the same branch.",
+            "href": "D2_1_pull_request.html",
+            "steps": [
+              {
+                "text": "Branch from main and add overdue_rate",
+                "minutes": 7
+              },
+              {
+                "text": "Add the column to the report and run it",
+                "minutes": 4
+              },
+              {
+                "text": "Push the branch and write the pull request description",
+                "minutes": 5
+              },
+              {
+                "text": "Answer the two review comments with commits",
+                "minutes": 7
+              },
+              {
+                "text": "Check the branch on the hub",
+                "minutes": 2
+              }
+            ],
+            "stretch": "Create an SSH key, add it to the class host and push over SSH"
+          }
+        },
+        {
+          "title": "Merge conflicts",
+          "summary": "How a three-way merge decides, what conflict markers mean, and resolving so that both sides' work survives",
+          "outcomes": [
+            "Explain how a three-way merge uses the common ancestor",
+            "Read conflict markers and resolve them by hand",
+            "Verify after a merge that both changes still work"
+          ],
+          "lo": [
+            "LO4",
+            "LO1"
+          ],
+          "lab": {
+            "id": "2.2",
+            "title": "Both changes survive",
+            "minutes": 25,
+            "summary": "In teams of three, resolve a seeded conflict between two colleagues' pull requests so that both new report columns survive. AI off for the first attempt.",
+            "href": "D2_2_merge_conflict.html",
+            "steps": [
+              {
+                "text": "Take roles and read both branches",
+                "minutes": 4
+              },
+              {
+                "text": "Merge the members branch",
+                "minutes": 3
+              },
+              {
+                "text": "Merge the returns branch and read the conflict",
+                "minutes": 5
+              },
+              {
+                "text": "Resolve so both columns stay, and run the report",
+                "minutes": 8
+              },
+              {
+                "text": "Review, commit and push the merge",
+                "minutes": 5
+              }
+            ],
+            "stretch": "Redo the integration with a rebase on a copy and compare the two graphs"
+          }
+        },
+        {
+          "title": "Environments and lock files",
+          "summary": "Virtual environments, declared dependencies, lock files and a pinned interpreter, so that a clean machine installs the same thing",
+          "outcomes": [
+            "Explain the difference between a declared range and a locked version",
+            "Declare dependencies, pin the interpreter and lock them with one tool",
+            "Rebuild an environment from nothing and compare the output"
+          ],
+          "lo": [
+            "LO5"
+          ],
+          "lab": {
+            "id": "2.3",
+            "title": "Lock and rebuild",
+            "minutes": 25,
+            "summary": "Lock the dependencies and rebuild the environment from nothing in a fresh folder, then show that the report there matches byte for byte.",
+            "href": "D2_3_lock_rebuild.html",
+            "steps": [
+              {
+                "text": "See what is unpinned",
+                "minutes": 4
+              },
+              {
+                "text": "Declare the dependencies and pin Python",
+                "minutes": 6
+              },
+              {
+                "text": "Lock, and read the lock file",
+                "minutes": 4
+              },
+              {
+                "text": "Rebuild from nothing in a fresh clone",
+                "minutes": 7
+              },
+              {
+                "text": "Compare the outputs and keep the install log",
+                "minutes": 4
+              }
+            ],
+            "stretch": "Export the lock as pylock.toml or requirements.txt for someone who uses pip"
+          }
+        },
+        {
+          "title": "Secrets and large files",
+          "summary": "Where keys, personal data, large outputs and machine paths leak into a project, and the order of the fix: rotate, then clean, then block",
+          "outcomes": [
+            "Find a secret and a data dump anywhere in a repository's history",
+            "Rotate a leaked key before rewriting history",
+            "Add a hook that blocks the same mistake next time"
+          ],
+          "lo": [
+            "LO2"
+          ],
+          "lab": {
+            "id": "2.4",
+            "title": "Leaks out of history",
+            "minutes": 25,
+            "summary": "Find a seeded key and a data dump in history, rotate the key and remove both from every commit, after listing all six seeded problems with a fix for each.",
+            "href": "D2_4_leaks_history.html",
+            "steps": [
+              {
+                "text": "Audit the repository for six problems",
+                "minutes": 7
+              },
+              {
+                "text": "Rotate the key",
+                "minutes": 3
+              },
+              {
+                "text": "Remove the key file and the dump from every commit",
+                "minutes": 7
+              },
+              {
+                "text": "Verify that nothing is left",
+                "minutes": 3
+              },
+              {
+                "text": "Add a hook that blocks a repeat",
+                "minutes": 5
+              }
+            ],
+            "stretch": "Configure gitleaks with pre-commit and compare what it finds with the course scanner"
+          }
+        }
+      ],
+      "subtitle": "Branches, reviews, conflicts, a locked environment and a clean history"
+    },
+    {
+      "id": "day3",
+      "kind": "day",
+      "title": "Test, automate, report",
+      "deck": "slides/day3.html",
+      "sessions": [
+        {
+          "title": "Tests for calculations",
+          "summary": "Unit tests for the rate functions with small synthetic records, including the empty month that crashes the report",
+          "outcomes": [
+            "Write unit tests that state an expected value",
+            "Build small synthetic test data by hand",
+            "Turn an edge case into a failing test before fixing it"
+          ],
+          "lo": [
+            "LO6"
+          ],
+          "lab": {
+            "id": "3.1",
+            "title": "Tests for the rates",
+            "minutes": 25,
+            "summary": "Write tests for the loan-rate functions on small synthetic records, including an empty month, and fix the crash the empty month exposes.",
+            "href": "D3_1_rate_tests.html",
+            "steps": [
+              {
+                "text": "Run pytest and read the empty test file",
+                "minutes": 3
+              },
+              {
+                "text": "Tests for the renewal and overdue rates",
+                "minutes": 7
+              },
+              {
+                "text": "One parametrized test over three cases",
+                "minutes": 5
+              },
+              {
+                "text": "The empty month: a failing test, then the fix",
+                "minutes": 7
+              },
+              {
+                "text": "Run everything and commit",
+                "minutes": 3
+              }
+            ],
+            "stretch": "Add a test that the report's October loan total equals the count of Lab 1.2"
+          }
+        },
+        {
+          "title": "Continuous integration",
+          "summary": "A pipeline that installs from the lock file and runs the tests on every push, green on main and red on a defect",
+          "outcomes": [
+            "Read a workflow file: trigger, runner, steps",
+            "Write a pipeline that installs from the lock file and runs the tests",
+            "Read a failing run and find the failing test"
+          ],
+          "lo": [
+            "LO6",
+            "LO5"
+          ],
+          "lab": {
+            "id": "3.2",
+            "title": "A pipeline on every push",
+            "minutes": 25,
+            "summary": "Add a pipeline that installs from the lock file and runs the tests on every push, run it on main and on a seeded defect, and read both results.",
+            "href": "D3_2_ci_pipeline.html",
+            "steps": [
+              {
+                "text": "Read a workflow file",
+                "minutes": 4
+              },
+              {
+                "text": "Write tests.yml: checkout, uv, sync from the lock, pytest",
+                "minutes": 7
+              },
+              {
+                "text": "Run it with the local runner",
+                "minutes": 4
+              },
+              {
+                "text": "Run it on the seeded defect and read the red run",
+                "minutes": 5
+              },
+              {
+                "text": "Push, and see the run on the hub",
+                "minutes": 5
+              }
+            ],
+            "stretch": "Push to the class host and compare the hosted run with the local one"
+          }
+        },
+        {
+          "title": "A README that reports results",
+          "summary": "Rebuild steps a stranger can follow, a results table produced by one command, a change log and a tagged release",
+          "outcomes": [
+            "Write rebuild steps that start from a clean clone",
+            "Report a result together with the command that produced it",
+            "Record a release in a change log and a tag"
+          ],
+          "lo": [
+            "LO6"
+          ],
+          "lab": {
+            "id": "3.3",
+            "title": "Results with their command",
+            "minutes": 25,
+            "summary": "Write the rebuild steps and a results table produced by one command, check the README against that command, and tag the first release.",
+            "href": "D3_3_results_readme.html",
+            "steps": [
+              {
+                "text": "Write the rebuild steps from a clean clone",
+                "minutes": 6
+              },
+              {
+                "text": "Produce the results table with one command",
+                "minutes": 5
+              },
+              {
+                "text": "Put the table and its command in the README",
+                "minutes": 5
+              },
+              {
+                "text": "Check the README against the command",
+                "minutes": 4
+              },
+              {
+                "text": "A change log entry and the tag v1.0.0",
+                "minutes": 5
+              }
+            ],
+            "stretch": "Write under the table the commit id the numbers came from"
+          }
+        },
+        {
+          "title": "Reproduction from a README",
+          "summary": "Following a README literally on a clean workspace, and filing issues another person can act on; the capstone brief",
+          "outcomes": [
+            "Rebuild a project from its README alone",
+            "Write an issue with the step, the command, the output and the expected result",
+            "Plan the capstone repository against the rubric"
+          ],
+          "lo": [
+            "LO5",
+            "LO6"
+          ],
+          "lab": {
+            "id": "3.4",
+            "title": "Rebuild from the README alone",
+            "minutes": 25,
+            "summary": "Rebuild a supplied project from its README alone on a clean workspace and file an issue for each failed step.",
+            "href": "D3_4_reproduce_readme.html",
+            "steps": [
+              {
+                "text": "Clone into a clean workspace",
+                "minutes": 3
+              },
+              {
+                "text": "Follow each step literally and log what happens",
+                "minutes": 10
+              },
+              {
+                "text": "File one issue per failed step",
+                "minutes": 8
+              },
+              {
+                "text": "Swap issues with a neighbour and confirm one",
+                "minutes": 4
+              }
+            ],
+            "stretch": "Propose the fix for one issue as a branch with a pull request description"
+          }
+        }
+      ],
+      "subtitle": "Tests, a pipeline on every push, a README of measured results and a reproduction"
+    },
+    {
+      "id": "capstone",
+      "kind": "capstone",
+      "title": "Capstone: a reproducible repository and its defence",
+      "deck": "slides/capstone.html",
+      "subtitle": "Peer reproduction in the morning, a ten-minute defence with an undo and a conflict in the afternoon"
+    }
+  ],
+  "capstone": {
+    "summary": "The participant's own small project, or the library report extended with one new metric, submitted as a public repository with a lock file, passing continuous integration and a README of measured results; assessed by a peer reproduction and a ten-minute defence in which the participant undoes a change and resolves a conflict on request",
+    "submission": "A public repository link (GitHub, or the cohort's Forgejo or GitLab when it uses one) with a lock file, a passing pipeline, the history and review of at least one merged pull request, and a README of measured results with the command that produced them. Capstone data must be synthetic or open.",
+    "talk_minutes": 4,
+    "rubric": [
+      {
+        "criterion": "Peer reproduction",
+        "weight": 30
+      },
+      {
+        "criterion": "History and review",
+        "weight": 20
+      },
+      {
+        "criterion": "Tests and continuous integration",
+        "weight": 25
+      },
+      {
+        "criterion": "README with measured results",
+        "weight": 25
+      }
+    ],
+    "qa_minutes": 6
+  },
+  "labs": {
+    "kind": "pages",
+    "base": "labs/"
+  },
+  "tools": [
+    {
+      "slot": "Version control and hosting",
+      "examples": [
+        "Git with Forgejo or Gitea",
+        "Git with GitLab or GitHub"
+      ]
+    },
+    {
+      "slot": "Shell",
+      "examples": [
+        "Bash or Zsh",
+        "Git Bash or a Linux subsystem on Windows"
+      ]
+    },
+    {
+      "slot": "Environment and lock-file manager",
+      "examples": [
+        "uv",
+        "Poetry",
+        "pip-tools"
+      ]
+    },
+    {
+      "slot": "Test runner",
+      "examples": [
+        "pytest",
+        "unittest"
+      ]
+    },
+    {
+      "slot": "Continuous integration",
+      "examples": [
+        "Forgejo Actions",
+        "GitLab CI",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "slot": "Secret scanning and hooks",
+      "examples": [
+        "gitleaks with pre-commit",
+        "the host's built-in secret scanning"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "group": "Shell and Git",
+      "items": [
+        {
+          "title": "GNU Bash Reference Manual",
+          "url": "https://www.gnu.org/software/bash/manual/bash.html"
+        },
+        {
+          "title": "Pro Git, second edition",
+          "url": "https://git-scm.com/book/en/v2"
+        },
+        {
+          "title": "git revert documentation",
+          "url": "https://git-scm.com/docs/git-revert"
+        },
+        {
+          "title": "git restore documentation",
+          "url": "https://git-scm.com/docs/git-restore"
+        },
+        {
+          "title": "gitignore documentation",
+          "url": "https://git-scm.com/docs/gitignore"
+        },
+        {
+          "title": "GitHub Docs: Generating a new SSH key",
+          "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent"
+        }
+      ]
+    },
+    {
+      "group": "Environments and lock files",
+      "items": [
+        {
+          "title": "uv: Locking and syncing",
+          "url": "https://docs.astral.sh/uv/concepts/projects/sync/"
+        },
+        {
+          "title": "uv: Project structure and files",
+          "url": "https://docs.astral.sh/uv/concepts/projects/layout/"
+        },
+        {
+          "title": "Python docs: venv",
+          "url": "https://docs.python.org/3/library/venv.html"
+        },
+        {
+          "title": "Python Packaging User Guide: pylock.toml specification",
+          "url": "https://packaging.python.org/en/latest/specifications/pylock-toml/"
+        },
+        {
+          "title": "Poetry: Basic usage",
+          "url": "https://python-poetry.org/docs/basic-usage/"
+        },
+        {
+          "title": "pip-tools documentation",
+          "url": "https://pip-tools.readthedocs.io/en/stable/"
+        }
+      ]
+    },
+    {
+      "group": "Tests and continuous integration",
+      "items": [
+        {
+          "title": "pytest documentation",
+          "url": "https://docs.pytest.org/en/stable/"
+        },
+        {
+          "title": "uv: Using uv in GitHub Actions",
+          "url": "https://docs.astral.sh/uv/guides/integration/github/"
+        },
+        {
+          "title": "Forgejo Actions overview",
+          "url": "https://forgejo.org/docs/latest/user/actions/overview/"
+        },
+        {
+          "title": "Gitea Actions overview",
+          "url": "https://docs.gitea.com/usage/actions/overview"
+        },
+        {
+          "title": "GitHub Actions: Workflow syntax",
+          "url": "https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions"
+        },
+        {
+          "title": "GitLab CI/CD",
+          "url": "https://docs.gitlab.com/ci/"
+        }
+      ]
+    },
+    {
+      "group": "Secrets and releases",
+      "items": [
+        {
+          "title": "GitHub Docs: Removing sensitive data from a repository",
+          "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+        },
+        {
+          "title": "GitHub Docs: About push protection",
+          "url": "https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection"
+        },
+        {
+          "title": "git-filter-repo",
+          "url": "https://github.com/newren/git-filter-repo"
+        },
+        {
+          "title": "gitleaks",
+          "url": "https://github.com/gitleaks/gitleaks"
+        },
+        {
+          "title": "pre-commit",
+          "url": "https://pre-commit.com/"
+        },
+        {
+          "title": "Keep a Changelog 1.1.0",
+          "url": "https://keepachangelog.com/en/1.1.0/"
+        },
+        {
+          "title": "Semantic Versioning 2.0.0",
+          "url": "https://semver.org/"
+        }
+      ]
+    },
+    {
+      "group": "National references",
+      "items": [
+        {
+          "title": "SDAIA: Data Classification Policy",
+          "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/DataClassificationPolicy.pdf"
+        },
+        {
+          "title": "SDAIA: Personal Data Protection Law",
+          "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf"
+        },
+        {
+          "title": "SDAIA: Implementing Regulation of the Personal Data Protection Law",
+          "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf"
+        },
+        {
+          "title": "SDAIA: Academic Programs Standards Framework",
+          "url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/Academic-Programs-Standards-Framework-Q3.pdf"
+        }
+      ]
+    }
+  ]
+}

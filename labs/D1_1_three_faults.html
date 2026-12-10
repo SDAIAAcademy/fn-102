@@ -1,0 +1,84 @@
+<article class="lab" data-lab="1.1">
+  <div class="box goal">
+    <h3>Goal</h3>
+    <p>Make the analyst's monthly loans report run from any folder on any machine, by fixing three faults he never noticed because the report only ever ran on his computer.</p>
+  </div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>The workspace from the setup check (<code>sanabel-labs</code>); this lab starts from the tag <code>start/1.1</code></li>
+    <li>A terminal: Bash or Zsh, or Git Bash on Windows</li>
+    <li>AI policy: tutor. An assistant may explain an error message; you type the commands</li>
+  </ul>
+
+  <div class="step">
+    <h3>Start the lab and look around with pwd, ls and cd <span class="min">4 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run lab.py start 1.1
+cd 1.1/loans-report
+pwd
+ls -l
+ls config scripts data/raw
+cat README.md</code></pre>
+    <p><code>pwd</code> prints the working folder: every relative path you type is read from there. Sketch the tree on paper: which folder holds the code, which the data, which the outputs?</p>
+  </div>
+
+  <div class="step">
+    <h3>Run the report as its README says, and read the error <span class="min">4 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">cd scripts
+bash run_report.sh 2026-10</code></pre>
+    <p>Read the last line of the error first: it names the file that was not found. Where does that path come from?</p>
+  </div>
+
+  <div class="step">
+    <h3>Fault 1: a drive path in the configuration <span class="min">6 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">cd ..
+grep -n data_dir config/settings.ini
+grep -n LOANS_DATA_DIR loans/report.py</code></pre>
+    <p>The report reads <code>data_dir</code> from the settings, unless the environment variable <code>LOANS_DATA_DIR</code> is set. Try the variable for one command, then fix the file for good with a path relative to the project:</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">LOANS_DATA_DIR=data/raw uv run --with-requirements requirements.txt python -m loans.report --month 2026-10
+nano config/settings.ini        # data_dir = data/raw</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Fault 2: a read-only output file <span class="min">4 min</span></h3>
+    <p>Run the script again from <code>scripts</code>, then come back to the project folder. The data is found now; the next error is about writing. Read the permissions of the file it names:</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">(cd scripts &amp;&amp; bash run_report.sh 2026-10)
+ls -l output/report-2026-10.csv
+chmod u+w output/report-2026-10.csv
+ls -l output/report-2026-10.csv</code></pre>
+    <p>The <code>w</code> that appears is the permission to write. The analyst's old run left the file read-only.</p>
+  </div>
+
+  <div class="step">
+    <h3>Fault 3: a script that runs from one folder only <span class="min">5 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">bash scripts/run_report.sh 2026-10     # from the project folder: it fails
+cat scripts/run_report.sh</code></pre>
+    <p><code>cd ..</code> goes up from wherever you are, not from where the script is. Replace it with a line that goes to the project folder from the script's own place:</p>
+    <pre class="code" data-file="scripts/run_report.sh"><code class="language-bash">cd "$(dirname "$0")/.."</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Run it from another folder to prove the fixes <span class="min">2 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">cd ..
+bash loans-report/scripts/run_report.sh 2026-10
+uv run ../lab.py check 1.1</code></pre>
+  </div>
+
+  <div class="step stretch">
+    <h3>✱ Stretch</h3>
+    <p>Make the script runnable as <code>./scripts/run_report.sh</code>: it already starts with a shebang line; add the executable bit with <code>chmod +x</code> and compare <code>ls -l</code> before and after. On Linux and macOS it fails with "Permission denied" until you do.</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <ol class="checks">
+    <li>Which of the three faults would a colleague on another computer hit first?</li>
+    <li>Why is <code>data/raw</code> in the settings better than the full path of your own copy?</li>
+    <li>When is an environment variable the better place for a setting than a file?</li>
+  </ol>
+
+  <details class="instructor">
+    <summary>For the trainer</summary>
+    <p>Expected order from <code>scripts</code>: FileNotFoundError on the drive path, then PermissionError on the output, then (from the project folder) "File not found: requirements.txt" because <code>cd ..</code> left the project. After the fixes BR01 has 156 October loans. On Windows the drive path is a real drive; on Linux and macOS it becomes a folder name inside the project, with the same error.</p>
+    <p>Common errors: fixing the path to the participant's own full path (the check refuses an absolute path); deleting the old output instead of reading its permissions (accept it, then ask why it was read-only); <code>export LOANS_DATA_DIR</code> left in the shell, which hides fault 1 in later labs: <code>unset LOANS_DATA_DIR</code>. Solution: <code>labs/solutions/S1_1.sh</code>.</p>
+  </details>
+</article>

@@ -1,0 +1,69 @@
+<article class="lab" data-lab="2.1">
+  <div class="box goal">
+    <h3>Goal</h3>
+    <p>The head of branch services wants to know whether reminder letters work. Add an overdue rate to the report on a branch of its own, open a pull request, and answer the two review comments with commits on the same branch.</p>
+  </div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>The workspace; this lab starts from the tag <code>start/2.1</code>, cloned from a hub (<code>2.1/hub/loans-report.git</code>) that stands for the class Git host</li>
+    <li><code>2.1/review-comments.md</code> (the two comments) and <code>2.1/pull-request.md</code> (the description to fill in)</li>
+    <li>On a real host: your account and SSH key from Day 1 (optional; the hub works offline)</li>
+    <li>AI policy: tutor</li>
+  </ul>
+
+  <div class="step">
+    <h3>Branch from main and add overdue_rate <span class="min">7 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run lab.py start 2.1
+cd 2.1/loans-report
+git switch -c feature/overdue-rate</code></pre>
+    <p>In <code>loans/metrics.py</code> add a function <code>overdue_rate(events, branch)</code>: of the branch's RETURN events, the share whose return day is after the due date. A RETURN line carries its due date in the last field.</p>
+  </div>
+
+  <div class="step">
+    <h3>Add the column to the report and run it <span class="min">4 min</span></h3>
+    <p>Add <code>"Overdue"</code> to <code>HEADER</code> in <code>loans/report.py</code> and the matching cell to the row, then:</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run --with-requirements requirements.txt python -m loans.report --month 2026-10
+git commit -am "Add the overdue rate to the report"</code></pre>
+    <p>BR01 should show 19.5%.</p>
+  </div>
+
+  <div class="step">
+    <h3>Push the branch and write the pull request description <span class="min">5 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">git push -u origin feature/overdue-rate</code></pre>
+    <p>On the class host, open a pull request from <code>feature/overdue-rate</code> into <code>main</code>. Offline, fill in <code>../pull-request.md</code>: what changes, why, how a reviewer checks it (the command and the number to expect).</p>
+  </div>
+
+  <div class="step">
+    <h3>Answer the two review comments with commits <span class="min">7 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">cat ../review-comments.md</code></pre>
+    <p>One commit per comment, on the same branch, each with a message that says what it answers. Then push again: the pull request updates by itself. Reply under each comment with the commit id.</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">git commit -am "Show n/a when a branch had no returns"
+git commit -am "Name the column Overdue rate and say what counts as overdue"
+git push</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Check the branch on the hub <span class="min">2 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">git log --oneline main..feature/overdue-rate
+uv run ../../lab.py check 2.1</code></pre>
+  </div>
+
+  <div class="step stretch">
+    <h3>✱ Stretch</h3>
+    <p>Create an SSH key (<code>ssh-keygen -t ed25519</code>), add the public half to your account on the class host, set the remote to its SSH address with <code>git remote set-url</code> and push over SSH.</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <ol class="checks">
+    <li>Why answer a review comment with a new commit rather than a new branch?</li>
+    <li>What does a reviewer need from your description to check the change in two minutes?</li>
+    <li>What exactly is the pull request: a Git object, or something the host keeps?</li>
+  </ol>
+
+  <details class="instructor">
+    <summary>For the trainer</summary>
+    <p>October, BR01: 31 of 159 returns late, 19.5%. Comment 1: BR05 had no returns in September, so <code>overdue_rate</code> must return None and <code>percent</code> must print n/a. Comment 2: the column becomes "Overdue rate" and the docstring says a return on the due day is on time. The reference commits are on the branch <code>ref/2.1</code> of the checkpoints repository.</p>
+    <p>On a real host, play the two reviewers yourself, pasting the comments from <code>review-comments.md</code> onto the lines. Common errors: committing on <code>main</code> (move the commits: <code>git switch -c feature/overdue-rate</code>, then <code>git switch main</code> and <code>git reset --hard origin/main</code>, which is safe because main was never pushed); one commit for both comments; a description with no command to check it. Solution: <code>labs/solutions/S2_1.sh</code>.</p>
+  </details>
+</article>

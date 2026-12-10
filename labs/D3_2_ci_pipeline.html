@@ -1,0 +1,82 @@
+<article class="lab" data-lab="3.2">
+  <div class="box goal">
+    <h3>Goal</h3>
+    <p>Add a pipeline that installs exactly what the lock file says and runs the tests on every push. Show it green on <code>main</code> and red on the membership officer's branch, which carries a seeded defect.</p>
+  </div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>The workspace; this lab starts from the tag <code>start/3.2</code>: the tested project, <code>tools/ci_local.py</code>, and the branch <code>seeded/overdue-boundary</code> on the hub</li>
+    <li>On the class host: a runner for Forgejo Actions, GitLab CI or GitHub Actions (optional; <code>ci_local.py</code> runs the same steps here)</li>
+    <li>AI policy: tutor</li>
+  </ul>
+
+  <div class="step">
+    <h3>Read a workflow file <span class="min">4 min</span></h3>
+    <p>A workflow names its trigger (<code>on</code>), the machine (<code>runs-on</code>) and the steps. A <code>uses</code> step runs a published action; a <code>run</code> step runs shell commands.</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run lab.py start 3.2
+cd 3.2/loans-report
+sed -n '1,40p' tools/ci_local.py</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Write tests.yml: checkout, uv, sync from the lock, pytest <span class="min">7 min</span></h3>
+    <pre class="code" data-file=".github/workflows/tests.yml"><code class="language-yaml">name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - name: Install exactly what the lock file says
+        run: uv sync --locked
+      - name: Run the tests
+        run: uv run pytest</code></pre>
+    <p>Forgejo reads <code>.forgejo/workflows</code>, and this folder when that one is missing. A Forgejo runner may need <code>runs-on: docker</code>; ask the trainer for the cohort's label.</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">git add .github &amp;&amp; git commit -m "Run the tests on every push"</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Run it with the local runner <span class="min">4 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run tools/ci_local.py</code></pre>
+    <p>Like a hosted runner it starts from a fresh clone of your last commit: a file you forgot to commit is missing there too.</p>
+  </div>
+
+  <div class="step">
+    <h3>Run it on the seeded defect and read the red run <span class="min">5 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">git switch seeded/overdue-boundary
+uv run tools/ci_local.py          # no workflow file: the branch is older than your pipeline
+git merge main                    # bring the pipeline onto the branch
+uv run tools/ci_local.py          # red: read which test fails, and why
+git diff main -- loans/metrics.py</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Push, and see the run on the hub <span class="min">5 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">git switch main
+git push origin main
+uv run ../../lab.py check 3.2</code></pre>
+    <p>On a host with a runner, the push starts the pipeline: open its page and find the two steps. Do not push the seeded branch to <code>main</code>.</p>
+  </div>
+
+  <div class="step stretch">
+    <h3>✱ Stretch</h3>
+    <p>Push to the class host and compare the hosted run's log with the local one. Then make the pipeline run on two Python versions with a matrix, and check that both are allowed by <code>requires-python</code>.</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <ol class="checks">
+    <li>Why <code>uv sync --locked</code> in the pipeline and not <code>uv sync</code>?</li>
+    <li>The membership officer says "the tests pass on my laptop". What could make the runner disagree?</li>
+    <li>Why did the seeded branch have no pipeline until you merged main into it?</li>
+  </ol>
+
+  <details class="instructor">
+    <summary>For the trainer</summary>
+    <p>Local run on main: four steps, PASS. On the seeded branch after merging main: FAIL at step 4, <code>test_return_on_the_due_day_is_on_time</code> (the defect counts a return on the due day as overdue, <code>&gt;=</code> for <code>&gt;</code>). Action versions were checked on 15 November 2026: actions/checkout v7.0.1 and astral-sh/setup-uv v10.3.3 were the latest releases; re-check them before each cohort, and pin to a commit id in production.</p>
+    <p>The workflow avoids expressions in double braces on purpose, so the same file reads well on Forgejo, Gitea and GitHub; GitLab CI uses <code>.gitlab-ci.yml</code> with the same two commands in <code>script</code>. Common errors: the file in <code>.github/workflow</code> (singular); tabs in YAML; <code>uv sync</code> without <code>--locked</code>, which hides a stale lock. Solution: <code>labs/solutions/S3_2.sh</code>.</p>
+  </details>
+</article>

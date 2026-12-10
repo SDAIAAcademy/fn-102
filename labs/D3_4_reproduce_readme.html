@@ -1,0 +1,62 @@
+<article class="lab" data-lab="3.4">
+  <div class="box goal">
+    <h3>Goal</h3>
+    <p>The systems administrator's visits report says it can be rebuilt from its README. Prove or disprove it: follow the README literally in an empty workspace, and file one issue for each step that fails, written so that the systems administrator can reproduce and fix it without asking you anything.</p>
+  </div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>The workspace; this lab starts from the tag <code>start/3.4</code>: a hub with the visits report, and an empty <code>3.4/workspace</code></li>
+    <li><code>3.4/issue-template.md</code>; on the class host, its issue tracker</li>
+    <li>AI policy: tutor. Follow the README, not an assistant's idea of what it meant</li>
+  </ul>
+
+  <div class="step">
+    <h3>Clone into a clean workspace <span class="min">3 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run lab.py start 3.4
+cd 3.4/workspace
+git clone ../hub/visits-report.git visits-report
+cd visits-report
+cat README.md</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Follow each step literally and log what happens <span class="min">10 min</span></h3>
+    <p>Type each command exactly as written. After each one write down: the step, the command, the last lines of the output, and whether it did what the README says. When a step fails, try the obvious workaround so you can go on, and note it.</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv sync --locked
+uv run pytest
+uv run python visits/report.py --month 2026-10</code></pre>
+    <p>Step 5 compares with the published table: put the command's output and the README's table side by side (<code>diff --strip-trailing-cr</code> helps on Windows).</p>
+  </div>
+
+  <div class="step">
+    <h3>File one issue per failed step <span class="min">8 min</span></h3>
+    <p>Copy <code>../../issue-template.md</code> once per failure into <code>3.4/issues/</code> (or open an issue on the class host). One problem per issue: the step, the exact command, what happened, what the README promised, the workaround if any, and your machine.</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">mkdir -p ../../issues
+cp ../../issue-template.md ../../issues/01-install.md</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Swap issues with a neighbour and confirm one <span class="min">4 min</span></h3>
+    <p>Read a neighbour's issues. Pick one and reproduce it from their text alone. Could you? If not, what was missing?</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run ../../../lab.py check 3.4</code></pre>
+  </div>
+
+  <div class="step stretch">
+    <h3>✱ Stretch</h3>
+    <p>Propose the fix for one issue: a branch with the change, and a pull request description that links the issue and says how to check the fix.</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <ol class="checks">
+    <li>Which failure would a person who "just knows" uv have fixed without noticing, and why is that a problem?</li>
+    <li>Did running a later step change any file of the repository? Which one, and is that another issue?</li>
+    <li>What will your peer reproduction on the capstone day check in your own README?</li>
+  </ol>
+
+  <details class="instructor">
+    <summary>For the trainer</summary>
+    <p>Three failures: step 2, <code>uv sync --locked</code>: the lock is older than <code>pyproject.toml</code>, which gained python-dateutil in the systems administrator's last commit; step 4, <code>python visits/report.py</code>: ModuleNotFoundError, because a script run by path does not put the project on the import path (<code>python -m visits.report</code> works); step 5, BR03 shows 4,611 where the README says 5,023. Step 3 passes. Running <code>uv run pytest</code> after step 2 relocks silently and rewrites <code>uv.lock</code>: a fourth issue for the sharp-eyed.</p>
+    <p>This lab is the method of the capstone's peer reproduction, which is 30 of the repository's 100. End the session with the capstone kickoff slides. Common errors: fixing the README instead of filing issues; one issue for everything; "doesn't work" with no command or output. Solution: <code>labs/solutions/S3_4.sh</code>, reference issues in <code>labs/solutions/files/</code>.</p>
+  </details>
+</article>

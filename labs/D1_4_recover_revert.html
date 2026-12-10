@@ -1,0 +1,71 @@
+<article class="lab" data-lab="1.4">
+  <div class="box goal">
+    <h3>Goal</h3>
+    <p>The head of branch services says two things are wrong with the October report: the "Loans per member" column has vanished, and the renewal rates look too low. Find the two commits responsible in a repository the team already shares, and undo each without losing any commit.</p>
+  </div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>The workspace; this lab starts from the tag <code>start/1.4</code> (commit <code>c755138</code>): ten commits by the analyst, the systems administrator and the membership officer</li>
+    <li>AI policy: <b>off</b> for the first attempt. Use <code>git help &lt;command&gt;</code>; ask the trainer after ten minutes</li>
+  </ul>
+
+  <div class="step">
+    <h3>Read the graph with git log --oneline --graph <span class="min">4 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run lab.py start 1.4
+cd 1.4/loans-report
+git log --oneline --graph
+git log --stat -n 3</code></pre>
+    <p>Which commits touched <code>loans/metrics.py</code>? <code>git log --oneline -- loans/metrics.py</code> answers it.</p>
+  </div>
+
+  <div class="step">
+    <h3>Find the commit that deleted loans_per_member <span class="min">5 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">git log --oneline -S'def loans_per_member' -- loans/metrics.py
+git show 0b35a88</code></pre>
+    <p><code>-S</code> finds the commits that added or removed the text. The newest one is the deletion. Read the whole commit: what else did it change that you want to keep?</p>
+  </div>
+
+  <div class="step">
+    <h3>Restore the function from the commit before it <span class="min">6 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">git show 0b35a88^:loans/metrics.py | less     # the file just before the deletion</code></pre>
+    <p>Copy <code>loans_per_member</code> back into <code>loans/metrics.py</code> (give it a docstring like its neighbours) and put the column back in <code>loans/report.py</code>: the commit's diff shows the two lines. Run the report, then commit.</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run --with-requirements requirements.txt python -m loans.report --month 2026-10
+git commit -am "Restore loans_per_member and its report column"</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Find the renewal-rate commit and revert it <span class="min">6 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">git log --oneline --grep='renewal'
+git show b99f2d3
+git revert b99f2d3</code></pre>
+    <p>The renewal rate now divides by every event, not by loans. <code>git revert</code> adds a new commit that undoes it; the bad commit stays in the history, where everyone can see what happened.</p>
+  </div>
+
+  <div class="step">
+    <h3>Check: the report is right and no commit was lost <span class="min">4 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">git log --oneline --graph | head -n 4
+git merge-base --is-ancestor start/1.4 HEAD &amp;&amp; echo "every old commit is still here"
+uv run ../../lab.py check 1.4</code></pre>
+    <p>BR01's renewal rate should read 21.2%.</p>
+  </div>
+
+  <div class="step stretch">
+    <h3>✱ Stretch</h3>
+    <p>Write one line for the head of branch services on why <code>git reset --hard 0b35a88^</code> would have been wrong here once others have pulled the branch, even though it "fixes" both problems at once.</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <ol class="checks">
+    <li>Why not <code>git revert 0b35a88</code> for the deleted function?</li>
+    <li>What does <code>0b35a88^</code> mean?</li>
+    <li>After your revert, how many commits does the history have, and which one would a newcomer read to learn what happened?</li>
+    <li>On paper, without a terminal: annotate the graph of <code>labs/practice/history_graph.md</code> with the commit and the command for each of its three mistakes.</li>
+  </ol>
+
+  <details class="instructor">
+    <summary>For the trainer</summary>
+    <p>The ids are the same on every machine: the tidy commit is <code>0b35a88</code>, the bad renewal commit <code>b99f2d3</code>, the membership officer's Markdown commit <code>f593423</code> in between. Before the revert BR01 shows 9.5% (33 renewals over 348 events); after, 21.2% (33 over 156 loans).</p>
+    <p>Reverting the tidy commit would bring the function back but throw away its docstrings and may conflict with the Markdown commit: let a participant try it and read the result. <code>git reset</code> rewrites shared history: on a pushed branch, everyone else's copy disagrees with yours. Hold the AI-off rule for the first ten minutes; the supervised check asks the same questions. Solution: <code>labs/solutions/S1_4.sh</code>.</p>
+  </details>
+</article>

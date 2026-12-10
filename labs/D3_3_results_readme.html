@@ -1,0 +1,71 @@
+<article class="lab" data-lab="3.3">
+  <div class="box goal">
+    <h3>Goal</h3>
+    <p>Rewrite the README so that a stranger can rebuild the report from a clean clone and gets the same October numbers, shown in a table produced by one command that is written next to it. Then record the release in a change log and a tag.</p>
+  </div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>The workspace; this lab starts from the tag <code>start/3.3</code>: tests, a pipeline and <code>tools/check_readme.py</code></li>
+    <li>AI policy: tutor. An assistant may suggest wording; every command in the README is one you ran</li>
+  </ul>
+
+  <div class="step">
+    <h3>Write the rebuild steps from a clean clone <span class="min">6 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run lab.py start 3.3
+cd 3.3/loans-report</code></pre>
+    <p>Start the README's "Rebuild it" section from nothing: what to install, then every command, in order, with what each prints. Try each one as you write it.</p>
+    <pre class="code" data-file="README.md"><code class="language-bash">git clone &lt;the repository's address&gt; loans-report
+cd loans-report
+uv sync --locked
+uv run pytest
+uv run python -m loans.report --month 2026-10 --format markdown</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Produce the results table with one command <span class="min">5 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run python -m loans.report --month 2026-10 --format markdown</code></pre>
+    <p>Copy nothing by hand into a table: the command's output is the table.</p>
+  </div>
+
+  <div class="step">
+    <h3>Put the table and its command in the README <span class="min">5 min</span></h3>
+    <p>Under a heading "Results: October 2026", write the marker line, then paste the output right below it, then one sentence on what each rate means.</p>
+    <pre class="code" data-file="README.md"><code class="language-markdown">&lt;!-- results: uv run python -m loans.report --month 2026-10 --format markdown --&gt;
+| Branch   | Loans   | Renewal rate   | ...</code></pre>
+  </div>
+
+  <div class="step">
+    <h3>Check the README against the command <span class="min">4 min</span></h3>
+    <pre class="code" data-file="terminal"><code class="language-bash">uv run tools/check_readme.py</code></pre>
+    <p>It runs the command named in the marker and compares, line by line. Change one number in the README and run it again to see a stale table caught.</p>
+  </div>
+
+  <div class="step">
+    <h3>A change log entry and the tag v1.0.0 <span class="min">5 min</span></h3>
+    <p>Create <code>CHANGELOG.md</code> with a section <code>## [1.0.0]</code> and the headings Added, Fixed, Removed: what a reader of the report needs to know changed.</p>
+    <pre class="code" data-file="terminal"><code class="language-bash">git add README.md CHANGELOG.md
+git commit -m "Write the rebuild steps, the October results and the change log"
+git tag -a v1.0.0 -m "Loans report 1.0.0"
+git push origin main --tags
+uv run ../../lab.py check 3.3</code></pre>
+  </div>
+
+  <div class="step stretch">
+    <h3>✱ Stretch</h3>
+    <p>Write under the table the commit id the numbers came from (<code>git rev-parse --short HEAD</code> before you commit the README), and say in one line why that id can never be the README's own commit.</p>
+  </div>
+
+  <h2>Check yourself</h2>
+  <ol class="checks">
+    <li>Which step of your README would fail first on a laptop with no Python at all?</li>
+    <li>How will the next person who changes the report notice that the README's table is stale?</li>
+    <li>What does the tag give the head of branch services that a commit id does not?</li>
+  </ol>
+
+  <details class="instructor">
+    <summary>For the trainer</summary>
+    <p>October results: BR01 156 loans, 21.2% renewals, 1.97 loans per member, 19.5% overdue, 79 members, 159 returns; BR05 65, 7.7%, 1.55, 52.1%, 42, 73. The reference README is <code>labs/kit/files/README_v1.md</code> and the change log <code>labs/kit/files/CHANGELOG.md</code> (Keep a Changelog format, Semantic Versioning). <code>check_readme.py</code> prints OK with 8 lines.</p>
+    <p>On Windows the checker compares without line endings, so a README saved with CRLF still passes. Common errors: retyping the table by hand (one space off and the check fails, which is the point); a README that starts at "run the report" with no install step; a tag without <code>-a</code> (lightweight; the check asks for an annotated tag). Solution: <code>labs/solutions/S3_3.sh</code>.</p>
+  </details>
+</article>
