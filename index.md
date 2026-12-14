@@ -193,4 +193,4 @@ The participant's own small project, or the library report extended with one new
 
 SDAIA Academy · Data & AI Foundations Track · Command Line, Git and Reproducible Projects
 
-Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 1e981af
+Course version 2027.1.0 · engine 1.0.2 · built 2026-12-10 · commit 44a367d
