@@ -1,1 +1,1 @@
-"""The monthly loans report of the Sanabel Public Library Network."""
+"""The monthly loans report of a public library network."""

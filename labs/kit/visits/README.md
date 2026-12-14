@@ -1,7 +1,7 @@
 # Visits report
 
-Gate-counter visits per branch for one month, for the Sanabel Public Library Network. The gate
-counts in `data/` are synthetic. Maintainer: the systems administrator.
+Gate-counter visits per branch for one month, for a public library network of six branch
+libraries. The gate counts in `data/` are synthetic. Maintainer: the systems administrator.
 
 ## Rebuild it
 

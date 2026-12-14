@@ -8,7 +8,7 @@ ident
 git status --short | head -n 12
 cp "$KIT/files/gitignore" .gitignore
 key=$(sed -n 's/^api_key = //p' config/settings.ini)
-printf 'SANABEL_API_KEY=%s\n' "$key" > .env
+printf 'CATALOGUE_API_KEY=%s\n' "$key" > .env
 sed -i '/^api_key = /d' config/settings.ini
 cp "$KIT/files/env.example" .env.example
 git add loans scripts requirements.txt .gitattributes

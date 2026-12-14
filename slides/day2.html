@@ -28,18 +28,18 @@
   <div class="kicker">What a branch is</div>
   <h2>A branch is a movable name for one commit, not a copy of the files</h2>
   <div class="flow">
-    <div class="step c-navy"><b>8cac2a0</b>Revert "Simplify the renewal rate"</div>
+    <div class="step c-navy"><b>104c65d</b>Revert "Simplify the renewal rate"</div>
     <div class="arrow">→</div>
     <div class="step c-teal"><b>33526f2</b>Add the overdue rate</div>
     <div class="arrow">→</div>
     <div class="step c-cyan"><b>1426e5b</b>Show n/a when no returns</div>
   </div>
   <div class="cols cols-3 gap-s mt">
-    <div class="card c-navy flat"><h4>main</h4><p class="small mb0">Still points at <code>8cac2a0</code>.</p></div>
+    <div class="card c-navy flat"><h4>main</h4><p class="small mb0">Still points at <code>104c65d</code>.</p></div>
     <div class="card c-teal flat"><h4>feature/overdue-rate</h4><p class="small mb0">Moves forward with each commit you make on it.</p></div>
     <div class="card c-coral flat"><h4>HEAD</h4><p class="small mb0">The branch you are on: where the next commit goes.</p></div>
   </div>
-  <aside class="notes"><p>The ids are the real ones of the course's solution run of Lab 2.1 (start/2.1 is 8cac2a0 everywhere; the two later ids depend on the participant's commits). Creating a branch costs nothing: it writes one name. That is why a branch per change is the habit.</p></aside>
+  <aside class="notes"><p>The ids are the real ones of the course's solution run of Lab 2.1 (start/2.1 is 104c65d everywhere; the two later ids depend on the participant's commits). Creating a branch costs nothing: it writes one name. That is why a branch per change is the habit.</p></aside>
 </section>
 
 <section class="slide" data-label="Switching" id="switch-and-commit" data-lo="LO4">
@@ -73,13 +73,13 @@ git branch -v                          # every branch and its last commit</code>
   <div class="kicker">How your laptop proves who you are</div>
   <h2>A remote address over SSH uses your key; over HTTPS, a token</h2>
   <pre class="code s" data-file="terminal"><code class="language-bash">git remote -v
-git remote set-url origin git@git.sanabel.example:loans/loans-report.git
-ssh -T git@git.sanabel.example</code></pre>
+git remote set-url origin git@git.library.example:loans/loans-report.git
+ssh -T git@git.library.example</code></pre>
   <div class="cols cols-2 gap-s mt-s">
     <div class="card c-teal flat"><h4>SSH</h4><p class="small mb0">The public key you added on Day 1. Nothing to type on each push.</p></div>
     <div class="card c-cyan flat"><h4>HTTPS</h4><p class="small mb0">A host token, kept by Git's credential helper, never in the project.</p></div>
   </div>
-  <aside class="notes"><p>git.sanabel.example is a made-up host for the slide; use the cohort's real host address. On a server you log into, the same key works with ssh user@server. A private key or a token in a repository is a leak of the kind session 4 removes.</p></aside>
+  <aside class="notes"><p>git.library.example is a made-up host for the slide; use the cohort's real host address. On a server you log into, the same key works with ssh user@server. A private key or a token in a repository is a leak of the kind session 4 removes.</p></aside>
 </section>
 
 <section class="slide" data-label="Pull requests" id="pull-request-is-a-request" data-lo="LO4 LO1">
@@ -160,22 +160,22 @@ BR01 shows 19.5% (31 of 159 returns late).</code></pre>
 <section class="slide" data-label="Two branches" id="two-colleagues-same-lines" data-lo="LO4">
   <div class="kicker">The situation of Lab 2.2</div>
   <h2>Two colleagues each added a column, in the same lines, from the same commit</h2>
-  <pre class="code s" data-file="git log --oneline --graph --all"><code class="language-bash">* 96b02e6 (origin/feature/returns-column) Add the returns column
-| * 3494e26 (origin/feature/members-column) Add the members column
+  <pre class="code s" data-file="git log --oneline --graph --all"><code class="language-bash">* 1370437 (origin/feature/returns-column) Add the returns column
+| * 49d0c25 (origin/feature/members-column) Add the members column
 |/
-*   2ee4598 (main) Merge pull request 1: the overdue rate</code></pre>
+*   439810c (main) Merge pull request 1: the overdue rate</code></pre>
   <div class="cols cols-2 gap-s mt-s">
     <div class="card c-teal flat"><h4>Membership officer</h4><p class="small mb0">"Members": members who borrowed that month.</p></div>
     <div class="card c-coral flat"><h4>Circulation officer</h4><p class="small mb0">"Returns": items that came back.</p></div>
   </div>
-  <aside class="notes"><p>Real ids of the lab's hub, the same on every laptop. Both branches start at 2ee4598, the merge of yesterday's style of pull request. Ask: which one will merge cleanly, and which will conflict? The first merge always goes through; the second meets the first's changes.</p></aside>
+  <aside class="notes"><p>Real ids of the lab's hub, the same on every laptop. Both branches start at 439810c, the merge of yesterday's style of pull request. Ask: which one will merge cleanly, and which will conflict? The first merge always goes through; the second meets the first's changes.</p></aside>
 </section>
 
 <section class="slide" data-label="Three-way merge" id="three-way-merge" data-lo="LO4 LO1">
   <div class="kicker">How Git merges</div>
   <h2>A merge compares both sides with their common ancestor</h2>
   <div class="flow">
-    <div class="step c-navy"><b>Base</b>2ee4598, where both started</div>
+    <div class="step c-navy"><b>Base</b>439810c, where both started</div>
     <div class="arrow">→</div>
     <div class="step c-teal"><b>Ours</b>main, now with the Members column</div>
     <div class="arrow">→</div>
@@ -279,7 +279,7 @@ git commit                              # the Members column is gone, and no err
 </section>
 
 <section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
-  <aside class="notes"><p>Form teams of three; each person works in their own lab folder, and the roles decide who types and who checks. AI off for the first attempt. Usual problems: two HEADER lines left; a marker left in metrics.py; a merge aborted in panic (fine: start the merge again). Expected: BR01 Members 79, Returns 159, and a graph with two merge commits on top of 2ee4598.</p></aside>
+  <aside class="notes"><p>Form teams of three; each person works in their own lab folder, and the roles decide who types and who checks. AI off for the first attempt. Usual problems: two HEADER lines left; a marker left in metrics.py; a merge aborted in panic (fine: start the merge again). Expected: BR01 Members 79, Returns 159, and a graph with two merge commits on top of 439810c.</p></aside>
 </section>
 
 <!-- ======================= SESSION 3 ======================= -->
@@ -394,7 +394,7 @@ cmp output/report-2026-10.csv ../loans-report/output/report-2026-10.csv &amp;&am
     <tr><td>Real branch logs, borrower records</td><td>a data store, read through <code>LOANS_DATA_DIR</code></td><td>personal data; size</td></tr>
     <tr><td>Outputs, environments</td><td>ignored; rebuilt</td><td>they follow from the rest</td></tr>
   </table>
-  <aside class="notes"><p>The course's logs are synthetic, so they live in data/raw. At Sanabel the real logs would stay on the shared drive and the environment variable from Day 1 would point at them. Capstone data must be synthetic or open, because the capstone repository is public.</p></aside>
+  <aside class="notes"><p>The course's logs are synthetic, so they live in data/raw. At the case organisation, a public library network of six branch libraries, the real logs would stay on the shared drive and the environment variable from Day 1 would point at them. Capstone data must be synthetic or open, because the capstone repository is public.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO5">
@@ -435,13 +435,13 @@ cmp output/report-2026-10.csv ../loans-report/output/report-2026-10.csv &amp;&am
 <section class="slide" data-label="History keeps it" id="history-keeps-everything" data-lo="LO2 LO1">
   <div class="kicker">Why deleting is not enough</div>
   <h2>A file deleted in a later commit is still in every earlier one</h2>
-  <pre class="code s" data-file="git log --oneline (start/2.4)"><code class="language-bash">b60dfac Add the course secret scanner
-e1941b8 Delete the borrower export
-f4d74e9 Remove the settings file from the repository
+  <pre class="code s" data-file="git log --oneline (start/2.4)"><code class="language-bash">9379e65 Add the course secret scanner
+ae575c5 Delete the borrower export
+7f2866d Remove the settings file from the repository
 ...
-f2797f9 Add the borrower export for the overdue letters
-aae981d First version of the loans report</code></pre>
-  <pre class="code s mt-s" data-file="terminal"><code class="language-bash">git show aae981d:config/settings.ini | grep api_key    # the key, still there</code></pre>
+e62134f Add the borrower export for the overdue letters
+3be6f00 First version of the loans report</code></pre>
+  <pre class="code s mt-s" data-file="terminal"><code class="language-bash">git show 3be6f00:config/settings.ini | grep api_key    # the key, still there</code></pre>
   <aside class="notes"><p>Real ids of the lab's repository. The analyst did delete both files, in good faith; anyone who clones gets every commit, so the key and the borrower records are one git show away. Ask: who has a clone? Everyone who pulled since August.</p></aside>
 </section>
 

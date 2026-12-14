@@ -208,17 +208,17 @@
     {
       "id": "fn102-d1-revert-shared",
       "type": "single",
-      "prompt": "Commit b99f2d3 broke the renewal rate. It was pushed on Sunday and two colleagues have committed on top of it since. What should the analyst run?",
+      "prompt": "Commit ce47da9 broke the renewal rate. It was pushed on Sunday and two colleagues have committed on top of it since. What should the analyst run?",
       "options": [
-        "git reset --hard b99f2d3^ and push",
+        "git reset --hard ce47da9^ and push",
         "git commit --amend",
-        "git restore --source=b99f2d3^ .",
-        "git revert b99f2d3 and push"
+        "git restore --source=ce47da9^ .",
+        "git revert ce47da9 and push"
       ],
       "correct": [
         3
       ],
-      "explanation": "revert adds a new commit that undoes b99f2d3 and keeps everyone's later commits.",
+      "explanation": "revert adds a new commit that undoes ce47da9 and keeps everyone's later commits.",
       "misconceptions": [
         "Uses a local-only undo on shared history: the colleagues' commits are thrown away",
         "Believes amend reaches older commits: it replaces only the last one",
@@ -266,12 +266,12 @@
     {
       "id": "fn102-d1-parent",
       "type": "single",
-      "prompt": "In git show 0b35a88^:loans/metrics.py, what does 0b35a88^ name?",
+      "prompt": "In git show 9cf934f^:loans/metrics.py, what does 9cf934f^ name?",
       "options": [
-        "The commit after 0b35a88: the next one made on the same branch",
-        "The parent of 0b35a88: the commit just before it in history",
+        "The commit after 9cf934f: the next one made on the same branch",
+        "The parent of 9cf934f: the commit just before it in history",
         "The first commit of the repository, where the history starts",
-        "The branch that 0b35a88 is on, read at its newest commit"
+        "The branch that 9cf934f is on, read at its newest commit"
       ],
       "correct": [
         1

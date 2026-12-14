@@ -38,7 +38,7 @@ Participants take a working but fragile analysis project and make it something a
 
 ## Case study
 
-**Sanabel Public Library Network.** Sanabel Public Library Network is a fictional network of six branch libraries whose monthly loans report lives in one analyst's folder: a drive path in the configuration, no history, unpinned packages, an access key in a settings file and a dump of borrower records beside the code. Participants make it reproducible: they script the shell over the loan logs, put the report under Git, review and merge through pull requests, lock the environment, clean the history, add tests that run on every push and write a README whose numbers a colleague reproduces. All data is synthetic and generated with a fixed seed.
+**A public library network.** A fictional network of six branch libraries (the case organisation) whose monthly loans report lives in one analyst's folder: a drive path in the configuration, no history, unpinned packages, an access key in a settings file and a dump of borrower records beside the code. Participants make it reproducible: they script the shell over the loan logs, put the report under Git, review and merge through pull requests, lock the environment, clean the history, add tests that run on every push and write a README whose numbers a colleague reproduces. All data is synthetic and generated with a fixed seed.
 
 <!-- academy:labs -->
 ## Labs

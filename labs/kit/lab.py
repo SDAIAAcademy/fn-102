@@ -9,7 +9,7 @@
     uv run lab.py check 1.4        is the evidence of the lab there?
     uv run lab.py list             the labs and their folders
 
-Run it from the workspace folder (sanabel-labs), or from anywhere as  uv run <path>/lab.py .
+Run it from the workspace folder (library-labs), or from anywhere as  uv run <path>/lab.py .
 Every lab gets its own folder, so no lab depends on another. Labs that use a remote get a hub
 beside the repository (1.4/hub/loans-report.git) that stands for the class Git host.
 """
@@ -37,7 +37,7 @@ import states  # noqa: E402
 
 CHECKPOINTS = HERE / "checkpoints"
 REF = json.loads((HERE / "reference.json").read_text(encoding="utf-8"))
-KEY = "SNBL-7Hq2Vx9Lm4Rt8Wc3Nb6Kp1Zd"
+KEY = "CTLG-7Hq2Vx9Lm4Rt8Wc3Nb6Kp1Zd"
 WINDOWS = os.name == "nt"
 
 
@@ -414,8 +414,8 @@ def check_2_4(r: Report) -> None:
             else:
                 shutil.copyfile(hook, clone / ".git" / "hooks" / "pre-commit")
             git(clone, "config", "user.name", "Check")
-            git(clone, "config", "user.email", "check@sanabel.example")
-            (clone / "leak.ini").write_text("api_key = SNBL-AAAAbbbbCCCCdddd1234\n", encoding="utf-8")
+            git(clone, "config", "user.email", "check@library.example")
+            (clone / "leak.ini").write_text("api_key = CTLG-AAAAbbbbCCCCdddd1234\n", encoding="utf-8")
             git(clone, "add", "leak.ini")
             blocked = run(["git", "commit", "-q", "-m", "try a key"], clone).returncode != 0
             r.ok(blocked, "the hook blocks a commit that adds a key")

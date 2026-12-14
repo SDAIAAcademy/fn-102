@@ -1,1 +1,1 @@
-"""Gate-counter visits per branch, Sanabel Public Library Network."""
+"""Gate-counter visits per branch of a public library network."""

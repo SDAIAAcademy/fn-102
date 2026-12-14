@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""Write the synthetic data of the Sanabel Public Library Network. Fixed seed, same bytes on every run.
+"""Write the synthetic data of the library network (the case organisation). Fixed seed, same bytes on every run.
 
     uv run labs/_tools/prepare_data.py
 
@@ -35,8 +35,9 @@ PROJECT = LABS / "kit" / "project"
 SEED = 102
 MONTHS = ["2026-08", "2026-09", "2026-10"]
 START, END = date(2026, 8, 1), date(2026, 10, 31)
-BRANCHES = [("BR01", "Al-Nada"), ("BR02", "Al-Rabwa"), ("BR03", "Al-Shati"),
-            ("BR04", "Al-Wurud"), ("BR05", "Qurtuba"), ("BR06", "Al-Yasmin")]
+# Branches are named by coded labels of their districts, not by real places.
+BRANCHES = [("BR01", "District D-01 branch"), ("BR02", "District D-02 branch"), ("BR03", "District D-03 branch"),
+            ("BR04", "District D-04 branch"), ("BR05", "District D-05 branch"), ("BR06", "District D-06 branch")]
 LOANS_PER_MONTH = {"BR01": 150, "BR02": 95, "BR03": 120, "BR04": 80, "BR05": 60, "BR06": 110}
 CLOSED = ("BR05", date(2026, 9, 1), date(2026, 9, 30))
 LOWER_UNTIL = ("BR04", date(2026, 9, 15))

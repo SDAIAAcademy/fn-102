@@ -4,7 +4,7 @@
 # ///
 """Build the lab workspace of the course: the checkpoints repository and the lab tool.
 
-    uv run labs/kit/setup.py                 # into a folder named sanabel-labs beside the course
+    uv run labs/kit/setup.py                 # into a folder named library-labs beside the course
     uv run labs/kit/setup.py --to <folder>   # somewhere else
     uv run labs/kit/setup.py --force         # build the checkpoints again (your lab folders stay)
 
@@ -118,7 +118,7 @@ def build(target: Path) -> Path:
     git(repo, "init", "-q", "-b", "start")
     for key, value in (("core.autocrlf", "false"), ("core.longpaths", "true"), ("commit.gpgsign", "false"),
                        ("tag.gpgsign", "false"), ("advice.detachedHead", "false"), ("merge.conflictStyle", "merge"),
-                       ("user.name", "Kit"), ("user.email", "kit@sanabel.example")):
+                       ("user.name", "Kit"), ("user.email", "kit@library.example")):
         git(repo, "config", key, value)
     for number, (name, (parent, commits)) in enumerate(states.BRANCHES.items()):
         if parent.startswith("orphan:"):
@@ -158,7 +158,7 @@ def build(target: Path) -> Path:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build the lab workspace")
-    parser.add_argument("--to", type=Path, default=KIT.parents[2] / "sanabel-labs", help="the workspace folder")
+    parser.add_argument("--to", type=Path, default=KIT.parents[2] / "library-labs", help="the workspace folder")
     parser.add_argument("--force", action="store_true", help="build the checkpoints repository again")
     args = parser.parse_args()
     target = args.to.resolve()

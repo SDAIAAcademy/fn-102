@@ -37,7 +37,7 @@ git status --ignored --short</code></pre>
 
   <div class="step">
     <h3>Move the key from settings.ini into .env <span class="min">4 min</span></h3>
-    <p><code>config/settings.ini</code> holds <code>api_key = SNBL-...</code>. Move the line's value into <code>.env</code> as <code>SANABEL_API_KEY=...</code>, delete the line from the settings, and write a <code>.env.example</code> that names the variable with no value.</p>
+    <p><code>config/settings.ini</code> holds <code>api_key = CTLG-...</code>. Move the line's value into <code>.env</code> as <code>CATALOGUE_API_KEY=...</code>, delete the line from the settings, and write a <code>.env.example</code> that names the variable with no value.</p>
     <pre class="code" data-file="terminal"><code class="language-bash">grep -n api_key config/settings.ini
 git check-ignore -v .env      # proves .env is ignored, and by which line</code></pre>
   </div>
@@ -61,7 +61,7 @@ git log --oneline</code></pre>
   <div class="step">
     <h3>Check that nothing ignored is tracked <span class="min">3 min</span></h3>
     <pre class="code" data-file="terminal"><code class="language-bash">git ls-files | grep -E 'output/|exports/|\.env$'    # prints nothing
-git log --all -p | grep -c SNBL-                    # 0
+git log --all -p | grep -c CTLG-                    # 0
 uv run ../../lab.py check 1.3</code></pre>
   </div>
 

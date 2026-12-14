@@ -15,7 +15,7 @@ echo "== then clean every commit"
 uvx -q --from git-filter-repo git-filter-repo --invert-paths --path config/settings.ini --path exports/borrowers_2026-10.csv --force
 echo "== verify"
 test -z "$(git rev-list --all -- config/settings.ini exports/borrowers_2026-10.csv)"
-if git log --all -p | grep -q 'SNBL-7Hq2'; then echo "the key is still in history"; exit 1; fi
+if git log --all -p | grep -q 'CTLG-7Hq2'; then echo "the key is still in history"; exit 1; fi
 echo "== block a repeat"
 mkdir -p .githooks
 cp "$SOL/files/pre-commit" .githooks/pre-commit

@@ -27,7 +27,7 @@ grep -rn 'D:/' scripts config</code></pre>
     <h3>Rotate the key <span class="min">3 min</span></h3>
     <pre class="code" data-file="terminal"><code class="language-bash">uv run ../keyservice.py status
 uv run ../keyservice.py rotate
-uv run ../keyservice.py try SNBL-7Hq2Vx9Lm4Rt8Wc3Nb6Kp1Zd</code></pre>
+uv run ../keyservice.py try CTLG-7Hq2Vx9Lm4Rt8Wc3Nb6Kp1Zd</code></pre>
     <p>Rotate first: the key has been readable by everyone with a clone since August. Cleaning history does not reach their copies; revoking it does.</p>
   </div>
 
@@ -42,7 +42,7 @@ git log --oneline</code></pre>
   <div class="step">
     <h3>Verify that nothing is left <span class="min">3 min</span></h3>
     <pre class="code" data-file="terminal"><code class="language-bash">git rev-list --all -- config/settings.ini exports/borrowers_2026-10.csv   # prints nothing
-git log --all -p | grep -c SNBL-7Hq2                                       # 0
+git log --all -p | grep -c CTLG-7Hq2                                       # 0
 uv run tools/scan_secrets.py --history</code></pre>
     <p>What does the scanner still report, and which row of your findings is it?</p>
   </div>

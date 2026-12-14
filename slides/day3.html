@@ -31,7 +31,7 @@
     events = [ev("LOAN", item=f"IT-{i}") for i in range(4)] + [ev("RENEW")]
     assert metrics.renewal_rate(events, "BR01") == 0.25</code></pre>
   <div class="cols cols-2 gap-s mt-s">
-    <div class="card c-coral flat"><h4>On commit b99f2d3</h4><p class="small mb0">Renewals over all events: 1 of 5, so 0.2. The test fails.</p></div>
+    <div class="card c-coral flat"><h4>On commit ce47da9</h4><p class="small mb0">Renewals over all events: 1 of 5, so 0.2. The test fails.</p></div>
     <div class="card c-teal flat"><h4>After the revert</h4><p class="small mb0">1 renewal over 4 loans: 0.25. The test passes.</p></div>
   </div>
   <aside class="notes"><p>The test is from the reference test file of Lab 3.1. FN-101 introduced tests; here the point is what to test in a report: the calculations, on data small enough that you know the answer before running it. The head of branch services caught 9.5% from memory on Day 1; next time a test does.</p></aside>
@@ -146,7 +146,7 @@ uv run pytest -x                       # stop at the first failure</code></pre>
     <div class="step c-coral"><b>Verdict</b>green or red, on the commit and the request</div>
   </div>
   <div class="callout tip mt"><b>Why a clean machine.</b> It has only what is committed, so "works on my laptop" stops being a defence.</div>
-  <aside class="notes"><p>Forgejo Actions, GitLab CI and GitHub Actions are the examples of the slot; the systems administrator runs a Forgejo runner at Sanabel. The idea is old and durable; the syntax is the perishable part. The red or green mark appears on the pull request from Day 2, which is how reviewers use it.</p></aside>
+  <aside class="notes"><p>Forgejo Actions, GitLab CI and GitHub Actions are the examples of the slot; the systems administrator runs a Forgejo runner for the case organisation, a public library network of six branch libraries. The idea is old and durable; the syntax is the perishable part. The red or green mark appears on the pull request from Day 2, which is how reviewers use it.</p></aside>
 </section>
 
 <section class="slide" data-label="Workflow file" id="workflow-file" data-lo="LO6 LO5">

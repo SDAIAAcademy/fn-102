@@ -2,8 +2,8 @@
 
 Twelve 25-minute labs for the SDAIA Academy course **FN-102 Command Line, Git and Reproducible
 Projects (سطر الأوامر وGit والمشاريع القابلة لإعادة الإنتاج)**. Every lab works on the monthly loans
-report of **Sanabel Public Library Network**, a fictional network of six branch libraries. Each lab
-starts from its own tagged checkpoint, so none depends on another.
+report of a public library network of six branch libraries (the case organisation), all of it
+fictional. Each lab starts from its own tagged checkpoint, so none depends on another.
 
 The labs are done in a terminal. They need Git, a Bash shell (Git Bash on Windows) and uv, a
 laptop processor and a network connection for the first install of packages. No model, no key,
@@ -24,8 +24,8 @@ git config user.name && git config user.email   # both must print something
 ```bash
 git clone https://github.com/SDAIAAcademy/fn-102
 cd fn-102
-uv run labs/kit/setup.py          # builds the workspace beside the course, in sanabel-labs
-cd ../sanabel-labs
+uv run labs/kit/setup.py          # builds the workspace beside the course, in library-labs
+cd ../library-labs
 uv run lab.py start 1.1           # a fresh folder 1.1/ from the tag start/1.1
 cd 1.1/loans-report
 ```
@@ -43,14 +43,14 @@ leaves your lab folders alone.
 
 ## The workspace
 
-| In `sanabel-labs/` | What it is |
+| In `library-labs/` | What it is |
 |---|---|
 | `checkpoints/` | The repository the kit builds: one branch and one tag `start/<lab>` per lab. You do not work in it |
 | `lab.py` | `start <lab>`, `check <lab>`, `list` |
 | `1.1/` to `3.4/` | One folder per lab you started. Labs with a remote also get `hub/loans-report.git`, a bare repository that stands for the class Git host |
 
 The kit makes every commit with a fixed author and date, so commit ids are the same on every
-machine and match the slides: `start/1.4` is `c755138`.
+machine and match the slides: `start/1.4` is `4f2ed48`.
 
 ## The labs
 
@@ -74,7 +74,7 @@ machine and match the slides: `start/1.4` is `c755138`.
 ## The case study
 
 Synthetic and deterministic (`labs/_tools/prepare_data.py`, seed 102). No real person, library,
-phone number or key: the catalogue key `SNBL-...` and the SMTP password in lab 2.4 are invented
+phone number or key: the catalogue key `CTLG-...` and the SMTP password in lab 2.4 are invented
 and work nowhere.
 
 | Part | Where | Contents |
@@ -92,7 +92,7 @@ membership officer and the circulation officer (colleagues whose changes meet in
 ## Solutions
 
 One Bash script per lab in `solutions/`. Each builds a workspace in a temporary folder (or in
-`$SANABEL_WS`), does the lab's steps, runs the lab's own check and ends with PASS.
+`$LIBRARY_WS`), does the lab's steps, runs the lab's own check and ends with PASS.
 
 ```bash
 bash labs/solutions/S2_1.sh       # one lab

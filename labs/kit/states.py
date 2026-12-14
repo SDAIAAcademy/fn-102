@@ -25,8 +25,8 @@ ANALYST = "Report Analyst"
 SYSADMIN = "Systems Administrator"
 MEMBERSHIP = "Membership Officer"
 CIRCULATION = "Circulation Officer"
-MAILS = {ANALYST: "analyst@sanabel.example", SYSADMIN: "sysadmin@sanabel.example",
-         MEMBERSHIP: "membership@sanabel.example", CIRCULATION: "circulation@sanabel.example"}
+MAILS = {ANALYST: "analyst@library.example", SYSADMIN: "sysadmin@library.example",
+         MEMBERSHIP: "membership@library.example", CIRCULATION: "circulation@library.example"}
 
 FRAGILE = [("tree", "project"), ("code", "metrics", "m1"), ("code", "report", "m1", False)]
 
