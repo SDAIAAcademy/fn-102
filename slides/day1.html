@@ -7,33 +7,46 @@
   <div class="kicker">The course at a glance</div>
   <h2>Three days to make one fragile report something others can rebuild and trust</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Day 1 · Shell and history</h4><p class="small mb0">Paths and permissions, pipelines over the logs, first commits, undoing history.</p></div>
-    <div class="card c-cyan"><h4>Day 2 · Collaborate and lock</h4><p class="small mb0">Pull requests, merge conflicts, a lock file, secrets out of history.</p></div>
+    <div class="card c-teal"><h4>Day 1 · Shell and history</h4><p class="small mb0">Paths, pipelines over the logs, first commits, undoing history.</p></div>
+    <div class="card c-cyan"><h4>Day 2 · Collaborate and lock</h4><p class="small mb0">Pull requests, conflicts, a lock file, secrets out of history.</p></div>
     <div class="card c-coral"><h4>Day 3 · Test, automate, report</h4><p class="small mb0">Tests, a pipeline on every push, a README of measured results, a reproduction.</p></div>
   </div>
-  <div class="callout tip mt"><b>Capstone day.</b> Your own repository, rebuilt by a classmate from its README, and a ten-minute defence in which you undo a change and resolve a conflict on request.</div>
-  <aside class="notes"><p>One sentence per day; do not teach yet. The capstone is scored on peer reproduction (30), history and review (20), tests and continuous integration (25) and a README with measured results (25). Each day builds one of those.</p></aside>
+  <div class="callout tip mt"><b>Capstone day.</b> A classmate rebuilds your repository from its README; then a ten-minute defence.</div>
+  <aside class="notes"><p>One sentence per day; do not teach yet. In the defence each participant undoes a change and resolves a conflict on request. The capstone is scored on peer reproduction (30), history and review (20), tests and continuous integration (25) and a README with measured results (25). Each day builds one of those.</p></aside>
+</section>
+
+<section class="slide" data-label="Reproducible" id="what-reproducible-means" data-lo="LO5 LO6">
+  <div class="kicker">The word of the week</div>
+  <h2>Reproducible: another person runs your commands on your data and gets your numbers</h2>
+  <table class="t small">
+    <tr><th>Same</th><th>Kept by</th><th>Day</th></tr>
+    <tr><td>data and paths</td><td>relative paths, files listed in the README</td><td>1</td></tr>
+    <tr><td>code</td><td>a commit id in the history</td><td>1 and 2</td></tr>
+    <tr><td>environment</td><td>a lock file and a pinned Python</td><td>2</td></tr>
+    <tr><td>commands and checks</td><td>a README, tests and continuous integration</td><td>3</td></tr>
+  </table>
+  <aside class="notes"><p>Write the definition on the board and keep it there for three days. Reproducible means same data, same code, same environment, same commands, same result, run by someone else. Replicable is a different word: new data, and the same conclusion; this course is about the first. Each row of the table is a way the loans report fails today, and each day fixes some of them. Later data courses build on this definition (frozen inputs by checksum, run logs); this is where it starts.</p></aside>
 </section>
 
 <section class="slide" data-label="How we work" id="how-we-work">
   <div class="kicker">How this course works</div>
   <h2>You type every command; every lab starts from a tagged checkpoint</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-navy"><h4>Hands on the keys</h4><p class="small mb0">Twelve 25-minute labs in a terminal. No notebook hides the tool.</p></div>
-    <div class="card c-teal"><h4>Start from start/&lt;lab&gt;</h4><p class="small mb0"><code>lab.py start 2.3</code> gives everyone the same starting state, whatever happened in 2.2.</p></div>
-    <div class="card c-coral"><h4>Check your evidence</h4><p class="small mb0"><code>lab.py check 2.3</code> says what is there and what is missing.</p></div>
+    <div class="card c-navy"><h4>Hands on the keys</h4><p class="small mb0">Twelve 25-minute labs in a terminal.</p></div>
+    <div class="card c-teal"><h4>Start from start/&lt;lab&gt;</h4><p class="small mb0"><code>lab.py start 2.3</code>: the same start for everyone.</p></div>
+    <div class="card c-coral"><h4>Check your evidence</h4><p class="small mb0"><code>lab.py check 2.3</code> lists what is missing.</p></div>
   </div>
-  <div class="callout warn small mt"><b>AI policy.</b> AI off for the supervised check and for the first attempt at the history lab (1.4) and the conflict lab (2.2). In the other labs an assistant may explain a command or an error; you type the commands. In the capstone, anything goes, as long as you can do every step live.</div>
-  <aside class="notes"><p>Say the policy out loud and say why: the defence asks for an undo and a conflict resolution on the assessor's commands, without help, so the hands have to learn them. The policy comes from the catalog entry; it is not the trainer's choice.</p></aside>
+  <div class="callout warn small mt"><b>AI policy.</b> AI off for the supervised check and the first attempt at Labs 1.4 and 2.2. Elsewhere an assistant may explain; you type.</div>
+  <aside class="notes"><p>No notebook hides the tool: every lab is a terminal. lab.py start gives the same starting state whatever happened in the lab before. In the capstone anything goes, as long as the participant can do every step live. Say the policy out loud and say why: the defence asks for an undo and a conflict resolution on the assessor's commands, without help, so the hands have to learn them. The policy comes from the catalog entry; it is not the trainer's choice.</p></aside>
 </section>
 
 <section class="slide" data-label="Case study" id="sanabel-library-network">
   <div class="kicker">One case study all week</div>
   <h2>Sanabel Public Library Network and its monthly loans report</h2>
-  <p class="lead">Six branch libraries, BR01 to BR06. Every month the branch terminals log each loan, renewal and return, and one analyst turns the logs into a report.</p>
+  <p class="lead">Six branch libraries, BR01 to BR06. Terminals log each loan, renewal and return; one analyst turns the logs into a monthly report.</p>
   <div class="cols cols-3 gap-s mt-s">
-    <div class="card c-teal flat"><h4>The logs</h4><p class="small mb0">August to October 2026: 3,580 events in three files, one line per event.</p></div>
-    <div class="card c-cyan flat"><h4>The report</h4><p class="small mb0">Loans, renewal rate, loans per member, per branch. A small Python package.</p></div>
+    <div class="card c-teal flat"><h4>The logs</h4><p class="small mb0">August to October 2026: 3,580 events, one per line.</p></div>
+    <div class="card c-cyan flat"><h4>The report</h4><p class="small mb0">Loans, renewal rate and loans per member, per branch.</p></div>
     <div class="card c-coral flat"><h4>The folder</h4><p class="small mb0">A drive path, no history, unpinned packages, a key in a settings file, borrower records beside the code.</p></div>
   </div>
   <aside class="notes"><p>Everything is synthetic, generated with a fixed seed by labs/_tools/prepare_data.py. The planted problems are found one by one over the three days; do not list them now. The point of the case: the report works, on one computer, for one person. Our job is to make it work for anyone.</p></aside>
@@ -68,7 +81,7 @@ cd ../sanabel-labs
 uv run lab.py start 1.1</code></pre>
     <div class="stack">
       <div class="card c-teal flat"><h4>The workspace</h4><p class="small mb0"><code>sanabel-labs/</code> beside the course: a checkpoints repository and <code>lab.py</code>.</p></div>
-      <div class="card c-coral flat"><h4>Same ids everywhere</h4><p class="small mb0">Fixed authors and dates: <code>start/1.4</code> is <code>c755138</code> on every laptop, as on these slides.</p></div>
+      <div class="card c-coral flat"><h4>Same ids everywhere</h4><p class="small mb0"><code>start/1.4</code> is <code>c755138</code> on every laptop.</p></div>
     </div>
   </div>
   <aside class="notes"><p>Run this with the room now. Common failures: git config user.name prints nothing (set it: git config --global user.name "..."); on Windows a PowerShell window instead of Git Bash (close it, open Git Bash); a proxy that blocks PyPI (uv needs it once, for tabulate; use the class mirror or a phone hotspot). setup.py takes about ten seconds. Ask everyone to say the id of start/1.4 out loud: if it is not c755138, their kit is not this course's.</p></aside>
@@ -89,7 +102,7 @@ uv run lab.py start 1.1</code></pre>
 -rw-r--r-- 1 analyst staff 72676 loans-2026-10.log</code></pre>
     <ul class="bullets">
       <li><b>ls</b> is the program, <b>-l</b> an option, <b>data/raw</b> an argument</li>
-      <li>The shell (Bash, Zsh, Git Bash) only finds and starts programs</li>
+      <li>The shell only finds and starts programs</li>
       <li>What you type can be saved, repeated and reviewed; a click cannot</li>
     </ul>
   </div>
@@ -145,7 +158,7 @@ $ chmod u+w output/report-2026-10.csv
 $ ls -l output/report-2026-10.csv
 -rw-r--r-- 1 analyst staff 113 output/report-2026-10.csv</code></pre>
   <div class="cols cols-3 gap-s mt-s">
-    <div class="card c-teal flat"><h4>r w x</h4><p class="small mb0">Read, write, execute, for the owner, the group, everyone else.</p></div>
+    <div class="card c-teal flat"><h4>r w x</h4><p class="small mb0">Read, write, run: for owner, group, others.</p></div>
     <div class="card c-cyan flat"><h4>chmod</h4><p class="small mb0"><code>u+w</code> adds write for the owner; <code>+x</code> makes a script runnable.</p></div>
     <div class="card c-coral flat"><h4>The symptom</h4><p class="small mb0">Python says <code>PermissionError: [Errno 13]</code>.</p></div>
   </div>
@@ -162,11 +175,9 @@ LOANS_DATA_DIR=data/raw uv run ... --month 2026-10
 # for the rest of this terminal session
 export LOANS_DATA_DIR=data/raw
 echo "$LOANS_DATA_DIR"
-unset LOANS_DATA_DIR
-
-echo "$PATH"   # where the shell looks for programs</code></pre>
+unset LOANS_DATA_DIR</code></pre>
     <div class="stack">
-      <div class="card c-teal flat"><h4>In the report</h4><p class="small mb0"><code>report.py</code> reads <code>LOANS_DATA_DIR</code> first, then <code>data_dir</code> of the settings.</p></div>
+      <div class="card c-teal flat"><h4>In the report</h4><p class="small mb0"><code>report.py</code> reads <code>LOANS_DATA_DIR</code> before the settings file.</p></div>
       <div class="card c-coral flat"><h4>Good for</h4><p class="small mb0">What differs per machine or must not be committed: a data folder, a key.</p></div>
     </div>
   </div>
@@ -180,25 +191,10 @@ echo "$PATH"   # where the shell looks for programs</code></pre>
 # where the branch logs are copied every month
 data_dir = D:/LibraryShare/loans/raw</code></pre>
   <div class="cols cols-2 gap-s mt-s">
-    <div class="card c-coral flat"><h4>What it leaks</h4><p class="small mb0">The layout of the analyst's computer, and a report that runs nowhere else: <code>FileNotFoundError</code>.</p></div>
-    <div class="card c-teal flat"><h4>The rule</h4><p class="small mb0">Paths in a project are relative to the project. What differs per machine comes from the environment.</p></div>
+    <div class="card c-coral flat"><h4>What it leaks</h4><p class="small mb0">The analyst's disk layout, and a report that runs nowhere else.</p></div>
+    <div class="card c-teal flat"><h4>The rule</h4><p class="small mb0">Paths are relative to the project. What differs per machine comes from the environment.</p></div>
   </div>
   <aside class="notes"><p>Machine-specific paths are one of the six kinds of leak of outcome LO2; the others (keys, personal data, large outputs) come in session 3 and on Day 2. On Linux and macOS the same line fails too: the drive letter becomes a folder name inside the project.</p></aside>
-</section>
-
-<section class="slide" data-label="SSH keys" id="ssh-keys-preview" data-lo="LO3">
-  <div class="kicker">Remote login, for Day 2</div>
-  <h2>An SSH key pair proves who you are without a password crossing the network</h2>
-  <div class="cols cols-2">
-    <pre class="code s" data-file="terminal"><code class="language-bash">ssh-keygen -t ed25519 -C "you@sanabel.example"
-cat ~/.ssh/id_ed25519.pub     # the public half: give it out
-ssh -T git@your-git-host      # test the login</code></pre>
-    <div class="stack">
-      <div class="card c-teal flat"><h4>Public key</h4><p class="small mb0">Pasted into the Git host's settings, or a server's <code>authorized_keys</code>.</p></div>
-      <div class="card c-coral flat"><h4>Private key</h4><p class="small mb0">Never leaves your laptop, never enters a repository. Protect it with a passphrase.</p></div>
-    </div>
-  </div>
-  <aside class="notes"><p>Create the key now if the cohort uses a Git host, so that Day 2's pushes work; the labs also run offline against a local hub, so nobody is blocked. Name the host the cohort uses (the Academy's Forgejo, GitLab or GitHub) and show where its SSH key page is. Sources: GitHub Docs, Generating a new SSH key.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO3">
@@ -212,7 +208,7 @@ ssh -T git@your-git-host      # test the login</code></pre>
       <div class="opt" data-ok>In the folder above <code>loans-report</code></div>
       <div class="opt" data-why="Confuses the working folder with the home folder that cd alone goes to">In your home folder</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A relative path is read from the working folder, and the script starts in yours: <code>loans-report</code>. One level up is outside the project.</div>
+    <div class="callout tip why"><b>Why.</b> The script starts in your working folder, <code>loans-report</code>. One level up is outside the project.</div>
   </div>
   <aside class="notes"><p>Answer: C. Let the room vote, then reveal. If many pick A, run it on the projector: bash scripts/run_report.sh 2026-10 from loans-report prints "File not found: requirements.txt". Then add pwd as the script's second line and run it again.</p></aside>
 </section>
@@ -236,7 +232,7 @@ ssh -T git@your-git-host      # test the login</code></pre>
     <div class="arrow">→</div>
     <div class="step c-coral"><b>stderr</b>the errors, kept apart</div>
   </div>
-  <div class="callout tip mt"><b>Why two outputs.</b> You can save the results to a file and still see the errors on the screen.</div>
+  <div class="callout tip mt"><b>Why two outputs.</b> Results go to a file; errors still reach the screen.</div>
   <aside class="notes"><p>Demonstrate with the report: uv run ... --month 2026-13 prints an error to stderr. Redirect stdout to a file and show the error still appears. This separation is what makes pipelines safe: an error message never becomes data for the next command.</p></aside>
 </section>
 
@@ -273,15 +269,15 @@ ssh -T git@your-git-host      # test the login</code></pre>
   <div class="kicker">The filters of Lab 1.2</div>
   <h2>Eight small tools answer most questions about a text file</h2>
   <table class="t small">
-    <tr><th>Tool</th><th>Does</th><th>On the logs</th></tr>
-    <tr><td><code>head</code>, <code>wc -l</code></td><td>first lines; line count</td><td><code>head -n 5 loans-2026-10.log</code></td></tr>
-    <tr><td><code>grep</code></td><td>lines that match; <code>-c</code> counts, <code>-v</code> inverts, <code>-h</code> drops file names</td><td><code>grep -c '|LOAN|'</code></td></tr>
-    <tr><td><code>cut</code></td><td>fields (<code>-d'|' -f2</code>) or characters (<code>-c1-7</code>)</td><td>the branch, the month</td></tr>
-    <tr><td><code>tr</code></td><td>replace characters</td><td><code>tr 'a-z' 'A-Z'</code></td></tr>
-    <tr><td><code>sort</code>, <code>uniq -c</code></td><td>order; count equal neighbours</td><td>loans per branch</td></tr>
-    <tr><td><code>awk -F'|'</code></td><td>fields and conditions</td><td><code>'NF != 6'</code>: wrong field count</td></tr>
+    <tr><th>Tool</th><th>Does</th></tr>
+    <tr><td><code>head</code>, <code>wc -l</code></td><td>first lines; line count</td></tr>
+    <tr><td><code>grep</code></td><td>matching lines; <code>-c</code> counts, <code>-v</code> inverts</td></tr>
+    <tr><td><code>cut</code></td><td>fields (<code>-d'|' -f2</code>) or characters (<code>-c1-7</code>)</td></tr>
+    <tr><td><code>tr</code></td><td>replace characters: <code>tr 'a-z' 'A-Z'</code></td></tr>
+    <tr><td><code>sort</code>, <code>uniq -c</code></td><td>order; count equal neighbours</td></tr>
+    <tr><td><code>awk -F'|'</code></td><td>fields and conditions: <code>'NF != 6'</code></td></tr>
   </table>
-  <aside class="notes"><p>Do not teach every flag: the lab page gives the ones it needs, and an assistant may explain any flag in this lab. Quote patterns in single quotes so the shell leaves | and $ alone. awk is a small language of its own; here it is used for one condition only.</p></aside>
+  <aside class="notes"><p>On the logs: head -n 5 loans-2026-10.log; grep -c '|LOAN|'; grep -h drops file names; cut gives the branch or the month; sort and uniq -c count loans per branch; awk 'NF != 6' finds lines with the wrong field count. Do not teach every flag: the lab page gives the ones it needs, and an assistant may explain any flag in this lab. Quote patterns in single quotes so the shell leaves | and $ alone. awk is a small language of its own; here it is used for one condition only.</p></aside>
 </section>
 
 <section class="slide" data-label="The logs" id="read-the-data-first" data-lo="LO3">
@@ -300,17 +296,6 @@ ssh -T git@your-git-host      # test the login</code></pre>
   <aside class="notes"><p>These lines are copied from the generated logs (the br04 line is one of 134 in August and 77 in September; the seven-field line is the only one in August). Ask: which of the five questions of the lab would each of these break? The header and comments never contain |LOAN|, so they do not change the loan counts; br04 splits BR04 into two rows unless you use tr.</p></aside>
 </section>
 
-<section class="slide" data-label="sort before uniq" id="sort-before-uniq" data-lo="LO3">
-  <div class="kicker">The classic trap, measured on the October log</div>
-  <h2>uniq counts runs of equal lines, so sort first</h2>
-  <div class="cols cols-2">
-    <div class="stat center"><div class="big">178</div><div class="lbl">rows from <code>cut -f2 | uniq -c</code></div></div>
-    <div class="stat center"><div class="big">6</div><div class="lbl">rows from <code>cut -f2 | sort | uniq -c</code></div></div>
-  </div>
-  <p class="small mt">The log is in date order, so the branches interleave: BR01, BR02, BR01 again. Without <code>sort</code>, every change of branch starts a new count.</p>
-  <aside class="notes"><p>178 is the real count from the course's solution run of Lab 1.2. Show both on the projector. This is the checkpoint's misconception, so do not dwell on it twice; one look at the 178 rows is enough.</p></aside>
-</section>
-
 <section class="slide" data-label="Exit codes" id="exit-codes" data-lo="LO3">
   <div class="kicker">How a program says it worked</div>
   <h2>Every command ends with a number: 0 means success</h2>
@@ -324,8 +309,8 @@ $ grep -c '|LOST|' data/raw/loans-2026-10.log
 $ echo $?
 1</code></pre>
     <div class="stack">
-      <div class="card c-teal flat"><h4>Chain on success</h4><p class="small mb0"><code>uv sync &amp;&amp; uv run pytest</code>: the tests run only if the install worked.</p></div>
-      <div class="card c-coral flat"><h4>Stop on failure</h4><p class="small mb0"><code>set -e</code> stops a script at the first failing command. Careful: grep that finds nothing "fails".</p></div>
+      <div class="card c-teal flat"><h4>Chain on success</h4><p class="small mb0"><code>uv sync &amp;&amp; uv run pytest</code>: tests run only if the install worked.</p></div>
+      <div class="card c-coral flat"><h4>Stop on failure</h4><p class="small mb0"><code>set -e</code> stops a script at the first failure. Careful: grep that finds nothing "fails".</p></div>
     </div>
   </div>
   <aside class="notes"><p>Exit codes are how pipelines, Makefiles and continuous integration decide red or green: Day 3 builds on this. pytest exits with 5 when it collects no tests, which you will see on Day 3. With set -o pipefail a pipeline fails if any part fails; head closing early can then make an innocent pipeline "fail", so the course scripts use set -e and check results explicitly.</p></aside>
@@ -335,7 +320,7 @@ $ echo $?
   <div class="kicker">From commands to a file</div>
   <h2>A short script is the commands you typed, in a file, in order</h2>
   <pre class="code s" data-file="counts.sh"><code class="language-bash">#!/usr/bin/env bash
-# Five questions over the branch loan logs. Run it from loan-logs: bash counts.sh
+# Five questions over the loan logs. Run from loan-logs: bash counts.sh
 set -uo pipefail
 logs=data/raw
 
@@ -344,7 +329,7 @@ grep -c '|LOAN|' "$logs/loans-2026-10.log"
 
 echo "2. Loans per month"
 grep -h '|LOAN|' "$logs"/*.log | cut -c1-7 | sort | uniq -c</code></pre>
-  <div class="callout tip small mt"><b>Habits.</b> A comment that says how to run it; a variable for the folder; quotes around every variable.</div>
+  <div class="callout tip small mt"><b>Habits.</b> A comment on how to run it; a variable for the folder; quoted variables.</div>
   <aside class="notes"><p>This is the first half of the reference counts.sh (labs/solutions/files/counts.sh). set -u stops on an unset variable, which catches a typo in $logs. LO3's evidence is exactly this: a script of five commands whose outputs match the reference counts, so the lab's check compares them.</p></aside>
 </section>
 
@@ -359,9 +344,9 @@ grep -h '|LOAN|' "$logs"/*.log | cut -c1-7 | sort | uniq -c</code></pre>
       <div class="opt" data-why="Believes cut miscounts fields: -f2 is the branch, and changing it would count something else">cut picked the wrong field; it should be -f3</div>
       <div class="opt" data-why="Thinks the header row is counted: it has no |LOAN| and grep already dropped it">The header row is counted as a branch</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The log is in date order, so the branches alternate. <code>uniq -c</code> starts a new count each time the line changes; <code>sort</code> brings equal codes together first.</div>
+    <div class="callout tip why"><b>Why.</b> The log is in date order, so branches alternate. <code>uniq -c</code> counts runs; <code>sort</code> first.</div>
   </div>
-  <aside class="notes"><p>Answer: A. If many pick B, show that grep -c br0 on the October log finds nothing: the lower-case lines are only in August and September, which is question 3's trap, not this one.</p></aside>
+  <aside class="notes"><p>Answer: A. The 178 rows are the real count from the course's solution run of Lab 1.2; with sort first there are 6. Show both on the projector after the vote. If many pick B, show that grep -c br0 on the October log finds nothing: the lower-case lines are only in August and September, which is question 3's trap, not this one.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-2" data-auto="lab" data-lab="1.2">
@@ -384,10 +369,9 @@ report_DONT_USE.py</code></pre>
       <li>Which one produced September's numbers?</li>
       <li>What changed between two of them, and why?</li>
       <li>Who changed it, and can it be undone?</li>
-      <li>Version control answers all three, for every file, for ever</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask the room who has a folder like this. The file names are invented for the slide; the questions are the ones the head of branch services asks. Git is the version control system the course uses; the ideas (commits, branches, merges) are the same in every modern one.</p></aside>
+  <aside class="notes"><p>Version control answers all three, for every file, for ever. Ask the room who has a folder like this. The file names are invented for the slide; the questions are the ones the head of branch services asks. Git is the version control system the course uses; the ideas (commits, branches, merges) are the same in every modern one.</p></aside>
 </section>
 
 <section class="slide" data-label="Three places" id="three-places" data-lo="LO1">
@@ -396,7 +380,7 @@ report_DONT_USE.py</code></pre>
   <div class="flow">
     <div class="step c-teal"><b>Working tree</b>the files you edit</div>
     <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Staging area</b><code>git add</code> picks what goes into the next commit</div>
+    <div class="step c-cyan"><b>Staging area</b><code>git add</code> picks the next commit's contents</div>
     <div class="arrow">→</div>
     <div class="step c-navy"><b>Commit</b><code>git commit</code> records a snapshot for good</div>
   </div>
@@ -416,9 +400,9 @@ Author:     Report Analyst &lt;analyst@sanabel.example&gt;
 AuthorDate: Thu Sep 10 2026 +0300   (time cut)
     Add the monthly loans report</code></pre>
   <div class="cols cols-3 gap-s mt-s">
-    <div class="card c-teal flat"><h4>The id</h4><p class="small mb0">A hash of everything in it: change one byte, get a new id.</p></div>
+    <div class="card c-teal flat"><h4>The id</h4><p class="small mb0">A hash of the contents: one changed byte, a new id.</p></div>
     <div class="card c-cyan flat"><h4>The parent</h4><p class="small mb0">The commit before; the chain of parents is the history.</p></div>
-    <div class="card c-coral flat"><h4>For ever</h4><p class="small mb0">Whatever is in a commit stays in history, even after you delete the file.</p></div>
+    <div class="card c-coral flat"><h4>For ever</h4><p class="small mb0">What is committed stays in history, even after you delete the file.</p></div>
   </div>
   <aside class="notes"><p>9d95dd6 is the first commit of the Lab 1.4 repository, built by the kit with a fixed author and date: everyone gets the same id. The last card is the reason the key leaves settings.ini before the first commit, and the whole subject of Day 2 session 4.</p></aside>
 </section>
@@ -457,8 +441,8 @@ SANABEL_API_KEY=SNBL-7Hq2Vx9...
 # .env.example
 SANABEL_API_KEY=</code></pre>
   </div>
-  <div class="callout warn small mt"><b>Why now.</b> Once a key is in a commit, deleting the line later leaves it in history. Day 2 shows what it costs to get it out.</div>
-  <aside class="notes"><p>The key is invented and works nowhere; it is shortened on the slide. .env.example tells the next person which variables to set without giving the values. The data protection officer's rule for the network: keys and personal data never enter a repository, and a public repository is publication.</p></aside>
+  <div class="callout warn small mt"><b>Why now.</b> Deleting the line later leaves the key in history.</div>
+  <aside class="notes"><p>Day 2 shows what it costs to get a key out of history. The key is invented and works nowhere; it is shortened on the slide. .env.example tells the next person which variables to set without giving the values. The data protection officer's rule for the network: keys and personal data never enter a repository, and a public repository is publication.</p></aside>
 </section>
 
 <section class="slide" data-label="Messages" id="small-commits-messages" data-lo="LO1">
@@ -471,8 +455,8 @@ SANABEL_API_KEY=</code></pre>
     <tr><td><code>changes from friday</code> (40 files)</td><td>five commits, one per idea</td></tr>
   </table>
   <ul class="bullets mt-s">
-    <li>The imperative, as a command to the code: "Add", "Ignore", "Keep"</li>
-    <li>Small commits make <code>revert</code> precise in session 4</li>
+    <li>Imperative: "Add", "Ignore", "Keep"</li>
+    <li>Small commits make a <code>revert</code> precise</li>
   </ul>
   <aside class="notes"><p>The two good subjects are real commits of the course's repository. Small commits are what make session 4 possible: a revert undoes a whole commit, so a commit that mixes a fix and a refactor cannot be undone half-way. The capstone's "history and review" criterion (20) reads these messages.</p></aside>
 </section>
@@ -485,7 +469,7 @@ git diff                     # the changes not yet staged
 git add loans/metrics.py     # stage one file
 git commit -m "Say what counts as overdue"
 git log --oneline -n 5       # the last five commits</code></pre>
-  <div class="callout tip mt"><b>Read before you add.</b> <code>git add .</code> without <code>git status</code> first is how outputs and keys get committed.</div>
+  <div class="callout tip mt"><b>Read before you add.</b> A blind <code>git add .</code> is how outputs and keys get committed.</div>
   <aside class="notes"><p>Leave this slide up during the first minutes of the lab. Common surprise: git commit without -m opens an editor (often Vim): type the message, then Esc and :wq. Set a friendlier editor with git config --global core.editor "nano".</p></aside>
 </section>
 
@@ -500,7 +484,7 @@ git log --oneline -n 5       # the last five commits</code></pre>
       <div class="opt" data-why="Believes ignoring untracks: a tracked file stays tracked until it is removed from the index">It stops being tracked from now on</div>
       <div class="opt" data-ok>It stays tracked until he runs <code>git rm --cached</code></div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The ignore file only applies to untracked files. A file already in a commit stays tracked, and its old versions stay in history.</div>
+    <div class="callout tip why"><b>Why.</b> The ignore file applies only to untracked files. A tracked file stays tracked; old versions stay in history.</div>
   </div>
   <aside class="notes"><p>Answer: D. If many pick C, demonstrate: commit a file, ignore it, change it, git status still shows it modified. Then git rm --cached and commit. Point out that the old commit still holds it: that is why Lab 1.3 writes the ignore file first.</p></aside>
 </section>
@@ -549,14 +533,14 @@ git log --oneline -n 5       # the last five commits</code></pre>
     <pre class="code s" data-file="terminal"><code class="language-bash"># read it
 git show 0b35a88^:loans/metrics.py
 
-# put the whole file back as it was
+# the whole file, as it was
 git restore --source=0b35a88^ loans/metrics.py
 
 # compare two commits
 git diff 0b35a88^ 0b35a88 -- loans/report.py</code></pre>
     <div class="stack">
       <div class="card c-teal flat"><h4><code>0b35a88^</code></h4><p class="small mb0">The parent: the commit just before.</p></div>
-      <div class="card c-coral flat"><h4>Whole file or one function</h4><p class="small mb0">Restoring the whole file also undoes the docstrings the tidy commit added. Copy the function instead.</p></div>
+      <div class="card c-coral flat"><h4>Whole file or one function</h4><p class="small mb0">Restoring the whole file also undoes the tidy commit's docstrings. Copy the function instead.</p></div>
     </div>
   </div>
   <aside class="notes"><p>This is the core of Lab 1.4's first half. The trap of the second card is real: the tidy commit did two things (docstrings, which the head of branch services wants to keep, and the deletion, which was a mistake). Restore the function and the column; keep the rest.</p></aside>
@@ -580,11 +564,11 @@ git diff 0b35a88^ 0b35a88 -- loans/report.py</code></pre>
   <div class="kicker">Undoing shared history</div>
   <h2>Revert adds a commit; reset moves the branch back and leaves others behind</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>git revert b99f2d3</h4><p class="small mb0">A new commit, 'Revert "Simplify the renewal rate"', applies the opposite change. Everyone pulls it like any other commit. The mistake and its fix both stay readable.</p></div>
-    <div class="card c-coral"><h4>git reset --hard 0b35a88</h4><p class="small mb0">The branch forgets the last three commits on your laptop. The membership officer still has them; his next push brings them back or is refused.</p></div>
+    <div class="card c-teal"><h4>git revert b99f2d3</h4><p class="small mb0">A new commit applies the opposite change. Everyone pulls it; the mistake and its fix stay readable.</p></div>
+    <div class="card c-coral"><h4>git reset --hard 0b35a88</h4><p class="small mb0">Your branch forgets three commits. Colleagues still have them; their next push brings them back or is refused.</p></div>
   </div>
   <div class="callout tip mt"><b>Rule.</b> Once a commit is pushed, undo it with a new commit.</div>
-  <aside class="notes"><p>The membership officer's commit f593423 sits between the two problems, which is why a reset would also throw away his Markdown format. Draw the two outcomes on the board as graphs. The lab checks that every commit of start/1.4 is still an ancestor of your HEAD.</p></aside>
+  <aside class="notes"><p>The revert commit is titled 'Revert "Simplify the renewal rate"'. The membership officer's commit f593423 sits between the two problems, which is why a reset would also throw away his Markdown format. Draw the two outcomes on the board as graphs. The lab checks that every commit of start/1.4 is still an ancestor of your HEAD.</p></aside>
 </section>
 
 <section class="slide" data-label="Measured" id="renewal-rate-measured" data-lo="LO1">
@@ -594,22 +578,22 @@ git diff 0b35a88^ 0b35a88 -- loans/report.py</code></pre>
     <div class="stat center"><div class="big">9.5%</div><div class="lbl">after b99f2d3: 33 renewals over 348 events</div></div>
     <div class="stat center"><div class="big">21.2%</div><div class="lbl">after the revert: 33 renewals over 156 loans</div></div>
   </div>
-  <p class="small mt">A plausible number is the dangerous kind of wrong: nobody would have noticed 9.5% without the head of branch services remembering last month. Day 3 adds tests so that the next one is caught by a machine.</p>
-  <aside class="notes"><p>Both numbers come from running the report before and after the revert in the course's solution run of Lab 1.4 (348 = 156 loans + 33 renewals + 159 returns at BR01 in October). Link forward: test_renewal_rate_is_renewals_per_loan in Lab 3.1 would have failed on b99f2d3.</p></aside>
+  <p class="small mt">A plausible number is the dangerous kind of wrong. Day 3 adds tests so that a machine catches the next one.</p>
+  <aside class="notes"><p>Nobody would have noticed 9.5% without the head of branch services remembering last month. Both numbers come from running the report before and after the revert in the course's solution run of Lab 1.4 (348 = 156 loans + 33 renewals + 159 returns at BR01 in October). Link forward: test_renewal_rate_is_renewals_per_loan in Lab 3.1 would have failed on b99f2d3.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO1">
   <div class="kicker">Checkpoint</div>
   <h2>The bad commit is already on the shared branch</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">The membership officer and the systems administrator have pulled <code>main</code>, which includes the analyst's bad commit <code>b99f2d3</code> and a later commit on top of it. How should the analyst undo the bad commit?</p>
+    <p class="lead">Two colleagues have pulled <code>main</code>, which holds the bad commit <code>b99f2d3</code> and a later commit on top. How should the analyst undo the bad commit?</p>
     <div class="opts">
       <div class="opt" data-why="Uses a local-only tool on shared history: the others' copies keep the commits and disagree with his">git reset --hard to the commit before it, then push</div>
       <div class="opt" data-why="Thinks amend reaches back: it only replaces the last commit, which is not the bad one">git commit --amend</div>
       <div class="opt" data-ok>git revert b99f2d3, then push the new commit</div>
       <div class="opt" data-why="Confuses undoing a file with undoing a commit: restore only changes the working tree">git restore loans/metrics.py</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A shared commit is undone with a new commit that applies the opposite change. Everyone pulls it normally, and the later commit stays.</div>
+    <div class="callout tip why"><b>Why.</b> A new commit applies the opposite change. Everyone pulls it, and the later commit stays.</div>
   </div>
   <aside class="notes"><p>Answer: C. If many pick A, ask what the membership officer's laptop holds after the analyst's push, and what happens when he pushes next: either his push is refused or the bad commit comes back.</p></aside>
 </section>
@@ -623,8 +607,8 @@ git diff 0b35a88^ 0b35a88 -- loans/report.py</code></pre>
   <div class="kicker">Day 1 · What to keep</div>
   <h2>Three things from today</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Relative to the project</h4><p class="small mb0">Paths in a project are relative to it; what differs per machine comes from the environment.</p></div>
-    <div class="card c-cyan"><h4>Small tools, joined</h4><p class="small mb0">Look at the data, then build one pipeline a command at a time. Exit codes say whether it worked.</p></div>
+    <div class="card c-teal"><h4>Relative to the project</h4><p class="small mb0">Paths relative to the project; what differs per machine from the environment.</p></div>
+    <div class="card c-cyan"><h4>Small tools, joined</h4><p class="small mb0">Look at the data; build a pipeline one command at a time; read the exit code.</p></div>
     <div class="card c-coral"><h4>Commits are for ever</h4><p class="small mb0">Ignore first, keys out first, small commits; undo shared work with revert.</p></div>
   </div>
   <aside class="notes"><p>Ask each participant to say which of the three they will use first at work. Remind them that the supervised AI-off check covers today's shell and history tasks, and hand out labs/practice/history_graph.md: a printed graph and three mistakes to annotate with the commit and the command, which is the evidence of LO1. The answers are in labs/solutions/answer_key.md.</p></aside>
@@ -634,9 +618,9 @@ git diff 0b35a88^ 0b35a88 -- loans/report.py</code></pre>
   <div class="kicker">Before Day 2</div>
   <h2>Tomorrow you work with other people's changes</h2>
   <ul class="bullets">
-    <li>If the cohort uses a Git host: create your account and add your SSH public key</li>
+    <li>If the cohort uses a Git host: create your account, run <code>ssh-keygen -t ed25519</code> and add the public key (<code>.pub</code>)</li>
     <li>Read Pro Git, chapter 3.1, "Branches in a Nutshell"</li>
     <li>Run <code>uv run lab.py list</code>: tomorrow starts from <code>start/2.1</code>, whatever you finished today</li>
   </ul>
-  <aside class="notes"><p>Day 2 needs no work from today: every lab starts from its own checkpoint. Tell those who did not finish 1.4 to rerun it at home with lab.py start 1.4 --discard; it takes 25 minutes and the defence asks for exactly that undo.</p></aside>
+  <aside class="notes"><p>The public key goes into the Git host's settings (or a server's authorized_keys); the private key never leaves the laptop or enters a repository, and gets a passphrase. Show where the cohort's host keeps its SSH key page. The labs also run offline against a local hub, so nobody is blocked. Source: GitHub Docs, Generating a new SSH key. Day 2 needs no work from today: every lab starts from its own checkpoint. Tell those who did not finish 1.4 to rerun it at home with lab.py start 1.4 --discard; it takes 25 minutes and the defence asks for exactly that undo.</p></aside>
 </section>
