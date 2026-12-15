@@ -4,14 +4,14 @@
 
 Source: editorial pacing pass across the learning paths (15 Dec 2026): stand alone, introduce before naming, reveal step by step. What the course teaches is unchanged.
 
-- Added: `course-assumes` (day 1, session 1), a refresher of the three ideas the course takes as known (package, test, personal data); a recap callout on `python -m` in `follow-literally` (day 3).
-- Terms: 44 terms are introduced with a definition on the slide where each is first needed. Headings and kickers that used a term before its slide were reworded (for example `three-places`, `rotate-then-clean`, `what-ci-does`), and the slides before the agenda no longer use later terms (the "Kept by" column of `what-reproducible-means` and the card texts of `three-days-one-report` moved to the notes). "Git branch" is named as such, because the case's branches are libraries; the continuous-integration sense of "pipeline" is introduced with CI on day 3.
-- Reveal: 74 slides now show their points step by step; the notes say what each press shows and the question to ask before the answer. Four headings became questions (`renewal-rate-measured`, `what-decides-a-run`, `history-keeps-everything`, `pipeline-on-the-branch`), with the answer on the last press.
+- Added: `course-map` (day 1, after the agenda), the generated course map of engine 1.1.0; `course-assumes` (day 1, session 1), a refresher of the four ideas the course takes as known (package, test, README, personal data); a recap callout on modules and `python -m` in `follow-literally` (day 3).
+- Terms: 46 terms are introduced with a definition on the slide where each is first needed. They are the course's watch list (`terms` in course.json), so the engine checks every later edit. Headings and kickers that used a term before its slide were reworded (for example `three-places`, `rotate-then-clean`, `what-ci-does`), and the slides before the agenda no longer use later terms (the "Kept by" column of `what-reproducible-means` and the card texts of `three-days-one-report` moved to the notes). "Git branch" is named as such, because the case's branches are libraries; the continuous-integration sense of "pipeline" is introduced with CI on day 3.
+- Reveal: 74 slides now show their points step by step; the notes say what each press shows and the question to ask before the answer. Four headings became questions (`renewal-rate-measured`, `what-decides-a-run`, `history-keeps-everything`, `pipeline-on-the-branch`), with the answer on the last press; kickers and header labels of those slides no longer give the answer.
 - Kickers name the idea, not the lab step; lab references moved to the notes.
 - Notes: pointers to other courses read "depth is in FN-101" (or FN-106); the next-courses list on `what-next` (capstone) is small text.
 - Labs: Labs 1.1 to 3.2 say "starts from the checkpoint start/x.y" instead of "the tag" (tags are taught on day 3, session 3); the stretch of Lab 1.4 says "pulled the commits" instead of "pulled the branch".
 - Practice bank: the text of 8 items no longer uses a term before its session (push, host, branch, CI, runner, conflict, rebase, pipeline); ids, option order, keys, outcomes and sessions are unchanged.
-- Pace: day 1 2,595 words, day 2 2,536, day 3 2,339; no slide was split; every slide id is kept.
+- Pace: day 1 2,595 words, day 2 2,530, day 3 2,346; no slide was split; every existing slide id is kept.
 
 ## 2027.2.0 (2026-12-14)
 

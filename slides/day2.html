@@ -122,7 +122,7 @@ BR01 shows 19.5% (31 of 159 returns late).</code></pre>
 </section>
 
 <section class="slide" data-label="Measured" id="overdue-rate-measured" data-lo="LO4">
-  <div class="kicker">A zero that a review caught</div>
+  <div class="kicker">One branch stands out</div>
   <h2>BR05's overdue rate shows why comment 1 mattered</h2>
   <div class="bars">
     <div class="row"><span>BR01</span><div class="bar c-teal" style="--w:37%"></div><span class="val">19.5%</span></div>
@@ -215,7 +215,7 @@ HEADER = ["Branch", "Loans", "Renewal rate", "Loans per member", "Overdue rate",
     <div class="card c-coral flat frag"><h4>Below =======</h4><p class="small mb0">The branch you are merging: the returns branch.</p></div>
     <div class="card c-navy flat frag"><h4>The answer</h4><p class="small mb0">One line with both: "Members", "Returns".</p></div>
   </div>
-  <aside class="notes"><p>Press 1: the upper half; press 2: the lower half. Ask what the line should be before press 3 shows the answer. The real conflict in loans/report.py, copied from the solution run of Lab 2.2. The cells of the row conflict the same way a few lines below, and loans/metrics.py conflicts where both added a function at the end. git status lists the files under "both modified".</p></aside>
+  <aside class="notes"><p>Press 1: the upper half; press 2: the lower half; press 3: the answer, one line that keeps both. The real conflict in loans/report.py, copied from the solution run of Lab 2.2. The cells of the row conflict the same way a few lines below, and loans/metrics.py conflicts where both added a function at the end. git status lists the files under "both modified".</p></aside>
 </section>
 
 <section class="slide" data-label="Resolve" id="resolve-steps" data-lo="LO4">
@@ -330,7 +330,7 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "...", hash = "sha256:..." }</code></pre>
   </div>
   <p class="small mt-s frag">This <dfn data-term="lock file|lock files">lock file</dfn> fixes, or <dfn data-term="pin|pins|pinned|pinning|unpinned">pins</dfn>, every package to one version. Both files are committed; the tool writes the lock, never you.</p>
-  <aside class="notes"><p>Show pyproject.toml first. Ask: does &gt;=0.10.0 say which version gets installed? Press 1: what the tool actually installed; press 2: the names, lock file and pin. From the course's own Lab 2.3 run (November 2026). A range in pyproject lets the project stay installable as new versions appear; the lock pins one resolution of that range, with hashes, so the next install is the same. This is the checkpoint's misconception: a lower bound is not a lock.</p></aside>
+  <aside class="notes"><p>Show pyproject.toml first: a range, what you accept. Press 1: what the tool actually installed; press 2: the names, lock file and pin. From the course's own Lab 2.3 run (November 2026). A range in pyproject lets the project stay installable as new versions appear; the lock pins one resolution of that range, with hashes, so the next install is the same. This is the checkpoint's misconception: a lower bound is not a lock.</p></aside>
 </section>
 
 <section class="slide" data-label="Pinned interpreter" id="pinned-interpreter" data-lo="LO5">
@@ -345,7 +345,7 @@ cat .python-version
 </section>
 
 <section class="slide" data-label="uv commands" id="uv-commands" data-lo="LO5">
-  <div class="kicker">The commands of the lab</div>
+  <div class="kicker">Locking, day to day</div>
   <h2>Five commands cover the life of a locked project</h2>
   <table class="t">
     <tr><th>Command</th><th>Does</th></tr>
@@ -355,7 +355,7 @@ cat .python-version
     <tr><td><code>uv sync --frozen</code></td><td>installs the lock without checking it against pyproject.toml</td></tr>
     <tr><td><code>uv run &lt;command&gt;</code></td><td>runs inside the project's environment, syncing first</td></tr>
   </table>
-  <aside class="notes"><p>Source: uv docs, Locking and syncing (checked 15 November 2026): --locked errors when the lock is not up to date; --frozen uses it without checking. CI uses --locked (Day 3), so a forgotten uv lock fails the pipeline instead of a colleague's install. Command names of tools change: re-check before each cohort.</p></aside>
+  <aside class="notes"><p>The commands of Lab 2.3; a reference table, no presses. Source: uv docs, Locking and syncing (checked 15 November 2026): --locked errors when the lock is not up to date; --frozen uses it without checking. CI uses --locked (Day 3), so a forgotten uv lock fails the pipeline instead of a colleague's install. Command names of tools change: re-check before each cohort.</p></aside>
 </section>
 
 <section class="slide" data-label="Other tools" id="lock-tools-compared" data-lo="LO5">
@@ -433,8 +433,8 @@ cmp output/report-2026-10.csv ../loans-report/output/report-2026-10.csv &amp;&am
   <aside class="notes"><p>Ask what else could leak before each press. These are LO2's four kinds, and the six seeded problems of Lab 2.4. The evidence of LO2 is a findings list that matches at least five of six with a fix for each. Do not hand out the list: the audit is the first step of the lab.</p></aside>
 </section>
 
-<section class="slide" data-label="History keeps it" id="history-keeps-everything" data-lo="LO2 LO1">
-  <div class="kicker">Why deleting is not enough</div>
+<section class="slide" data-label="Deleted files" id="history-keeps-everything" data-lo="LO2 LO1">
+  <div class="kicker">Deleted files</div>
   <h2>Once a file is deleted, is it gone from the repository?</h2>
   <pre class="code s" data-file="git log --oneline (start/2.4)"><code class="language-bash">9379e65 Add the course secret scanner
 ae575c5 Delete the borrower export

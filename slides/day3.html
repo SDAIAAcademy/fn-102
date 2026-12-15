@@ -34,7 +34,7 @@
     <div class="card c-coral flat frag"><h4>On commit ce47da9</h4><p class="small mb0">Renewals over all events: 1 of 5, so 0.2. The test fails.</p></div>
     <div class="card c-teal flat frag"><h4>After the revert</h4><p class="small mb0">1 renewal over 4 loans: 0.25. The test passes.</p></div>
   </div>
-  <aside class="notes"><p>Read the test. Ask: on Day 1's bad commit, does it pass? Press 1: it fails; press 2: after the revert it passes. The test is from the reference test file of Lab 3.1. Tests were recapped on Day 1 (depth is in FN-101); here the point is what to test in a report: the calculations, on data small enough that you know the answer before running it. The head of branch services caught 9.5% from memory on Day 1; next time a test does.</p></aside>
+  <aside class="notes"><p>Read the test. Press 1: on Day 1's bad commit it fails; press 2: after the revert it passes. The test is from the reference test file of Lab 3.1. Tests were recapped on Day 1 (depth is in FN-101); here the point is what to test in a report: the calculations, on data small enough that you know the answer before running it. The head of branch services caught 9.5% from memory on Day 1; next time a test does.</p></aside>
 </section>
 
 <section class="slide" data-label="Small data" id="small-synthetic-data" data-lo="LO6">
@@ -51,7 +51,7 @@ def test_overdue_rate_counts_returns_after_the_due_date():
     <div class="card c-cyan flat frag"><h4>Obvious</h4><p class="small mb0">One late of two: 0.5, no calculator needed.</p></div>
     <div class="card c-coral flat frag"><h4>Safe</h4><p class="small mb0">No real member, no file to keep private.</p></div>
   </div>
-  <aside class="notes"><p>Ask why the data is typed by hand before the presses; then one press per reason. The helper ev gives every field a default so each test writes only what matters to it. In the course's run, 9 passed in 0.03 seconds. Tests over the real logs have their place (the stretch), but they are slow, hide the edge cases among thousands of ordinary rows, and can contain personal data.</p></aside>
+  <aside class="notes"><p>One press per reason the data is typed by hand. The helper ev gives every field a default so each test writes only what matters to it. In the course's run, 9 passed in 0.03 seconds. Tests over the real logs have their place (the stretch), but they are slow, hide the edge cases among thousands of ordinary rows, and can contain personal data.</p></aside>
 </section>
 
 <section class="slide" data-label="Edge cases" id="edge-cases" data-lo="LO6">
@@ -206,8 +206,8 @@ FAIL: step 4 exited with 1</code></pre>
   <aside class="notes"><p>Show the one-character change. Ask: which test should catch it? Press 1: the run; press 2: what to do with a red run. The membership officer's branch, seeded/overdue-boundary, from the course's Lab 3.2 run. One character: a return on the due day now counts as overdue. Without the boundary test of Lab 3.1 this would have passed CI. LO6 asks for exactly this pair: a passing pipeline and a failing run on a seeded defect.</p></aside>
 </section>
 
-<section class="slide" data-label="Pipelines live on branches" id="pipeline-on-the-branch" data-lo="LO6">
-  <div class="kicker">Workflows are versioned</div>
+<section class="slide" data-label="An older branch" id="pipeline-on-the-branch" data-lo="LO6">
+  <div class="kicker">An older branch</div>
   <h2>Why does an older branch get no pipeline run?</h2>
   <div class="flow">
     <div class="step c-navy"><b>The branch starts</b>before tests.yml exists</div>
@@ -374,7 +374,7 @@ git switch --detach v1.0.0     # rebuild exactly what was released</code></pre>
     <pre class="code s frag" data-file="what happens"><code class="language-bash">    from visits.counts import totals
 ModuleNotFoundError: No module named 'visits'</code></pre>
   </div>
-  <div class="callout recap small mt-s frag" data-frag="r"><b>Recap.</b> <code>python -m</code> runs a module by its dotted name from the project folder, so the project's packages import.</div>
+  <div class="callout recap small mt-s frag" data-frag="r"><b>Recap.</b> A <dfn data-term="module|modules">module</dfn> is one Python file; <code>python -m</code> runs one by its dotted name from the project folder, so the project's own modules import.</div>
   <p class="small mt-s frag" data-frag="r">You may know that <code>python -m visits.report</code> works. Use it to go on, and still file the issue: the next reader may not know.</p>
   <aside class="notes"><p>Show step 4. Ask: what will it print? Press 1: the error; press 2: the one-line recap of python -m (depth is in FN-101) and what to do. Real output from the course's Lab 3.4 run. A script run by its path puts its own folder on the import path, not the project's; -m runs it as a module from the project folder. This is the checkpoint's misconception.</p></aside>
 </section>
@@ -400,7 +400,7 @@ Workaround: uv lock, then uv sync; but then I install versions nobody tested.</c
     <tr><th>Step</th><th>Result</th><th>Cause</th></tr>
     <tr><td>2 · <code>uv sync --locked</code></td><td>failed</td><td>pyproject.toml gained a package; the lock was not updated</td></tr>
     <tr class="frag"><td>3 · <code>uv run pytest</code></td><td>passed</td><td>(and, without <code>--frozen</code>, silently rewrote <code>uv.lock</code>)</td></tr>
-    <tr class="frag"><td>4 · <code>python visits/report.py</code></td><td>failed</td><td>run by path: the package is not importable</td></tr>
+    <tr class="frag"><td>4 · <code>python visits/report.py</code></td><td>failed</td><td>run by path: the project's modules are not importable</td></tr>
     <tr class="frag"><td>5 · compare the table</td><td>failed</td><td>BR03: 4,611 printed, 5,023 in the README</td></tr>
   </table>
   <aside class="notes"><p>The visits report, from the course's run of Lab 3.4. One press per step after the first, each with its cause. The systems administrator believed his README worked, because on his laptop the environment and the old table were already there. Every one of these faults would have been caught by a lock check in CI (step 2), a README command that he actually ran (step 4) and the README checker of Lab 3.3 (step 5).</p></aside>
