@@ -210,7 +210,7 @@ FAIL: step 4 exited with 1</code></pre>
   <div class="kicker">An older branch</div>
   <h2>Why does an older branch get no pipeline run?</h2>
   <div class="flow">
-    <div class="step c-navy"><b>The branch starts</b>before tests.yml exists</div>
+    <div class="step c-navy frag" data-frag="a"><b>The branch starts</b>before tests.yml exists</div>
     <div class="arrow frag" data-frag="b">→</div>
     <div class="step c-coral frag" data-frag="b"><b>Local run</b>"no workflow file"</div>
     <div class="arrow frag" data-frag="c">→</div>
@@ -219,7 +219,7 @@ FAIL: step 4 exited with 1</code></pre>
     <div class="step c-cyan frag" data-frag="d"><b>Run again</b>red, for the right reason</div>
   </div>
   <div class="callout tip mt frag"><b>The workflow file is code.</b> A push runs the workflow found in the pushed commit, so a branch older than the file gets no run until main is merged into it. Hosts behave the same.</div>
-  <aside class="notes"><p>A surprise of the lab, explained. Ask the question, then one press per step; press 4 gives the rule. The first local run on the seeded branch really does stop with "no workflow file in .forgejo/workflows or .github/workflows". It is a good moment to repeat Day 2: merge main into a feature branch to bring it up to date.</p></aside>
+  <aside class="notes"><p>A surprise of the lab, explained. Ask the question first. Press 1: the branch started before the workflow file; presses 2 to 4: the local run, the merge, the run again; press 5: the rule. The first local run on the seeded branch really does stop with "no workflow file in .forgejo/workflows or .github/workflows". It is a good moment to repeat Day 2: merge main into a feature branch to bring it up to date.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO6">

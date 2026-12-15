@@ -11,7 +11,7 @@ Source: editorial pacing pass across the learning paths (15 Dec 2026): stand alo
 - Notes: pointers to other courses read "depth is in FN-101" (or FN-106); the next-courses list on `what-next` (capstone) is small text.
 - Labs: Labs 1.1 to 3.2 say "starts from the checkpoint start/x.y" instead of "the tag" (tags are taught on day 3, session 3); the stretch of Lab 1.4 says "pulled the commits" instead of "pulled the branch".
 - Practice bank: the text of 8 items no longer uses a term before its session (push, host, branch, CI, runner, conflict, rebase, pipeline); ids, option order, keys, outcomes and sessions are unchanged.
-- Pace: day 1 2,595 words, day 2 2,530, day 3 2,346; no slide was split; every existing slide id is kept.
+- Pace: day 1 2,592 words, day 2 2,530, day 3 2,346; no slide was split; every existing slide id is kept.
 
 ## 2027.2.0 (2026-12-14)
 

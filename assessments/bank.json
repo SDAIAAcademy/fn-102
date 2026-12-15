@@ -718,7 +718,7 @@
         "",
         "Reads the exit code as a count of failures",
         "Believes no output means success",
-        "Confuses a test-runner result with an install error"
+        "Confuses a pytest result with an install error"
       ],
       "lo": [
         "LO6"
