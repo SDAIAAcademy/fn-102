@@ -63,7 +63,7 @@ git branch -v                          # every branch and its last commit</code>
     <tr><td><code>git clone &lt;address&gt;</code></td><td>a whole copy (a clone), with <code>origin</code> pointing back to it</td></tr>
     <tr><td><code>git push -u origin feature/overdue-rate</code></td><td>your branch's new commits to the remote</td></tr>
     <tr><td><code>git fetch origin</code></td><td>the remote's new commits, without touching your files</td></tr>
-    <tr><td><code>git pull</code></td><td>fetch, then merge (combine) into your branch</td></tr>
+    <tr><td><code>git pull</code></td><td>fetch, then <dfn data-term="merge|merges|merged|merging">merge</dfn>: combine their commits with yours on your branch</td></tr>
   </table>
   <p class="small mt-s mb0 frag">The shared remote usually lives on a <dfn data-term="Git host|host|hosts">Git host</dfn>: a server that keeps repositories, accounts and reviews.</p>
   <div class="callout warn small mt-s frag"><b>Push rejected?</b> The remote has commits you lack. <code>git pull</code>, run the checks, then push again.</div>
@@ -92,7 +92,7 @@ ssh -T git@git.library.example</code></pre>
     <div class="card c-purple frag"><h4>The review</h4><p class="small mb0">Comments on lines, answers, approval.</p></div>
     <div class="card c-coral frag"><h4>The checks</h4><p class="small mb0">Tests a machine runs on it (Day 3).</p></div>
   </div>
-  <div class="callout note mt frag"><b>Not a Git object.</b> The host keeps the pull request; Git keeps the branch and, after the merge, a merge commit that names it.</div>
+  <div class="callout note mt frag"><b>Not part of Git.</b> The host keeps the pull request; Git keeps the branch and, after the merge, a merge commit that names it.</div>
   <aside class="notes"><p>Ask what a reviewer needs besides the code, then one press per part: the description, the review, the checks; press 4: where the request lives. GitHub and Forgejo call it a pull request, GitLab a merge request; same idea. The merge commit message "Merge pull request 1: the overdue rate" is what stays in Git's own history, which is why its message matters. LO1 asks participants to explain what a pull request records: this slide is that answer.</p></aside>
 </section>
 
@@ -123,7 +123,7 @@ BR01 shows 19.5% (31 of 159 returns late).</code></pre>
 
 <section class="slide" data-label="Measured" id="overdue-rate-measured" data-lo="LO4">
   <div class="kicker">One branch stands out</div>
-  <h2>BR05's overdue rate shows why comment 1 mattered</h2>
+  <h2>Overdue rate per branch, October 2026</h2>
   <div class="bars">
     <div class="row"><span>BR01</span><div class="bar c-teal" style="--w:37%"></div><span class="val">19.5%</span></div>
     <div class="row"><span>BR03</span><div class="bar c-teal" style="--w:45%"></div><span class="val">23.2%</span></div>
@@ -131,7 +131,7 @@ BR01 shows 19.5% (31 of 159 returns late).</code></pre>
     <div class="row"><span>BR05</span><div class="bar c-coral" style="--w:100%"></div><span class="val">52.1%</span></div>
     <div class="row"><span>BR06</span><div class="bar c-teal" style="--w:33%"></div><span class="val">17.0%</span></div>
   </div>
-  <p class="small mt frag">BR05 was closed in September: no returns, so comment 1's division by zero.</p>
+  <p class="small mt frag">BR05 was closed in September: no returns, so comment 1's division by zero. This is why comment 1 mattered.</p>
   <aside class="notes"><p>Ask why BR05 stands out, then press for the closure. Numbers from the report after Lab 2.1, October 2026 (BR02 is 19.5% as well; left out to keep the chart short). BR05's 52.1% is a real effect of the closure, not a bug: returns piled up while the branch was shut.</p></aside>
 </section>
 
@@ -172,7 +172,7 @@ BR01 shows 19.5% (31 of 159 returns late).</code></pre>
   <aside class="notes"><p>The situation of Lab 2.2. The press adds the second colleague's column. Real ids of the lab's hub, the same on every laptop. Both branches start at 439810c, the merge of yesterday's style of pull request. Ask: which one will merge cleanly, and which will conflict? The first merge always goes through; the second meets the first's changes.</p></aside>
 </section>
 
-<section class="slide" data-label="Three-way merge" id="three-way-merge" data-lo="LO4 LO1">
+<section class="slide" data-label="Merging" id="three-way-merge" data-lo="LO4 LO1">
   <div class="kicker">How Git merges</div>
   <h2>A merge compares both sides with their <dfn>common ancestor</dfn>: the commit both started from</h2>
   <div class="flow">
@@ -191,7 +191,7 @@ BR01 shows 19.5% (31 of 159 returns late).</code></pre>
   <aside class="notes"><p>For each row, ask what Git should do before the press shows it: presses 1 to 3. The last one is the case of Lab 2.2, and its name. The base is why Git can merge most changes by itself: it knows what each side changed, not just how the files look now. A merge commit has two parents, which is what LO1 asks: what a merge records.</p></aside>
 </section>
 
-<section class="slide" data-label="Fast-forward" id="fast-forward-or-merge-commit" data-lo="LO4">
+<section class="slide" data-label="Two endings" id="fast-forward-or-merge-commit" data-lo="LO4">
   <div class="kicker">Two ways a merge can end</div>
   <h2>With nothing new on main, a merge can just move the name forward</h2>
   <div class="cols cols-2">
@@ -228,7 +228,7 @@ HEADER = ["Branch", "Loans", "Renewal rate", "Loans per member", "Overdue rate",
     <div class="arrow frag" data-frag="d">→</div><div class="step c-coral frag" data-frag="d"><b>4 · Commit</b><code>git add</code>, <code>git commit</code></div>
   </div>
   <div class="callout tip mt frag" data-frag="d"><b>Way out.</b> <code>git merge --abort</code> puts everything back as it was before the merge.</div>
-  <aside class="notes"><p>Step 3 is the one people skip: Python takes the last of two HEADER lines silently, and the columns then no longer match the cells. In the lab the Tester checks BR01: Members 79, Returns 159. Mention the merge tools in editors (VS Code shows "Accept both"): useful, but read the result.</p></aside>
+  <aside class="notes"><p>First, read the conflict. Press 1: edit; press 2: verify; press 3: commit, and the way out. Step 3 is the one people skip: Python takes the last of two HEADER lines silently, and the columns then no longer match the cells. In the lab the Tester checks BR01: Members 79, Returns 159. Mention the merge tools in editors (VS Code shows "Accept both"): useful, but read the result.</p></aside>
 </section>
 
 <section class="slide" data-label="Ours or theirs" id="ours-theirs-loses-work" data-lo="LO4">
@@ -290,12 +290,13 @@ git commit                              # the Members column is gone, and no err
   <div class="kicker">Why "it works on my machine"</div>
   <h2>Why does the same code give another result on another machine?</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-navy frag"><h4>The interpreter</h4><p class="small mb0">The program that runs Python, 3.11 or 3.14: syntax and the standard library change.</p></div>
-    <div class="card c-teal frag"><h4>The packages</h4><p class="small mb0">Which, and which version: <code>requirements.txt</code> says only <code>tabulate</code>.</p></div>
-    <div class="card c-coral frag"><h4>Their <dfn data-term="dependency|dependencies">dependencies</dfn></h4><p class="small mb0">Packages a package needs: pytest alone brings five more.</p></div>
+    <div class="card c-navy frag" data-frag="a"><h4>The interpreter</h4><p class="small mb0">The program that runs Python, 3.11 or 3.14: syntax and the standard library change.</p></div>
+    <div class="card c-teal frag" data-frag="b"><h4>The packages</h4><p class="small mb0">Which, and which version: <code>requirements.txt</code> says only <code>tabulate</code>.</p></div>
+    <div class="card c-coral frag" data-frag="c"><h4>Their <dfn data-term="dependency|dependencies">dependencies</dfn></h4><p class="small mb0">Packages a package needs: pytest alone brings five more.</p></div>
   </div>
-  <div class="callout tip mt frag"><b>The aim of today's lab.</b> A clean machine installs exactly what yours has, and the report matches byte for byte.</div>
-  <aside class="notes"><p>Ask the room what could differ between two laptops before the first press; then one press per answer: the interpreter, the packages, the packages those need; press 4: the aim. The five come from the course's lock: pytest 9.2.0 brings colorama, iniconfig, packaging, pluggy and pygments. Ask the room which Python they have: the answers differ, which is the point.</p></aside>
+  <div class="callout recap small mt-s frag" data-frag="b"><b>Recap.</b> A <dfn data-term="package|packages">package</dfn> is published Python code you install by name, then import.</div>
+  <div class="callout tip mt-s frag" data-frag="d"><b>The aim of today's lab.</b> A clean machine installs exactly what yours has, and the report matches byte for byte.</div>
+  <aside class="notes"><p>Ask the room what could differ between two laptops before the first press; then one press per answer: the interpreter; the packages, with a one-line recap of what a package is (depth is in FN-101); the packages those need; press 4: the aim. The five come from the course's lock: pytest 9.2.0 brings colorama, iniconfig, packaging, pluggy and pygments. Ask the room which Python they have: the answers differ, which is the point.</p></aside>
 </section>
 
 <section class="slide" data-label="Virtual environments" id="virtual-environments" data-lo="LO5">
@@ -433,7 +434,7 @@ cmp output/report-2026-10.csv ../loans-report/output/report-2026-10.csv &amp;&am
   <aside class="notes"><p>Ask what else could leak before each press. These are LO2's four kinds, and the six seeded problems of Lab 2.4. The evidence of LO2 is a findings list that matches at least five of six with a fix for each. Do not hand out the list: the audit is the first step of the lab.</p></aside>
 </section>
 
-<section class="slide" data-label="Deleted files" id="history-keeps-everything" data-lo="LO2 LO1">
+<section class="slide" data-label="History and deletes" id="history-keeps-everything" data-lo="LO2 LO1">
   <div class="kicker">Deleted files</div>
   <h2>Once a file is deleted, is it gone from the repository?</h2>
   <pre class="code s" data-file="git log --oneline (start/2.4)"><code class="language-bash">9379e65 Add the course secret scanner
@@ -447,7 +448,7 @@ e62134f Add the borrower export for the overdue letters
   <aside class="notes"><p>Read the log: the export and the settings file were deleted. Ask: can anyone still read the key? The press answers. Real ids of the lab's repository. The analyst did delete both files, in good faith; anyone who clones gets every commit, so the key and the borrower records are one git show away. Ask: who has a clone? Everyone who pulled since August.</p></aside>
 </section>
 
-<section class="slide" data-label="Rotate, then clean" id="rotate-then-clean" data-lo="LO2">
+<section class="slide" data-label="After a leak" id="rotate-then-clean" data-lo="LO2">
   <div class="kicker">The order of the fix</div>
   <h2>First make the leaked secret useless, then clean history, then block a repeat</h2>
   <div class="flow">

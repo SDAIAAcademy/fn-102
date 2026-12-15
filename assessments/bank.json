@@ -1143,7 +1143,7 @@
     {
       "id": "fn102-d1-revert-shared-case",
       "type": "single",
-      "prompt": "A library network keeps its monthly loans report in a repository whose history, main, is shared through a server. Three colleagues pull main every morning. On Monday the analyst pushed commit 4e1a5c0, which changed how the renewal rate is computed. On Tuesday the membership officer pushed commit 7b2c9d1 on top of it. It adds a Markdown output that the branch heads now use. On Wednesday the head of branch services sees one branch's renewal rate fall from 21.2% to 9.5%. The analyst checks that branch's October figures: 33 renewals, 156 loans and 348 events of all kinds. The data protection officer has one rule: nothing already shared is rewritten. What should the analyst do?",
+      "prompt": "A library network keeps its monthly loans report in a repository; its history, main, is shared through a server. Three colleagues pull main every morning. On Monday the analyst pushed commit 4e1a5c0, which changed how the renewal rate is computed. On Tuesday the membership officer pushed commit 7b2c9d1 on top of it. It adds a Markdown output that the branch heads now use. On Wednesday the head of branch services sees one branch's renewal rate fall from 21.2% to 9.5%. The analyst checks that branch's October figures: 33 renewals, 156 loans and 348 events of all kinds. The data protection officer has one rule: nothing already shared is rewritten. What should the analyst do?",
       "options": [
         "Run git reset --hard to the commit before 4e1a5c0, then push to main with --force.",
         "Run git commit --amend on 4e1a5c0 to fix the formula, then push the amended commit.",

@@ -730,6 +730,7 @@
     "pull request",
     "common ancestor",
     "conflict|conflicts",
+    "merge|merges|merged|merging",
     "fast-forward",
     "rebase|rebasing",
     "dependency|dependencies",

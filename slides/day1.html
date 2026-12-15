@@ -21,11 +21,11 @@
   <table class="t small">
     <tr><th>What must be the same</th><th>Day</th></tr>
     <tr><td>data and paths</td><td>1</td></tr>
-    <tr class="frag"><td>code</td><td>1 and 2</td></tr>
-    <tr class="frag"><td>environment</td><td>2</td></tr>
-    <tr class="frag"><td>commands and checks</td><td>3</td></tr>
+    <tr class="frag" data-frag="a"><td>code</td><td>1 and 2</td></tr>
+    <tr class="frag" data-frag="a"><td>environment</td><td>2</td></tr>
+    <tr class="frag" data-frag="b"><td>commands and checks</td><td>3</td></tr>
   </table>
-  <aside class="notes"><p>Write the definition on the board and keep it there for three days. Reproducible means same data, same code, same environment, same commands, same result, run by someone else. Replicable is a different word: new data, and the same conclusion; this course is about the first. Each press adds a row: each row is a way the loans report fails today, and the day that fixes it. Say how each is kept, in plain words, without naming the tools yet: paths that work on any machine (Day 1); a saved version anyone can ask for by its id (Days 1 and 2); the exact Python and package versions, written down (Day 2; the environment is Python and its packages); a README and checks a machine runs on every change (Day 3). The names (relative path, commit, lock file, continuous integration) come on the slides where each is needed. Later data courses build on this definition (frozen inputs by checksum, run logs); this is where it starts.</p></aside>
+  <aside class="notes"><p>Write the definition on the board and keep it there for three days. Reproducible means same data, same code, same environment, same commands, same result, run by someone else. Replicable is a different word: new data, and the same conclusion; this course is about the first. Press 1 adds code and environment, press 2 commands and checks: each row is a way the loans report fails today, and the day that fixes it. Say how each is kept, in plain words, without naming the tools yet: paths that work on any machine (Day 1); a saved version anyone can ask for by its id (Days 1 and 2); the exact Python and package versions, written down (Day 2; the environment is Python and its packages); a README and checks a machine runs on every change (Day 3). The names (relative path, commit, lock file, continuous integration) come on the slides where each is needed. Later data courses build on this definition (frozen inputs by checksum, run logs); this is where it starts.</p></aside>
 </section>
 
 <section class="slide" data-label="How we work" id="how-we-work">
@@ -98,15 +98,14 @@ uv run lab.py start 1.1</code></pre>
 
 <section class="slide" data-label="Refresher" id="course-assumes">
   <div class="kicker">Refresher</div>
-  <h2>Four ideas this course takes as known</h2>
+  <h2>Three ideas this course takes as known</h2>
   <ul class="bullets">
-    <li>A <dfn data-term="package|packages">package</dfn> is published Python code you install by name, then import</li>
-    <li class="frag">A <b>test</b> runs code on a small input and checks the result; <code>pytest</code> runs every test</li>
+    <li>A <b>test</b> runs code on a small input and checks the result; <code>pytest</code> runs every test</li>
     <li class="frag">A <b>README</b> is the file at a project's top that says what it is and how to run it</li>
     <li class="frag"><dfn>Personal data</dfn> is information that identifies a person, alone or combined with other data</li>
   </ul>
   <p class="xsmall muted mt">More in FN-101.</p>
-  <aside class="notes"><p>Two minutes, a refresher and no teaching. Before each press ask someone to say the next idea in their own words, then show the line. Where they come back: packages in Day 2 session 3 (exact versions); tests in session 2 (a command that runs them) and all of Day 3; the README in Lab 1.1 (run the report as it says) and Day 3 session 3; personal data in session 3 (what never goes into the project's history) and Day 2 session 4. If people cannot say a line back, the line is still all the course needs; depth is in FN-101.</p></aside>
+  <aside class="notes"><p>Two minutes, a refresher and no teaching. Before each press ask someone to say the next idea in their own words, then show the line. Where they come back: tests in session 2 (a command that runs them) and all of Day 3; the README in Lab 1.1 (run the report as it says) and Day 3 session 3; personal data in session 3 (what never goes into the project's history) and Day 2 session 4. If people cannot say a line back, the line is still all the course needs; depth is in FN-101.</p></aside>
 </section>
 
 <section class="slide" data-label="The shell" id="shell-is-a-conversation" data-lo="LO3">
@@ -211,7 +210,7 @@ data_dir = D:/LibraryShare/loans/raw</code></pre>
     <div class="card c-coral flat frag"><h4>What it leaks</h4><p class="small mb0">The analyst's disk layout, and a report that runs nowhere else.</p></div>
     <div class="card c-teal flat frag"><h4>The rule</h4><p class="small mb0">Paths are relative to the project. What differs per machine comes from the environment.</p></div>
   </div>
-  <aside class="notes"><p>Press 1: what the line leaks; press 2: the rule that fixes it. Machine-specific paths are one of the six kinds of leak of outcome LO2; the others (keys, personal data, large outputs) come in session 3 and on Day 2. On Linux and macOS the same line fails too: the drive letter becomes a folder name inside the project.</p></aside>
+  <aside class="notes"><p>Press 1: what the line leaks; press 2: the rule that fixes it. Machine-specific paths are one of the four kinds of leak of outcome LO2; the others (keys, personal data, large outputs) come in session 3 and on Day 2. On Linux and macOS the same line fails too: the drive letter becomes a folder name inside the project.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO3">
@@ -436,7 +435,7 @@ AuthorDate: Thu Sep 10 2026 +0300   (time cut)
 output/
 # borrower records: personal data
 exports/
-# secrets
+# keys
 .env
 # Python caches and environments
 __pycache__/
@@ -502,7 +501,7 @@ git log --oneline -n 5       # the last five commits</code></pre>
     <div class="opts">
       <div class="opt" data-why="Believes .gitignore deletes files: it only tells git status what to leave out">It is deleted from the folder</div>
       <div class="opt" data-why="Believes ignoring rewrites the past: yesterday's commit still holds the file">It disappears from every commit</div>
-      <div class="opt" data-why="Believes ignoring untracks: a tracked file stays tracked until it is removed from the index">It stops being tracked from now on</div>
+      <div class="opt" data-why="Believes ignoring untracks: a tracked file stays tracked until it is removed from the staging area">It stops being tracked from now on</div>
       <div class="opt" data-ok>It stays tracked until he runs <code>git rm --cached</code></div>
     </div>
     <div class="callout tip why"><b>Why.</b> The ignore file applies only to untracked files. A tracked file stays tracked; old versions stay in history.</div>
@@ -608,7 +607,7 @@ git diff 9cf934f^ 9cf934f -- loans/report.py</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>The bad commit is already shared</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">Two colleagues have pulled <code>main</code>, which holds the bad commit <code>ce47da9</code> and a later commit on top. How should the analyst undo the bad commit?</p>
+    <p class="lead">Two colleagues have pulled the shared history, <code>main</code>, which holds the bad commit <code>ce47da9</code> and a later commit on top. How should the analyst undo the bad commit?</p>
     <div class="opts">
       <div class="opt" data-why="Uses a local-only tool on shared history: the others' copies keep the commits and disagree with his">git reset --hard to the commit before it, then push</div>
       <div class="opt" data-why="Thinks amend reaches back: it only replaces the last commit, which is not the bad one">git commit --amend</div>
@@ -640,7 +639,7 @@ git diff 9cf934f^ 9cf934f -- loans/report.py</code></pre>
   <div class="kicker">Before Day 2</div>
   <h2>Tomorrow you work with other people's changes</h2>
   <ul class="bullets">
-    <li>If the cohort uses a shared Git server: create your account, run <code>ssh-keygen -t ed25519</code> and add the public half (<code>.pub</code>)</li>
+    <li>If the cohort uses a shared Git server: create your account, make a key pair with <code>ssh-keygen -t ed25519</code> and add its public half (<code>.pub</code>)</li>
     <li class="frag">Read Pro Git, chapter 3.1, "Branches in a Nutshell"</li>
     <li class="frag">Run <code>uv run lab.py list</code>: tomorrow starts from <code>start/2.1</code>, whatever you finished today</li>
   </ul>

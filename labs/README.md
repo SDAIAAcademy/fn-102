@@ -3,7 +3,7 @@
 Twelve 25-minute labs for the SDAIA Academy course **FN-102 Command Line, Git and Reproducible
 Projects (سطر الأوامر وGit والمشاريع القابلة لإعادة الإنتاج)**. Every lab works on the monthly loans
 report of a public library network of six branch libraries (the case organisation), all of it
-fictional. Each lab starts from its own tagged checkpoint, so none depends on another.
+fictional. Each lab starts from its own saved starting point, so none depends on another.
 
 The labs are done in a terminal. They need Git, a Bash shell (Git Bash on Windows) and uv, a
 laptop processor and a network connection for the first install of packages. No model, no key,

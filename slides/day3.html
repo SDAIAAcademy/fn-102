@@ -133,7 +133,7 @@ uv run pytest -x                       # stop at the first failure</code></pre>
 <!-- ======================= SESSION 2 ======================= -->
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" data-label="Continuous integration" id="what-ci-does" data-lo="LO6">
+<section class="slide" data-label="Checks on every push" id="what-ci-does" data-lo="LO6">
   <div class="kicker">Checks a machine runs</div>
   <h2>On every push, a clean machine installs the project and runs the tests</h2>
   <div class="flow">
@@ -206,7 +206,7 @@ FAIL: step 4 exited with 1</code></pre>
   <aside class="notes"><p>Show the one-character change. Ask: which test should catch it? Press 1: the run; press 2: what to do with a red run. The membership officer's branch, seeded/overdue-boundary, from the course's Lab 3.2 run. One character: a return on the due day now counts as overdue. Without the boundary test of Lab 3.1 this would have passed CI. LO6 asks for exactly this pair: a passing pipeline and a failing run on a seeded defect.</p></aside>
 </section>
 
-<section class="slide" data-label="An older branch" id="pipeline-on-the-branch" data-lo="LO6">
+<section class="slide" data-label="Workflow on a branch" id="pipeline-on-the-branch" data-lo="LO6">
   <div class="kicker">An older branch</div>
   <h2>Why does an older branch get no pipeline run?</h2>
   <div class="flow">
