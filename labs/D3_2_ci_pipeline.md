@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.2.0"
+version: "2027.3.0"
 lab: "3.2"
 language: "en"
 view: "trainee"
@@ -20,7 +20,7 @@ Add a pipeline that installs exactly what the lock file says and runs the tests 
 
 ## What you need
 
-- The workspace; this lab starts from the tag `start/3.2`: the tested project, `tools/ci_local.py`, and the branch `seeded/overdue-boundary` on the hub
+- The workspace; this lab starts from the saved state `start/3.2`: the tested project, `tools/ci_local.py`, and the branch `seeded/overdue-boundary` on the hub
 - On the class host: a runner for Forgejo Actions, GitLab CI or GitHub Actions (optional; `ci_local.py` runs the same steps here)
 - AI policy: tutor
 

@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.2.0"
+version: "2027.3.0"
 lab: "2.4"
 language: "en"
 view: "trainee"
@@ -20,7 +20,7 @@ Before the course, the analyst had put the report in Git on the shared server. T
 
 ## What you need
 
-- The workspace; this lab starts from the tag `start/2.4`: eight commits with seeded leaks
+- The workspace; this lab starts from the saved state `start/2.4`: eight commits with seeded leaks
 - `2.4/findings.md` (the table to fill), `2.4/keyservice.py` (a stand-in for the catalogue's key console)
 - git-filter-repo, run through uv: `uvx --from git-filter-repo git-filter-repo`
 - AI policy: tutor

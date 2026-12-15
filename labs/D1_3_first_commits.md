@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.2.0"
+version: "2027.3.0"
 lab: "1.3"
 language: "en"
 view: "trainee"
@@ -20,7 +20,7 @@ Put the loans report under version control so that its history starts clean: an 
 
 ## What you need
 
-- The workspace; this lab starts from the tag `start/1.3`: the report after lab 1.1, still with its outputs, the borrower export and the key
+- The workspace; this lab starts from the saved state `start/1.3`: the report after lab 1.1, still with its outputs, the borrower export and the key
 - Your Git identity set (`git config user.name` prints your name)
 - AI policy: tutor
 

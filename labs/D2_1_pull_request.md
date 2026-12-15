@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.2.0"
+version: "2027.3.0"
 lab: "2.1"
 language: "en"
 view: "trainee"
@@ -20,7 +20,7 @@ The head of branch services wants to know whether reminder letters work. Add an 
 
 ## What you need
 
-- The workspace; this lab starts from the tag `start/2.1`, cloned from a hub (`2.1/hub/loans-report.git`) that stands for the class Git host
+- The workspace; this lab starts from the saved state `start/2.1`, cloned from a hub (`2.1/hub/loans-report.git`) that stands for the class Git host
 - `2.1/review-comments.md` (the two comments) and `2.1/pull-request.md` (the description to fill in)
 - On a real host: your account and SSH key from Day 1 (optional; the hub works offline)
 - AI policy: tutor

@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -53,9 +53,11 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 - Build small synthetic test data by hand
 - Turn an edge case into a failing test before fixing it
 
-#### [day3#why-tests] A test states one expected value, so a machine notices when it changes
+Course map: Day 3 of 3, session 1 of 4
 
-*What Day 1's bug would have needed*
+#### [day3#why-tests] A unit test checks one function on one small case, so a machine notices when its answer changes
+
+*Catching a wrong rate*
 
 ```python
 # file: tests/test_metrics.py
@@ -85,7 +87,7 @@ def test_overdue_rate_counts_returns_after_the_due_date():
 - **Obvious.** One late of two: 0.5, no calculator needed.
 - **Safe.** No real member, no file to keep private.
 
-#### [day3#edge-cases] Test the edges: empty, one, the boundary, and the impossible
+#### [day3#edge-cases] Test the edge cases, the inputs at the limits: empty, one, the boundary, the impossible
 
 *Where calculations break*
 
@@ -98,7 +100,7 @@ def test_overdue_rate_counts_returns_after_the_due_date():
 
 #### [day3#empty-month-crash] A branch with no loans stops the whole report
 
-*The September report, before Lab 3.1*
+*An empty month*
 
 ```bash
 # file: terminal
@@ -179,20 +181,24 @@ Write tests for the loan-rate functions on small synthetic records, including an
 - Write a pipeline that installs from the lock file and runs the tests
 - Read a failing run and find the failing test
 
+Course map: Day 3 of 3, session 2 of 4
+
 #### [day3#what-ci-does] On every push, a clean machine installs the project and runs the tests
 
-*What continuous integration is*
+*Checks a machine runs*
 
 1. **Push** or a pull request
 2. **Runner** a fresh machine, a fresh clone
 3. **Steps** install from the lock; run the tests
 4. **Verdict** green or red, on the commit and the request
 
+This is continuous integration (CI); its chain of steps is called a pipeline too.
+
 > **Why a clean machine.** It has only what is committed, so "works on my laptop" stops being a defence.
 
-#### [day3#workflow-file] A workflow names the trigger, the machine and the steps
+#### [day3#workflow-file] A workflow, the pipeline's recipe in a file, names the trigger, the machine and the steps
 
-*The pipeline of Lab 3.2*
+*The pipeline, written down*
 
 ```yaml
 # file: .github/workflows/tests.yml
@@ -238,7 +244,7 @@ PASS: every step succeeded
 
 #### [day3#red-run] A red run names the step, the test and the line
 
-*The membership officer's branch, seeded/overdue-boundary*
+*Reading a red run*
 
 ```diff
 // file: git diff main -- loans/metrics.py
@@ -253,18 +259,18 @@ FAILED tests/test_metrics.py::test_return_on_the_due_day_is_on_time
 FAIL: step 4 exited with 1
 ```
 
-> **Read before you rerun.** A red run is information. Rerunning until green hides a flaky test or a real bug.
+> **Read before you rerun.** A red run is information. Rerunning until green hides a real bug or a flaky test, one that passes or fails by chance.
 
-#### [day3#pipeline-on-the-branch] The workflow file is code: a branch older than it has no pipeline
+#### [day3#pipeline-on-the-branch] Why does an older branch get no pipeline run?
 
-*A surprise of the lab, explained*
+*An older branch*
 
 1. **The branch starts** before tests.yml exists
 2. **Local run** "no workflow file"
 3. **git merge main** the pipeline arrives
 4. **Run again** red, for the right reason
 
-> **Hosts do the same.** A push runs the workflow file found in the pushed commit, so a branch older than the pipeline gets no run until main is merged into it.
+> **The workflow file is code.** A push runs the workflow found in the pushed commit, so a branch older than the file gets no run until main is merged into it. Hosts behave the same.
 
 #### [day3#checkpoint-2] Green on the laptop, red in CI
 
@@ -302,19 +308,21 @@ Add a pipeline that installs from the lock file and runs the tests on every push
 - Report a result together with the command that produced it
 - Record a release in a change log and a tag
 
+Course map: Day 3 of 3, session 3 of 4
+
 #### [day3#readme-reader] A README is for the stranger who has to rebuild your numbers
 
 *What the README is for*
+
+> **The analyst's README today:** "Monthly loans per branch. Go to scripts and run run_report.sh with the month."
 
 - **What it is.** Two sentences: what the project computes and for whom.
 - **How to rebuild it.** From a clean clone, every command in order, with what each prints.
 - **What it found.** The results, each with the command that produced it.
 
-> **The analyst's README today:** "Monthly loans per branch. Go to scripts and run run_report.sh with the month."
-
 #### [day3#rebuild-steps] Start from nothing, and write every command you actually ran
 
-*The rebuild section of Lab 3.3*
+*Rebuilding from nothing*
 
 ```markdown
 <!-- file: README.md -->
@@ -331,7 +339,7 @@ You need Git and uv; uv installs Python 3.12 by itself.
 
 #### [day3#results-with-command] A result is reported together with the command that produced it
 
-*October 2026, from the README of Lab 3.3*
+*Results that can be checked*
 
 ```markdown
 <!-- file: README.md -->
@@ -378,7 +386,8 @@ STALE: uv run python -m loans.report --month 2026-10 --format markdown
 
 - The commit log is for developers; the change log is for the head of branch services
 - Grouped by Added, Fixed, Removed (Keep a Changelog)
-- Versions as MAJOR.MINOR.PATCH (Semantic Versioning): a changed column is a major change for whoever reads the CSV
+- Versions as MAJOR.MINOR.PATCH: semantic versioning
+- A renamed column is a major change for whoever reads the CSV
 
 #### [day3#tagged-release] A tag gives one commit a permanent, readable name
 
@@ -430,13 +439,15 @@ Write the rebuild steps and a results table produced by one command, check the R
 - Write an issue with the step, the command, the output and the expected result
 - Plan the capstone repository against the rubric
 
+Course map: Day 3 of 3, session 4 of 4
+
 #### [day3#reproduction-is-the-test] A README is proven only when someone else rebuilds from it alone
 
 *The last test of a project*
 
 - **A clean workspace.** An empty folder, a clone, nothing from your own setup.
 - **Literal steps.** Type what is written, not what you know was meant.
-- **An issue per failure.** The author fixes the README, not you, silently.
+- **An issue per failure.** A short written report to the author, who fixes the README; not you, silently.
 
 #### [day3#follow-literally] An expert's quiet workaround hides the defect from the author
 
@@ -452,6 +463,8 @@ uv run python visits/report.py --month 2026-10
     from visits.counts import totals
 ModuleNotFoundError: No module named 'visits'
 ```
+
+> **Recap.** A module is one Python file; `python -m` runs one by its dotted name from the project folder, so the project's own modules import.
 
 You may know that `python -m visits.report` works. Use it to go on, and still file the issue: the next reader may not know.
 
@@ -473,13 +486,13 @@ Workaround: uv lock, then uv sync; but then I install versions nobody tested.
 
 #### [day3#three-failed-steps] Three of five README steps failed on a clean workspace
 
-*The visits report, from the course's run of Lab 3.4*
+*What a clean workspace finds*
 
 | Step | Result | Cause |
 | --- | --- | --- |
 | 2 · `uv sync --locked` | failed | pyproject.toml gained a package; the lock was not updated |
 | 3 · `uv run pytest` | passed | (and, without `--frozen`, silently rewrote `uv.lock`) |
-| 4 · `python visits/report.py` | failed | run by path: the package is not importable |
+| 4 · `python visits/report.py` | failed | run by path: the project's modules are not importable |
 | 5 · compare the table | failed | BR03: 4,611 printed, 5,023 in the README |
 
 #### [day3#checkpoint-4] Step 4 fails, and you know the fix

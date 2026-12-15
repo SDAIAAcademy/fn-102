@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T07:52:56Z",
-    "version": "2027.2.0",
-    "commit": "0b44f17"
+    "at": "2026-12-15T22:30:09Z",
+    "version": "2027.3.0",
+    "commit": "196881b"
   },
   "lang": "en",
   "dir": "ltr",
@@ -24,7 +24,7 @@
       "n": 2,
       "session": 0,
       "title": "Three days to make one fragile report something others can rebuild and trust",
-      "text": "The course at a glance Three days to make one fragile report something others can rebuild and trust Day 1 · Shell and history Paths, pipelines over the logs, first commits, undoing history. Day 2 · Collaborate and lock Pull requests, conflicts, a lock file, secrets out of history. Day 3 · Test, automate, report Tests, a pipeline on every push, a README of measured results, a reproduction. Capstone day. A classmate rebuilds your repository from its README; then a ten-minute defence.",
+      "text": "The goal Three days to make one fragile report something others can rebuild and trust Day 1 · Shell and history Day 2 · Collaborate and lock Day 3 · Test, automate, report Capstone day. A classmate rebuilds your project; then a ten-minute defence.",
       "href": "../slides/day1.html#three-days-one-report"
     },
     {
@@ -33,7 +33,7 @@
       "n": 3,
       "session": 0,
       "title": "Reproducible: another person runs your commands on your data and gets your numbers",
-      "text": "The word of the week Reproducible: another person runs your commands on your data and gets your numbers Same Kept by Day data and paths relative paths, files listed in the README 1 code a commit id in the history 1 and 2 environment a lock file and a pinned Python 2 commands and checks a README, tests and continuous integration 3",
+      "text": "The word of the week Reproducible: another person runs your commands on your data and gets your numbers What must be the same Day data and paths 1 code 1 and 2 environment 2 commands and checks 3",
       "href": "../slides/day1.html#what-reproducible-means"
     },
     {
@@ -41,8 +41,8 @@
       "id": "how-we-work",
       "n": 4,
       "session": 0,
-      "title": "You type every command; every lab starts from a tagged checkpoint",
-      "text": "How this course works You type every command; every lab starts from a tagged checkpoint Hands on the keys Twelve 25-minute labs in a terminal. Start from start/<lab> lab.py start 2.3: the same start for everyone. Check your evidence lab.py check 2.3 lists what is missing. AI policy. AI off for the supervised check and the first attempt at Labs 1.4 and 2.2. Elsewhere an assistant may explain; you type.",
+      "title": "You type every command; every lab starts from the same saved state",
+      "text": "How this course works You type every command; every lab starts from the same saved state Hands on the keys Twelve 25-minute labs in a terminal. Start from start/<lab> lab.py start 2.3: the same start for everyone. Check your evidence lab.py check 2.3 lists what is missing. AI policy. AI off for the supervised check and the first attempt at Labs 1.4 and 2.2. Elsewhere an assistant may explain; you type.",
       "href": "../slides/day1.html#how-we-work"
     },
     {
@@ -51,7 +51,7 @@
       "n": 5,
       "session": 0,
       "title": "A public library network and its monthly loans report",
-      "text": "One case study all week A public library network and its monthly loans report The case organisation: six branch libraries, BR01 to BR06. Terminals log each loan, renewal and return; one analyst turns the logs into a monthly report. The logs August to October 2026: 3,580 events, one per line. The report Loans, renewal rate and loans per member, per branch. The folder A drive path, no history, unpinned packages, a key in a settings file, borrower records beside the code.",
+      "text": "One case study all week A public library network and its monthly loans report Six branch libraries, BR01 to BR06. Terminals log each loan, renewal and return; one analyst turns the logs into a monthly report. The logs August to October 2026: 3,580 events, one per line. The report Loans, renewal rate and loans per member, per branch. The folder A drive path, no history, a key in a settings file, borrower records beside the code.",
       "href": "../slides/day1.html#library-network-case"
     },
     {
@@ -59,8 +59,8 @@
       "id": "case-people",
       "n": 6,
       "session": 0,
-      "title": "Four roles care about this report, for four different reasons",
-      "text": "Who is who Four roles care about this report, for four different reasons Role What they need Head of branch services Numbers she can trust every month The analyst who built it To go on leave without the report stopping Systems administrator A Git host and a runner he can support Data protection officer No borrower record where it does not belong",
+      "title": "Four roles, four reasons to care about this report",
+      "text": "Who is who Four roles, four reasons to care about this report Role What they need Head of branch services Numbers she can trust every month The analyst who built it To go on leave without the report stopping Systems administrator Shared code servers he can support Data protection officer No borrower record where it does not belong",
       "href": "../slides/day1.html#case-people"
     },
     {
@@ -69,7 +69,7 @@
       "n": 7,
       "session": 0,
       "title": "Three tools, one workspace, one command to prove each",
-      "text": "Before the first lab Three tools, one workspace, one command to prove each git --version # 2.40 or later bash --version # Git Bash on Windows uv --version # 0.9 or later git config user.name # prints your name git clone https://github.com/SDAIAAcademy/fn-102 cd fn-102 uv run labs/kit/setup.py cd ../library-labs uv run lab.py start 1.1 The workspace library-labs/ beside the course: a checkpoints repository and lab.py. Same ids everywhere start/1.4 is 4f2ed48 on every laptop.",
+      "text": "Your setup Three tools, one workspace, one command to prove each git --version # 2.40 or later bash --version # Git Bash on Windows uv --version # 0.9 or later git config user.name # prints your name git clone https://github.com/SDAIAAcademy/fn-102 cd fn-102 uv run labs/kit/setup.py cd ../library-labs uv run lab.py start 1.1 The workspace library-labs/ beside the course: every lab's starting point and lab.py. Same ids everywhere start/1.4 is 4f2ed48 on every laptop.",
       "href": "../slides/day1.html#setup-check"
     },
     {
@@ -83,44 +83,62 @@
     },
     {
       "deck": "day1",
-      "id": "s1",
+      "id": "course-map",
       "n": 9,
+      "session": 0,
+      "title": "The course at a glance",
+      "text": "Command Line, Git and Reproducible Projects The course at a glance Day 1 You are here Shell and history Working in the shell Lab 1.1 Pipelines over text Lab 1.2 First commits Lab 1.3 Reading and undoing history Lab 1.4 Day 2 Collaborate and lock Branches and pull requests Lab 2.1 Merge conflicts Lab 2.2 Environments and lock files Lab 2.3 Secrets and large files Lab 2.4 Day 3 Test, automate, report Tests for calculations Lab 3.1 Continuous integration Lab 3.2 A README that reports results Lab 3.3 Reproduction from a README Lab 3.4 Capstone A reproducible repository and its defence",
+      "href": "../slides/day1.html#course-map"
+    },
+    {
+      "deck": "day1",
+      "id": "s1",
+      "n": 10,
       "session": 1,
       "title": "Working in the shell",
-      "text": "Session 1 Working in the shell Navigate a project tree with absolute and relative paths Read a permission error and change a file's permissions Set an environment variable for one command and for a session 01",
+      "text": "Session 1 Working in the shell Navigate a project tree with absolute and relative paths Read a permission error and change a file's permissions Set an environment variable for one command and for a session 01 Day 1 Shell and history You are here Day 2 Collaborate and lock Day 3 Test, automate, report Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
       "deck": "day1",
+      "id": "course-assumes",
+      "n": 11,
+      "session": 1,
+      "title": "Three ideas this course takes as known",
+      "text": "Refresher Three ideas this course takes as known A test runs code on a small input and checks the result; pytest runs every test A README is the file at a project's top that says what it is and how to run it Personal data is information that identifies a person, alone or combined with other data More in FN-101.",
+      "href": "../slides/day1.html#course-assumes"
+    },
+    {
+      "deck": "day1",
       "id": "shell-is-a-conversation",
-      "n": 10,
+      "n": 12,
       "session": 1,
       "title": "The shell reads a command, runs a program, and prints what it said",
-      "text": "What the terminal is The shell reads a command, runs a program, and prints what it said $ ls -l data/raw -rw-r--r-- 1 analyst staff 48250 loans-2026-08.log -rw-r--r-- 1 analyst staff 61712 loans-2026-09.log -rw-r--r-- 1 analyst staff 72676 loans-2026-10.log ls is the program, -l an option, data/raw an argument The shell only finds and starts programs What you type can be saved, repeated and reviewed; a click cannot Why it matters here. Every step of a reproducible project is a command someone else can run.",
+      "text": "The terminal The shell reads a command, runs a program, and prints what it said $ ls -l data/raw -rw-r--r-- 1 analyst staff 48250 loans-2026-08.log -rw-r--r-- 1 analyst staff 61712 loans-2026-09.log -rw-r--r-- 1 analyst staff 72676 loans-2026-10.log ls is the program, -l an option, data/raw an argument The shell only finds and starts programs What you type can be saved, repeated and reviewed; a click cannot Why it matters. Every step of a reproducible project is a command someone else can run.",
       "href": "../slides/day1.html#shell-is-a-conversation"
     },
     {
       "deck": "day1",
       "id": "paths-absolute-relative",
-      "n": 11,
+      "n": 13,
       "session": 1,
       "title": "An absolute path starts at the root; a relative path starts where you are",
-      "text": "Where a file is An absolute path starts at the root; a relative path starts where you are loans-report/ ├── config/settings.ini ├── data/raw/loans-2026-10.log ├── loans/report.py ├── output/report-2026-10.csv └── scripts/run_report.sh Written Means /srv/library/loans-report absolute: the same from anywhere, on this machine only data/raw relative to the working folder .. and . the folder above, this folder ~ your home folder",
+      "text": "Where a file is An absolute path starts at the root; a relative path starts where you are loans-report/ ├── config/settings.ini ├── data/raw/loans-2026-10.log ├── loans/report.py ├── output/report-2026-10.csv └── scripts/run_report.sh Written Means /srv/library/loans-report absolute: the same from anywhere, on this machine only data/raw relative to the working folder: where you are (pwd) .. and . the folder above, this folder ~ your home folder",
       "href": "../slides/day1.html#paths-absolute-relative"
     },
     {
       "deck": "day1",
       "id": "working-folder-decides",
-      "n": 12,
+      "n": 14,
       "session": 1,
       "title": "A relative path in a script is read from where you ran it, not from where the script is",
-      "text": "The first fault of Lab 1.1, explained A relative path in a script is read from where you ran it, not from where the script is #!/usr/bin/env bash # Run it from the scripts folder cd .. uv run --with-requirements requirements.txt \\ python -m loans.report --month \"$1\" From scripts/ cd .. lands in loans-report. It works. From loans-report/ cd .. lands above the project: \"File not found: requirements.txt\". The fix cd \"$(dirname \"$0\")/..\": go from the script's own place.",
+      "text": "Where a script runs from A relative path in a script is read from where you ran it, not from where the script is #!/usr/bin/env bash # Run it from the scripts folder cd .. uv run --with-requirements requirements.txt \\ python -m loans.report --month \"$1\" From scripts/ cd .. lands in loans-report. It works. From loans-report/ cd .. lands above the project: \"File not found: requirements.txt\". The fix cd \"$(dirname \"$0\")/..\": go from the script's own place.",
       "href": "../slides/day1.html#working-folder-decides"
     },
     {
       "deck": "day1",
       "id": "permissions-rwx",
-      "n": 13,
+      "n": 15,
       "session": 1,
       "title": "Ten characters say who may read, write and run a file",
       "text": "Reading ls -l Ten characters say who may read, write and run a file $ ls -l output/report-2026-10.csv -r--r--r-- 1 analyst staff 113 output/report-2026-10.csv $ chmod u+w output/report-2026-10.csv $ ls -l output/report-2026-10.csv -rw-r--r-- 1 analyst staff 113 output/report-2026-10.csv r w x Read, write, run: for owner, group, others. chmod u+w adds write for the owner; +x makes a script runnable. The symptom Python says PermissionError: [Errno 13].",
@@ -129,25 +147,25 @@
     {
       "deck": "day1",
       "id": "environment-variables",
-      "n": 14,
+      "n": 16,
       "session": 1,
       "title": "An environment variable passes a setting to every program you start",
-      "text": "Settings that are not in a file An environment variable passes a setting to every program you start # for one command only LOANS_DATA_DIR=data/raw uv run ... --month 2026-10 # for the rest of this terminal session export LOANS_DATA_DIR=data/raw echo \"$LOANS_DATA_DIR\" unset LOANS_DATA_DIR In the report report.py reads LOANS_DATA_DIR before the settings file. Good for What differs per machine or must not be committed: a data folder, a key.",
+      "text": "Settings that are not in a file An environment variable passes a setting to every program you start # for one command only LOANS_DATA_DIR=data/raw uv run ... --month 2026-10 # for the rest of this terminal session export LOANS_DATA_DIR=data/raw echo \"$LOANS_DATA_DIR\" unset LOANS_DATA_DIR In the report report.py reads LOANS_DATA_DIR before the settings file. Good for What differs per machine or must stay private: a data folder, a key.",
       "href": "../slides/day1.html#environment-variables"
     },
     {
       "deck": "day1",
       "id": "machine-specific-paths",
-      "n": 15,
+      "n": 17,
       "session": 1,
-      "title": "A path of one computer in a shared file is a fault waiting for the next person",
-      "text": "The first leak of the week A path of one computer in a shared file is a fault waiting for the next person [paths] # where the branch logs are copied every month data_dir = D:/LibraryShare/loans/raw What it leaks The analyst's disk layout, and a report that runs nowhere else. The rule Paths are relative to the project. What differs per machine comes from the environment.",
+      "title": "One computer's path in a shared file fails for the next person",
+      "text": "The first leak of the week One computer's path in a shared file fails for the next person [paths] # where the branch logs are copied every month data_dir = D:/LibraryShare/loans/raw What it leaks The analyst's disk layout, and a report that runs nowhere else. The rule Paths are relative to the project. What differs per machine comes from the environment.",
       "href": "../slides/day1.html#machine-specific-paths"
     },
     {
       "deck": "day1",
       "id": "checkpoint-1",
-      "n": 16,
+      "n": 18,
       "session": 1,
       "title": "Where does the relative path land?",
       "text": "Checkpoint Where does the relative path land? You are in loans-report and run bash scripts/run_report.sh 2026-10. The script's first command is cd ... Where is the script now? In loans-report, the folder above scripts In scripts, because cd only moves your terminal In the folder above loans-report In your home folder",
@@ -156,7 +174,7 @@
     {
       "deck": "day1",
       "id": "lab-1-1",
-      "n": 17,
+      "n": 19,
       "session": 1,
       "title": "Three faults in the project tree",
       "text": "Lab 1.1 · 25 min Three faults in the project tree Navigate the report's project tree and fix three seeded faults: a drive path, a read-only output, a script tied to one folder. Open the lab Start the lab and look around with pwd, ls and cd 4 min Run the report as its README says, and read the error 4 min Fault 1: a drive path in the configuration 6 min Fault 2: a read-only output file 4 min Fault 3: a script that runs from one folder only 5 min Run it from another folder to prove the fixes 2 min ✱ Stretch: Give run_report.sh a shebang and the executable bit, and compare ls -l before and after",
@@ -165,25 +183,25 @@
     {
       "deck": "day1",
       "id": "s2",
-      "n": 18,
+      "n": 20,
       "session": 2,
       "title": "Pipelines over text",
-      "text": "Session 2 Pipelines over text Chain filters with pipes to answer a counting question Redirect output and errors to files Use exit codes to make a script stop or continue 02",
+      "text": "Session 2 Pipelines over text Chain filters with pipes to answer a counting question Redirect output and errors to files Use exit codes to make a script stop or continue 02 Day 1 Shell and history You are here Day 2 Collaborate and lock Day 3 Test, automate, report Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
       "deck": "day1",
       "id": "three-streams",
-      "n": 19,
+      "n": 21,
       "session": 2,
-      "title": "Every program has one input and two outputs",
-      "text": "What a program reads and writes Every program has one input and two outputs stdin what comes in: the keyboard, a file, a pipe → the program grep, sort, python → stdout the results → stderr the errors, kept apart Why two outputs. Results go to a file; errors still reach the screen.",
+      "title": "Every program has three streams: one input and two outputs",
+      "text": "What a program reads and writes Every program has three streams: one input and two outputs stdin standard input: the keyboard, a file, another program → the program grep, sort, python → stdout standard output: the results → stderr standard error: the errors, kept apart Why two outputs. Results go to a file; errors still reach the screen.",
       "href": "../slides/day1.html#three-streams"
     },
     {
       "deck": "day1",
       "id": "redirection",
-      "n": 20,
+      "n": 22,
       "session": 2,
       "title": "Redirection decides where each stream goes",
       "text": "Sending output somewhere else Redirection decides where each stream goes Written Does Example > stdout into a file, replacing it bash counts.sh > counts.txt >> stdout added to the end of a file date >> runs.log 2> stderr into a file uv sync 2> install.log > f 2>&1 both into one file uv sync --locked > install.log 2>&1 < a file as stdin wc -l < data/raw/loans-2026-10.log",
@@ -192,25 +210,25 @@
     {
       "deck": "day1",
       "id": "pipes-small-tools",
-      "n": 21,
+      "n": 23,
       "session": 2,
       "title": "A pipe makes one program's output the next one's input",
-      "text": "Joining programs A pipe makes one program's output the next one's input grep -h '|LOAN|' keep the loan lines → cut -c1-7 keep the month → sort equal months together → uniq -c count each run 613 2026-08 567 2026-09 640 2026-10",
+      "text": "Joining programs A pipe makes one program's output the next one's input grep -h '|LOAN|' keep the loan lines → cut -c1-7 keep the month → sort equal months together → uniq -c count each run 613 2026-08 567 2026-09 640 2026-10 Programs joined by pipes form a pipeline.",
       "href": "../slides/day1.html#pipes-small-tools"
     },
     {
       "deck": "day1",
       "id": "filters-toolkit",
-      "n": 22,
+      "n": 24,
       "session": 2,
       "title": "Eight small tools answer most questions about a text file",
-      "text": "The filters of Lab 1.2 Eight small tools answer most questions about a text file Tool Does head, wc -l first lines; line count grep matching lines; -c counts, -v inverts cut fields (-d'|' -f2) or characters (-c1-7) tr replace characters: tr 'a-z' 'A-Z' sort, uniq -c order; count equal neighbours awk -F'|' fields and conditions: 'NF != 6'",
+      "text": "Text tools Eight small tools answer most questions about a text file Tool Does head, wc -l first lines; line count grep matching lines; -c counts, -v inverts cut fields (-d'|' -f2) or characters (-c1-7) tr replace characters: tr 'a-z' 'A-Z' sort, uniq -c order; count equal neighbours awk -F'|' fields and conditions: 'NF != 6'",
       "href": "../slides/day1.html#filters-toolkit"
     },
     {
       "deck": "day1",
       "id": "read-the-data-first",
-      "n": 23,
+      "n": 25,
       "session": 2,
       "title": "Raw logs always hold lines that are not data",
       "text": "Look before you count Raw logs always hold lines that are not data date|branch|event|item|member|due 2026-08-01|BR01|LOAN|IT-000058|M-10193|2026-08-22 2026-08-02|br04|LOAN|IT-000391|M-10088|2026-08-23 # terminal BR02 restarted, buffer flushed 2026-08-10|BR01|RETURN|IT-000125|M-10457|2026-08-22|late fee waived A header At the top of every file. br04 An old terminal wrote lower case: 134 lines in August. Bad lines Comments, a seventh field, a truncated line.",
@@ -219,16 +237,16 @@
     {
       "deck": "day1",
       "id": "exit-codes",
-      "n": 24,
+      "n": 26,
       "session": 2,
-      "title": "Every command ends with a number: 0 means success",
-      "text": "How a program says it worked Every command ends with a number: 0 means success $ grep -c '|LOAN|' data/raw/loans-2026-10.log 640 $ echo $? 0 $ grep -c '|LOST|' data/raw/loans-2026-10.log 0 $ echo $? 1 Chain on success uv sync && uv run pytest: tests run only if the install worked. Stop on failure set -e stops a script at the first failure. Careful: grep that finds nothing \"fails\".",
+      "title": "Every command ends with a number, its exit code: 0 means success",
+      "text": "How a program says it worked Every command ends with a number, its exit code: 0 means success $ grep -c '|LOAN|' data/raw/loans-2026-10.log 640 $ echo $? 0 $ grep -c '|LOST|' data/raw/loans-2026-10.log 0 $ echo $? 1 Chain on success uv sync && uv run pytest: tests run only if the install worked. Stop on failure set -e stops a script at the first failure. Careful: grep that finds nothing \"fails\".",
       "href": "../slides/day1.html#exit-codes"
     },
     {
       "deck": "day1",
       "id": "short-scripts",
-      "n": 25,
+      "n": 27,
       "session": 2,
       "title": "A short script is the commands you typed, in a file, in order",
       "text": "From commands to a file A short script is the commands you typed, in a file, in order #!/usr/bin/env bash # Five questions over the loan logs. Run from loan-logs: bash counts.sh set -uo pipefail logs=data/raw echo \"1. Loans in October\" grep -c '|LOAN|' \"$logs/loans-2026-10.log\" echo \"2. Loans per month\" grep -h '|LOAN|' \"$logs\"/*.log | cut -c1-7 | sort | uniq -c Habits. A comment on how to run it; a variable for the folder; quoted variables.",
@@ -237,7 +255,7 @@
     {
       "deck": "day1",
       "id": "checkpoint-2",
-      "n": 26,
+      "n": 28,
       "session": 2,
       "title": "Why are there so many rows?",
       "text": "Checkpoint Why are there so many rows? The circulation officer runs grep '|LOAN|' loans-2026-10.log | cut -d'|' -f2 | uniq -c to count loans per branch, and gets 178 rows for six branches. What is wrong? uniq only counts neighbouring equal lines; the branches need sorting first Some branch codes are in lower case cut picked the wrong field; it should be -f3 The header row is counted as a branch",
@@ -246,7 +264,7 @@
     {
       "deck": "day1",
       "id": "lab-1-2",
-      "n": 27,
+      "n": 29,
       "session": 2,
       "title": "One pipeline per question",
       "text": "Lab 1.2 · 25 min One pipeline per question Count loans per branch and month from raw logs, one pipeline per question, and save the five pipelines as a script whose outputs match the reference counts. Open the lab Look at the logs with head, wc and grep 4 min Question 1: loans in October 3 min Question 2: loans per month 5 min Question 3: loans per month and branch, with lower-case codes handled 5 min Questions 4 and 5: the busiest branch-month, and malformed lines 5 min Save the five as counts.sh and check its exit code 3 min ✱ Stretch: Make counts.sh exit with 1 when any log holds a malformed line",
@@ -255,52 +273,52 @@
     {
       "deck": "day1",
       "id": "s3",
-      "n": 28,
+      "n": 30,
       "session": 3,
       "title": "First commits",
-      "text": "Session 3 First commits Explain what the working tree, the staging area and a commit each hold Write an ignore file for outputs, caches, dumps and secrets Make small commits with messages that say why 03",
+      "text": "Session 3 First commits Explain what the working tree, the staging area and a commit each hold Write an ignore file for outputs, caches, dumps and secrets Make small commits with messages that say why 03 Day 1 Shell and history You are here Day 2 Collaborate and lock Day 3 Test, automate, report Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
       "deck": "day1",
       "id": "no-history-today",
-      "n": 29,
+      "n": 31,
       "session": 3,
-      "title": "Without version control, the history is in the file names",
-      "text": "How the report is kept today Without version control, the history is in the file names report.py report_old.py report_final.py report_final_v2_checked.py report_DONT_USE.py Which one produced September's numbers? What changed between two of them, and why? Who changed it, and can it be undone?",
+      "title": "Today the report's history is in its file names",
+      "text": "How the report is kept today Today the report's history is in its file names report.py report_old.py report_final.py report_final_v2_checked.py report_DONT_USE.py Which one produced September's numbers? What changed between two of them, and why? Who changed it, and can it be undone? Version control answers all three. Git keeps every version in a repository: the project folder plus its history.",
       "href": "../slides/day1.html#no-history-today"
     },
     {
       "deck": "day1",
       "id": "three-places",
-      "n": 30,
+      "n": 32,
       "session": 3,
-      "title": "A change moves through three places: the working tree, the staging area, a commit",
-      "text": "What git add and git commit do A change moves through three places: the working tree, the staging area, a commit Working tree the files you edit → Staging area git add picks the next commit's contents → Commit git commit records a snapshot for good git status Where every changed file is right now. git diff, git diff --staged What changed, before and after add.",
+      "title": "A change moves through three places before it is saved for good",
+      "text": "Where a change waits A change moves through three places before it is saved for good Working tree the files you edit → Staging area git add picks what goes in next → Commit git commit records a snapshot for good git status Where every changed file is right now. git diff, git diff --staged What changed, before and after add.",
       "href": "../slides/day1.html#three-places"
     },
     {
       "deck": "day1",
       "id": "commit-records",
-      "n": 31,
+      "n": 33,
       "session": 3,
       "title": "A commit is a snapshot with an author, a date, a message and a parent",
-      "text": "What a commit records A commit is a snapshot with an author, a date, a message and a parent $ git log -1 --format=fuller 8842383 commit 8842383... Author: Report Analyst <analyst@library.example> AuthorDate: Thu Sep 10 2026 +0300 (time cut) Add the monthly loans report The id A hash of the contents: one changed byte, a new id. The parent The commit before; the chain of parents is the history. For ever What is committed stays in history, even after you delete the file.",
+      "text": "What a commit records A commit is a snapshot with an author, a date, a message and a parent $ git log -1 --format=fuller 8842383 commit 8842383... Author: Report Analyst <analyst@library.example> AuthorDate: Thu Sep 10 2026 +0300 (time cut) Add the monthly loans report The id Computed from the contents: one changed byte, a new id. The parent The commit before; the chain of parents is the history. For ever What is committed stays in history, even after you delete the file.",
       "href": "../slides/day1.html#commit-records"
     },
     {
       "deck": "day1",
       "id": "ignore-file",
-      "n": 32,
+      "n": 34,
       "session": 3,
       "title": "Write .gitignore before the first git add",
-      "text": "What never goes in Write .gitignore before the first git add # outputs: rebuilt by the report output/ # borrower records: personal data exports/ # secrets .env # Python caches and environments __pycache__/ .venv/ Ignore what is rebuilt or private Outputs, caches, environments, secrets, personal data. Ignoring is not untracking A file already committed stays tracked: git rm --cached. Prove it git check-ignore -v .env names the line that ignores it.",
+      "text": "What never goes in Write .gitignore before the first git add # outputs: rebuilt by the report output/ # borrower records: personal data exports/ # keys .env # Python caches and environments __pycache__/ .venv/ Ignore what is rebuilt or private Outputs, caches, keys and passwords, personal data. Ignoring is not untracking A committed file stays tracked (Git keeps recording it) until git rm --cached. Prove it git check-ignore -v .env names the line that ignores it.",
       "href": "../slides/day1.html#ignore-file"
     },
     {
       "deck": "day1",
       "id": "key-before-first-commit",
-      "n": 33,
+      "n": 35,
       "session": 3,
       "title": "A key moves out of the settings before the first commit, not after",
       "text": "Before anything is committed A key moves out of the settings before the first commit, not after [catalogue] api_url = https://catalogue.library.example/api/v2 api_key = CTLG-7Hq2Vx9... # .env CATALOGUE_API_KEY=CTLG-7Hq2Vx9... # .env.example CATALOGUE_API_KEY= Why now. Deleting the line later leaves the key in history.",
@@ -309,16 +327,16 @@
     {
       "deck": "day1",
       "id": "small-commits-messages",
-      "n": 34,
+      "n": 36,
       "session": 3,
       "title": "One idea per commit, with a subject that says what and why",
-      "text": "Commits a reviewer can read One idea per commit, with a subject that says what and why Instead of Write update Ignore outputs, exports, caches and the .env file fix Read the data folder from the project, not a drive changes from friday (40 files) five commits, one per idea Imperative: \"Add\", \"Ignore\", \"Keep\" Small commits make a revert precise",
+      "text": "Commits a reviewer can read One idea per commit, with a subject that says what and why Instead of Write update Ignore outputs, exports, caches and the .env file fix Read the data folder from the project, not a drive changes from friday (40 files) five commits, one per idea Imperative: \"Add\", \"Ignore\", \"Keep\" Small commits can be undone one idea at a time",
       "href": "../slides/day1.html#small-commits-messages"
     },
     {
       "deck": "day1",
       "id": "daily-git-loop",
-      "n": 35,
+      "n": 37,
       "session": 3,
       "title": "Status, diff, add, commit, log: five commands carry most days",
       "text": "The loop you repeat all week Status, diff, add, commit, log: five commands carry most days git status # what changed, where it is git diff # the changes not yet staged git add loans/metrics.py # stage one file git commit -m \"Say what counts as overdue\" git log --oneline -n 5 # the last five commits Read before you add. A blind git add . is how outputs and keys get committed.",
@@ -327,7 +345,7 @@
     {
       "deck": "day1",
       "id": "checkpoint-3",
-      "n": 36,
+      "n": 38,
       "session": 3,
       "title": "The analyst adds output/ to .gitignore",
       "text": "Checkpoint The analyst adds output/ to .gitignore Yesterday the analyst committed output/report-2026-10.csv. Today he adds output/ to .gitignore and commits. What happens to that file? It is deleted from the folder It disappears from every commit It stops being tracked from now on It stays tracked until he runs git rm --cached",
@@ -336,7 +354,7 @@
     {
       "deck": "day1",
       "id": "lab-1-3",
-      "n": 37,
+      "n": 39,
       "session": 3,
       "title": "Five small commits",
       "text": "Lab 1.3 · 25 min Five small commits Put the library project under version control with an ignore file and five small commits, moving the access key into an ignored file before the first commit. Open the lab git init, and a first look with git status 3 min Write .gitignore for outputs, exports, caches and .env 6 min Move the key from settings.ini into .env 4 min Five small commits with clear messages 9 min Check that nothing ignored is tracked 3 min ✱ Stretch: Use git add -p to split the changes of one file into two commits",
@@ -345,25 +363,25 @@
     {
       "deck": "day1",
       "id": "s4",
-      "n": 38,
+      "n": 40,
       "session": 4,
       "title": "Reading and undoing history",
-      "text": "Session 4 Reading and undoing history Read a history graph and name what each commit changed Find the commit that removed a function and restore it Undo a pushed commit with revert instead of reset 04",
+      "text": "Session 4 Reading and undoing history Read a history graph and name what each commit changed Find the commit that removed a function and restore it Undo a pushed commit with revert instead of reset 04 Day 1 Shell and history You are here Day 2 Collaborate and lock Day 3 Test, automate, report Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
       "deck": "day1",
       "id": "history-graph",
-      "n": 39,
+      "n": 41,
       "session": 4,
       "title": "The history is a chain of commits you can read top to bottom",
-      "text": "The repository of Lab 1.4, at start/1.4 The history is a chain of commits you can read top to bottom * 4f2ed48 Note the monthly schedule in the README * ce47da9 Simplify the renewal rate * 2564710 Add a Markdown format to the report * 9cf934f Tidy the metrics module * a1a60bd Say where the monthly logs come from * 02df845 Add a README with the run command * c8d16cc Add three months of synthetic loan logs * a3875cb Read the catalogue key from the environment * 28afd61 Ignore outputs, exports, caches and the .env file * 8842383 Add the monthly loans report",
+      "text": "Reading the history The history is a chain of commits you can read top to bottom * 4f2ed48 Note the monthly schedule in the README * ce47da9 Simplify the renewal rate * 2564710 Add a Markdown format to the report * 9cf934f Tidy the metrics module * a1a60bd Say where the monthly logs come from * 02df845 Add a README with the run command * c8d16cc Add three months of synthetic loan logs * a3875cb Read the catalogue key from the environment * 28afd61 Ignore outputs, exports, caches and the .env file * 8842383 Add the monthly loans report",
       "href": "../slides/day1.html#history-graph"
     },
     {
       "deck": "day1",
       "id": "finding-a-change",
-      "n": 40,
+      "n": 42,
       "session": 4,
       "title": "Five commands find the commit behind a line",
       "text": "Questions the history answers Five commands find the commit behind a line Question Command Which commits touched this file? git log --oneline -- loans/metrics.py Which commit added or removed this text? git log -S'def loans_per_member' Which commit message mentions it? git log --grep='renewal' Who last changed each line? git blame loans/metrics.py What exactly did a commit change? git show 9cf934f",
@@ -372,7 +390,7 @@
     {
       "deck": "day1",
       "id": "old-versions",
-      "n": 41,
+      "n": 43,
       "session": 4,
       "title": "Any file at any commit is one command away",
       "text": "Getting an old version back Any file at any commit is one command away # read it git show 9cf934f^:loans/metrics.py # the whole file, as it was git restore --source=9cf934f^ loans/metrics.py # compare two commits git diff 9cf934f^ 9cf934f -- loans/report.py 9cf934f^ The parent: the commit just before. Whole file or one function Restoring the whole file also undoes the tidy commit's docstrings. Copy the function instead.",
@@ -381,43 +399,43 @@
     {
       "deck": "day1",
       "id": "undo-table",
-      "n": 42,
+      "n": 44,
       "session": 4,
       "title": "Choose the undo by where the mistake is",
-      "text": "The right undo for each mistake Choose the undo by where the mistake is The mistake is Undo with Rewrites history? in a file you have not added git restore <file> no staged, not committed git restore --staged <file> no in your last commit, not pushed git commit --amend yes, your own only in a commit others already have git revert <commit> no: a new commit undoes it in local commits you want gone git reset --hard <commit> yes: never on a shared branch",
+      "text": "The right undo for each mistake Choose the undo by where the mistake is You push commits to a shared copy; colleagues pull them into theirs. The mistake is Undo with Rewrites history? in a file you have not added git restore <file> no staged, not committed git restore --staged <file> no in your last commit, not pushed git commit --amend yes, your own only in a commit others already have git revert <commit> no: a new commit undoes it in local commits you want gone git reset --hard <commit> yes: never on shared commits",
       "href": "../slides/day1.html#undo-table"
     },
     {
       "deck": "day1",
       "id": "revert-not-reset",
-      "n": 43,
+      "n": 45,
       "session": 4,
-      "title": "Revert adds a commit; reset moves the branch back and leaves others behind",
-      "text": "Undoing shared history Revert adds a commit; reset moves the branch back and leaves others behind git revert ce47da9 A new commit applies the opposite change. Everyone pulls it; the mistake and its fix stay readable. git reset --hard 9cf934f Your branch forgets three commits. Colleagues still have them; their next push brings them back or is refused. Rule. Once a commit is pushed, undo it with a new commit.",
+      "title": "A revert adds an undoing commit; a reset moves history back and leaves others behind",
+      "text": "Undoing shared history A revert adds an undoing commit; a reset moves history back and leaves others behind git revert ce47da9 A new commit applies the opposite change. Everyone pulls it; the mistake and its fix stay readable. git reset --hard 9cf934f Your copy forgets three commits. Colleagues still have them; their next push brings them back or is refused. Rule. Once a commit is pushed, undo it with a new commit.",
       "href": "../slides/day1.html#revert-not-reset"
     },
     {
       "deck": "day1",
       "id": "renewal-rate-measured",
-      "n": 44,
+      "n": 46,
       "session": 4,
-      "title": "The \"simplified\" renewal rate divided by every event, not by loans",
-      "text": "BR01, October 2026, from the lab run The \"simplified\" renewal rate divided by every event, not by loans 9.5% after ce47da9: 33 renewals over 348 events 21.2% after the revert: 33 renewals over 156 loans A plausible number is the dangerous kind of wrong. Day 3 adds tests so that a machine catches the next one.",
+      "title": "Why did BR01's October renewal rate fall to 9.5%?",
+      "text": "Checking a surprising number Why did BR01's October renewal rate fall to 9.5%? 9.5% after ce47da9 21.2% after the revert The \"simplified\" rate divided 33 renewals by all 348 events, not by 156 loans. A plausible number is the dangerous kind of wrong; Day 3's tests catch the next one.",
       "href": "../slides/day1.html#renewal-rate-measured"
     },
     {
       "deck": "day1",
       "id": "checkpoint-4",
-      "n": 45,
+      "n": 47,
       "session": 4,
-      "title": "The bad commit is already on the shared branch",
-      "text": "Checkpoint The bad commit is already on the shared branch Two colleagues have pulled main, which holds the bad commit ce47da9 and a later commit on top. How should the analyst undo the bad commit? git reset --hard to the commit before it, then push git commit --amend git revert ce47da9, then push the new commit git restore loans/metrics.py",
+      "title": "The bad commit is already shared",
+      "text": "Checkpoint The bad commit is already shared Two colleagues have pulled the shared history, main, which holds the bad commit ce47da9 and a later commit on top. How should the analyst undo the bad commit? git reset --hard to the commit before it, then push git commit --amend git revert ce47da9, then push the new commit git restore loans/metrics.py",
       "href": "../slides/day1.html#checkpoint-4"
     },
     {
       "deck": "day1",
       "id": "lab-1-4",
-      "n": 46,
+      "n": 48,
       "session": 4,
       "title": "Recover and revert",
       "text": "Lab 1.4 · 25 min Recover and revert Recover a deleted function and revert a bad commit on a supplied repository, keeping every existing commit. AI off for the first attempt. Open the lab Read the graph with git log --oneline --graph 4 min Find the commit that deleted loans_per_member 5 min Restore the function from the commit before it 6 min Find the renewal-rate commit and revert it 6 min Check: the report is right and no commit was lost 4 min ✱ Stretch: Write one line on why git reset --hard would be wrong here once the branch is shared",
@@ -426,7 +444,7 @@
     {
       "deck": "day1",
       "id": "wrap-up",
-      "n": 47,
+      "n": 49,
       "session": 4,
       "title": "Three things from today",
       "text": "Day 1 · What to keep Three things from today Relative to the project Paths relative to the project; what differs per machine from the environment. Small tools, joined Look at the data; build a pipeline one command at a time; read the exit code. Commits are for ever Ignore first, keys out first, small commits; undo shared work with revert.",
@@ -435,10 +453,10 @@
     {
       "deck": "day1",
       "id": "next",
-      "n": 48,
+      "n": 50,
       "session": 4,
       "title": "Tomorrow you work with other people's changes",
-      "text": "Before Day 2 Tomorrow you work with other people's changes If the cohort uses a Git host: create your account, run ssh-keygen -t ed25519 and add the public key (.pub) Read Pro Git, chapter 3.1, \"Branches in a Nutshell\" Run uv run lab.py list: tomorrow starts from start/2.1, whatever you finished today",
+      "text": "Before Day 2 Tomorrow you work with other people's changes If the cohort uses a shared Git server: create your account, make a key pair with ssh-keygen -t ed25519 and add its public half (.pub) Read Pro Git, chapter 3.1, \"Branches in a Nutshell\" Run uv run lab.py list: tomorrow starts from start/2.1, whatever you finished today",
       "href": "../slides/day1.html#next"
     },
     {
@@ -474,7 +492,7 @@
       "n": 4,
       "session": 1,
       "title": "Branches and pull requests",
-      "text": "Session 1 Branches and pull requests Create a branch, commit on it and push it to a remote Write a pull request description a reviewer can act on Answer review comments with new commits, not new branches 01",
+      "text": "Session 1 Branches and pull requests Create a branch, commit on it and push it to a remote Write a pull request description a reviewer can act on Answer review comments with new commits, not new branches 01 Day 1 Shell and history Day 2 Collaborate and lock You are here Day 3 Test, automate, report Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -482,8 +500,8 @@
       "id": "branch-is-a-pointer",
       "n": 5,
       "session": 1,
-      "title": "A branch is a movable name for one commit, not a copy of the files",
-      "text": "What a branch is A branch is a movable name for one commit, not a copy of the files 104c65d Revert \"Simplify the renewal rate\" → 4bcb551 Add the overdue rate → d2f3c42 Show n/a when no returns main Still points at 104c65d. feature/overdue-rate Moves forward with each commit you make on it. HEAD The branch you are on: where the next commit goes.",
+      "title": "A Git branch is a movable name for one commit, not a copy of the files",
+      "text": "Parallel lines of work A Git branch is a movable name for one commit, not a copy of the files 104c65d Revert \"Simplify the renewal rate\" → 4bcb551 Add the overdue rate → d2f3c42 Show n/a when no returns main Still points at 104c65d. feature/overdue-rate Moves forward with each commit you make on it. HEAD The branch you are on: where the next commit goes.",
       "href": "../slides/day2.html#branch-is-a-pointer"
     },
     {
@@ -501,7 +519,7 @@
       "n": 7,
       "session": 1,
       "title": "A remote is another copy of the repository; push and fetch move commits between them",
-      "text": "Sharing commits A remote is another copy of the repository; push and fetch move commits between them Command Moves git clone <address> a whole copy, with origin pointing back to it git push -u origin feature/overdue-rate your branch's new commits to the remote git fetch origin the remote's new commits, without touching your files git pull fetch, then merge into your branch Push rejected? The remote has commits you lack. git pull, run the checks, then push again.",
+      "text": "Sharing commits A remote is another copy of the repository; push and fetch move commits between them Command Moves git clone <address> a whole copy (a clone), with origin pointing back to it git push -u origin feature/overdue-rate your branch's new commits to the remote git fetch origin the remote's new commits, without touching your files git pull fetch, then merge: combine their commits with yours on your branch The shared remote usually lives on a Git host: a server that keeps repositories, accounts and reviews. Push rejected? The remote has commits you lack. git pull, run the checks, then push again.",
       "href": "../slides/day2.html#remotes-push-pull"
     },
     {
@@ -509,8 +527,8 @@
       "id": "ssh-remote-address",
       "n": 8,
       "session": 1,
-      "title": "A remote address over SSH uses your key; over HTTPS, a token",
-      "text": "How your laptop proves who you are A remote address over SSH uses your key; over HTTPS, a token git remote -v git remote set-url origin git@git.library.example:loans/loans-report.git ssh -T git@git.library.example SSH The public key you added on Day 1. Nothing to type on each push. HTTPS A host token, kept by Git's credential helper, never in the project.",
+      "title": "A remote address over SSH (Secure Shell) uses your key; over HTTPS, a token",
+      "text": "How your laptop proves who you are A remote address over SSH (Secure Shell) uses your key; over HTTPS, a token git remote -v git remote set-url origin git@git.library.example:loans/loans-report.git ssh -T git@git.library.example SSH The public half of Day 1's key pair. Nothing to type on each push. HTTPS A token, a password the host issues for tools, kept by Git's credential helper, never in the project.",
       "href": "../slides/day2.html#ssh-remote-address"
     },
     {
@@ -519,7 +537,7 @@
       "n": 9,
       "session": 1,
       "title": "A pull request asks to merge a branch, and keeps the conversation about it",
-      "text": "What a pull request records A pull request asks to merge a branch, and keeps the conversation about it The branch Its commits; new pushes update the request. The description What, why, how to check it. The review Comments on lines, answers, approval. The checks The pipeline's result (Day 3). Not a Git object. The host keeps the pull request; Git keeps the branch and, after the merge, a merge commit that names it.",
+      "text": "Asking for a review A pull request asks to merge a branch, and keeps the conversation about it The branch Its commits; new pushes update the request. The description What, why, how to check it. The review Comments on lines, answers, approval. The checks Tests a machine runs on it (Day 3). Not part of Git. The host keeps the pull request; Git keeps the branch and, after the merge, a merge commit that names it.",
       "href": "../slides/day2.html#pull-request-is-a-request"
     },
     {
@@ -545,8 +563,8 @@
       "id": "overdue-rate-measured",
       "n": 12,
       "session": 1,
-      "title": "BR05's overdue rate shows why comment 1 mattered",
-      "text": "October 2026, from the lab run BR05's overdue rate shows why comment 1 mattered BR01 19.5% BR03 23.2% BR04 25.6% BR05 52.1% BR06 17.0% BR05 was closed in September: no returns, so comment 1's division by zero.",
+      "title": "Overdue rate per branch, October 2026",
+      "text": "One branch stands out Overdue rate per branch, October 2026 BR01 19.5% BR03 23.2% BR04 25.6% BR05 52.1% BR06 17.0% BR05 was closed in September: no returns, so comment 1's division by zero. This is why comment 1 mattered.",
       "href": "../slides/day2.html#overdue-rate-measured"
     },
     {
@@ -573,7 +591,7 @@
       "n": 15,
       "session": 2,
       "title": "Merge conflicts",
-      "text": "Session 2 Merge conflicts Explain how a three-way merge uses the common ancestor Read conflict markers and resolve them by hand Verify after a merge that both changes still work 02",
+      "text": "Session 2 Merge conflicts Explain how a three-way merge uses the common ancestor Read conflict markers and resolve them by hand Verify after a merge that both changes still work 02 Day 1 Shell and history Day 2 Collaborate and lock You are here Day 3 Test, automate, report Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -582,7 +600,7 @@
       "n": 16,
       "session": 2,
       "title": "Two colleagues each added a column, in the same lines, from the same commit",
-      "text": "The situation of Lab 2.2 Two colleagues each added a column, in the same lines, from the same commit * 1370437 (origin/feature/returns-column) Add the returns column | * 49d0c25 (origin/feature/members-column) Add the members column |/ * 439810c (main) Merge pull request 1: the overdue rate Membership officer \"Members\": members who borrowed that month. Circulation officer \"Returns\": items that came back.",
+      "text": "Two changes, one file Two colleagues each added a column, in the same lines, from the same commit * 1370437 (origin/feature/returns-column) Add the returns column | * 49d0c25 (origin/feature/members-column) Add the members column |/ * 439810c (main) Merge pull request 1: the overdue rate Membership officer \"Members\": members who borrowed that month. Circulation officer \"Returns\": items that came back.",
       "href": "../slides/day2.html#two-colleagues-same-lines"
     },
     {
@@ -590,8 +608,8 @@
       "id": "three-way-merge",
       "n": 17,
       "session": 2,
-      "title": "A merge compares both sides with their common ancestor",
-      "text": "How Git merges A merge compares both sides with their common ancestor Base 439810c, where both started → Ours main, now with the Members column → Theirs the returns branch A line changed on Git does one side only takes that side both sides, the same way takes it once both sides, differently stops: a conflict for a person to decide",
+      "title": "A merge compares both sides with their common ancestor: the commit both started from",
+      "text": "How Git merges A merge compares both sides with their common ancestor: the commit both started from Base 439810c, where both started → Ours main, now with the Members column → Theirs the returns branch A line changed on Git does one side only takes that side both sides, the same way takes it once both sides, differently stops: a conflict for a person to decide",
       "href": "../slides/day2.html#three-way-merge"
     },
     {
@@ -609,7 +627,7 @@
       "n": 19,
       "session": 2,
       "title": "Conflict markers show both versions of the lines; neither is wrong",
-      "text": "The real conflict in loans/report.py Conflict markers show both versions of the lines; neither is wrong <<<<<<< HEAD HEADER = [\"Branch\", \"Loans\", \"Renewal rate\", \"Loans per member\", \"Overdue rate\", \"Members\"] ======= HEADER = [\"Branch\", \"Loans\", \"Renewal rate\", \"Loans per member\", \"Overdue rate\", \"Returns\"] >>>>>>> origin/feature/returns-column Above ======= HEAD: main, with the Members column. Below ======= The branch you are merging: the returns branch. The answer One line with both: \"Members\", \"Returns\".",
+      "text": "Reading a conflict Conflict markers show both versions of the lines; neither is wrong <<<<<<< HEAD HEADER = [\"Branch\", \"Loans\", \"Renewal rate\", \"Loans per member\", \"Overdue rate\", \"Members\"] ======= HEADER = [\"Branch\", \"Loans\", \"Renewal rate\", \"Loans per member\", \"Overdue rate\", \"Returns\"] >>>>>>> origin/feature/returns-column Above ======= HEAD: main, with the Members column. Below ======= The branch you are merging: the returns branch. The answer One line with both: \"Members\", \"Returns\".",
       "href": "../slides/day2.html#conflict-markers"
     },
     {
@@ -645,7 +663,7 @@
       "n": 23,
       "session": 2,
       "title": "Small, short-lived branches meet fewer conflicts",
-      "text": "Prevention Small, short-lived branches meet fewer conflicts Merge often: a branch that lives a day meets a day of others' changes One change per pull request: a column, not a column and a refactoring Pull before you start: git switch main, git pull, then branch Talk: two people editing HEADER the same morning is a conversation, not a merge",
+      "text": "Prevention Small, short-lived branches meet fewer conflicts Merge often: a branch that lives a day meets a day of others' changes One change per pull request: a column, not a column and a tidy-up Pull before you start: git switch main, git pull, then branch Talk: two people editing HEADER the same morning is a conversation, not a merge",
       "href": "../slides/day2.html#fewer-conflicts"
     },
     {
@@ -672,7 +690,7 @@
       "n": 26,
       "session": 3,
       "title": "Environments and lock files",
-      "text": "Session 3 Environments and lock files Explain the difference between a declared range and a locked version Declare dependencies, pin the interpreter and lock them with one tool Rebuild an environment from nothing and compare the output 03",
+      "text": "Session 3 Environments and lock files Explain the difference between a declared range and a locked version Declare dependencies, pin the interpreter and lock them with one tool Rebuild an environment from nothing and compare the output 03 Day 1 Shell and history Day 2 Collaborate and lock You are here Day 3 Test, automate, report Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -680,8 +698,8 @@
       "id": "what-decides-a-run",
       "n": 27,
       "session": 3,
-      "title": "The same code gives another result when the interpreter or a package differs",
-      "text": "Why \"it works on my machine\" The same code gives another result when the interpreter or a package differs The interpreter Python 3.11 or 3.14: syntax and the standard library change. The packages Which, and which version: requirements.txt says only tabulate. Their dependencies pytest alone brings five more packages. The aim of today's lab. A clean machine installs exactly what yours has, and the report matches byte for byte.",
+      "title": "Why does the same code give another result on another machine?",
+      "text": "Why \"it works on my machine\" Why does the same code give another result on another machine? The interpreter The program that runs Python, 3.11 or 3.14: syntax and the standard library change. The packages Which, and which version: requirements.txt says only tabulate. Their dependencies Packages a package needs: pytest alone brings five more. Recap. A package is published Python code you install by name, then import. The aim of today's lab. A clean machine installs exactly what yours has, and the report matches byte for byte.",
       "href": "../slides/day2.html#what-decides-a-run"
     },
     {
@@ -690,7 +708,7 @@
       "n": 28,
       "session": 3,
       "title": "A virtual environment is a folder with its own Python and packages",
-      "text": "One environment per project A virtual environment is a folder with its own Python and packages python -m venv .venv # the standard library way uv venv # the same, with uv uv sync # create it and install the project's packages uv run python -m loans.report # run inside it, no activation Per project Two projects can need two versions of one package. Never committed .venv/ is rebuilt from the lock, and holds paths of this machine.",
+      "text": "One environment per project A virtual environment is a folder with its own Python and packages python -m venv .venv # the standard library way uv venv # the same, with uv uv sync # create it and install the project's packages uv run python -m loans.report # run inside it, no activation Per project Two projects can need two versions of one package. Never committed .venv/ is rebuilt on each machine, and holds paths of this machine.",
       "href": "../slides/day2.html#virtual-environments"
     },
     {
@@ -699,7 +717,7 @@
       "n": 29,
       "session": 3,
       "title": "pyproject.toml says what you accept; uv.lock says exactly what you got",
-      "text": "Two files, two jobs pyproject.toml says what you accept; uv.lock says exactly what you got [project] name = \"loans-report\" requires-python = \">=3.12\" dependencies = [\"tabulate>=0.10.0\"] [dependency-groups] dev = [\"pytest>=9.2.0\"] [[package]] name = \"tabulate\" version = \"0.10.0\" source = { registry = \"https://pypi.org/simple\" } sdist = { url = \"...\", hash = \"sha256:...\" } Both are committed. The lock is written by the tool, never by hand.",
+      "text": "Two files, two jobs pyproject.toml says what you accept; uv.lock says exactly what you got [project] name = \"loans-report\" requires-python = \">=3.12\" dependencies = [\"tabulate>=0.10.0\"] [dependency-groups] dev = [\"pytest>=9.2.0\"] [[package]] name = \"tabulate\" version = \"0.10.0\" source = { registry = \"https://pypi.org/simple\" } sdist = { url = \"...\", hash = \"sha256:...\" } This lock file fixes, or pins, every package to one version. Both files are committed; the tool writes the lock, never you.",
       "href": "../slides/day2.html#declared-and-locked"
     },
     {
@@ -717,7 +735,7 @@
       "n": 31,
       "session": 3,
       "title": "Five commands cover the life of a locked project",
-      "text": "The commands of the lab Five commands cover the life of a locked project Command Does uv add tabulate declares it in pyproject.toml, updates the lock, installs uv lock resolves pyproject.toml into uv.lock uv sync --locked installs exactly the lock; fails if the lock is out of date uv sync --frozen installs the lock without checking it against pyproject.toml uv run <command> runs inside the project's environment, syncing first",
+      "text": "Locking, day to day Five commands cover the life of a locked project Command Does uv add tabulate declares it in pyproject.toml, updates the lock, installs uv lock resolves pyproject.toml into uv.lock uv sync --locked installs exactly the lock; fails if the lock is out of date uv sync --frozen installs the lock without checking it against pyproject.toml uv run <command> runs inside the project's environment, syncing first",
       "href": "../slides/day2.html#uv-commands"
     },
     {
@@ -726,7 +744,7 @@
       "n": 32,
       "session": 3,
       "title": "Every lock-file manager does the same three things",
-      "text": "The tool slot, not the tool Every lock-file manager does the same three things Job uv Poetry pip-tools Declare pyproject.toml pyproject.toml requirements.in Lock uv lock → uv.lock poetry lock → poetry.lock pip-compile → requirements.txt Install exactly uv sync --locked poetry install pip-sync pylock.toml (PEP 751) is a standard lock format; uv export --format pylock.toml writes one.",
+      "text": "The tool slot, not the tool Every lock-file manager does the same three things Job uv Poetry pip-tools Declare pyproject.toml pyproject.toml requirements.in Lock uv lock → uv.lock poetry lock → poetry.lock pip-compile → requirements.txt Install exactly uv sync --locked poetry install pip-sync pylock.toml is a standard lock format; uv export --format pylock.toml writes one.",
       "href": "../slides/day2.html#lock-tools-compared"
     },
     {
@@ -771,7 +789,7 @@
       "n": 37,
       "session": 4,
       "title": "Secrets and large files",
-      "text": "Session 4 Secrets and large files Find a secret and a data dump anywhere in a repository's history Rotate a leaked key before rewriting history Add a hook that blocks the same mistake next time 04",
+      "text": "Session 4 Secrets and large files Find a secret and a data dump anywhere in a repository's history Rotate a leaked key before rewriting history Add a hook that blocks the same mistake next time 04 Day 1 Shell and history Day 2 Collaborate and lock You are here Day 3 Test, automate, report Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -780,7 +798,7 @@
       "n": 38,
       "session": 4,
       "title": "Four kinds of thing leak into a project, often without anyone noticing",
-      "text": "The six seeded problems of Lab 2.4, by kind Four kinds of thing leak into a project, often without anyone noticing Secrets A catalogue key in a settings file; a mailer password in .env. Personal data A borrower export; borrower records in a run log. Large outputs A 2.1 MB file of every month's output. Machine paths cd D:/LibraryShare/... in a script.",
+      "text": "Leaks Four kinds of thing leak into a project, often without anyone noticing Secrets Anything that grants access: a catalogue key in a settings file; a mailer password in .env. Personal data A borrower export; borrower records in a run log. Large outputs A 2.1 MB file of every month's output. Machine paths cd D:/LibraryShare/... in a script.",
       "href": "../slides/day2.html#where-leaks-hide"
     },
     {
@@ -788,8 +806,8 @@
       "id": "history-keeps-everything",
       "n": 39,
       "session": 4,
-      "title": "A file deleted in a later commit is still in every earlier one",
-      "text": "Why deleting is not enough A file deleted in a later commit is still in every earlier one 9379e65 Add the course secret scanner ae575c5 Delete the borrower export 7f2866d Remove the settings file from the repository ... e62134f Add the borrower export for the overdue letters 3be6f00 First version of the loans report git show 3be6f00:config/settings.ini | grep api_key # the key, still there",
+      "title": "Once a file is deleted, is it gone from the repository?",
+      "text": "Deleted files Once a file is deleted, is it gone from the repository? 9379e65 Add the course secret scanner ae575c5 Delete the borrower export 7f2866d Remove the settings file from the repository ... e62134f Add the borrower export for the overdue letters 3be6f00 First version of the loans report git show 3be6f00:config/settings.ini | grep api_key # the key, still there No: deleted in a later commit, it is still in every earlier one.",
       "href": "../slides/day2.html#history-keeps-everything"
     },
     {
@@ -797,8 +815,8 @@
       "id": "rotate-then-clean",
       "n": 40,
       "session": 4,
-      "title": "Rotate the secret first, then clean history, then block a repeat",
-      "text": "The order of the fix Rotate the secret first, then clean history, then block a repeat 1 · Rotate revoke the key; issue a new one into a secret store → 2 · Clean remove the files from every commit → 3 · Verify search all history again → 4 · Block a hook and the host's scanning Why rotate first. A rewrite cannot reach existing copies; a revoked key is useless in all of them.",
+      "title": "First make the leaked secret useless, then clean history, then block a repeat",
+      "text": "The order of the fix First make the leaked secret useless, then clean history, then block a repeat 1 · Rotate revoke the key; issue a new one into a secret store → 2 · Clean remove the files from every commit → 3 · Verify search all history again → 4 · Block a check before each commit, and the host's scanning Why rotate first. A rewrite cannot reach existing copies; a revoked key is useless in all of them.",
       "href": "../slides/day2.html#rotate-then-clean"
     },
     {
@@ -869,8 +887,8 @@
       "id": "next",
       "n": 48,
       "session": 4,
-      "title": "Tomorrow the report gets tests, a pipeline and a README of results",
-      "text": "Before Day 3 Tomorrow the report gets tests, a pipeline and a README of results Choose your capstone: your own small project with synthetic or open data, or the loans report plus one metric If it is your own: create its repository tonight, with an ignore file and a lock Read labs/capstone/README.md: the rubric and how the defence runs",
+      "title": "Tomorrow the report gets tests, checks on every push and a README of results",
+      "text": "Before Day 3 Tomorrow the report gets tests, checks on every push and a README of results Choose your capstone: your own small project with synthetic or open data, or the loans report plus one metric If it is your own: create its repository tonight, with an ignore file and a lock Read labs/capstone/README.md: the rubric and how the defence runs",
       "href": "../slides/day2.html#next"
     },
     {
@@ -906,7 +924,7 @@
       "n": 4,
       "session": 1,
       "title": "Tests for calculations",
-      "text": "Session 1 Tests for calculations Write unit tests that state an expected value Build small synthetic test data by hand Turn an edge case into a failing test before fixing it 01",
+      "text": "Session 1 Tests for calculations Write unit tests that state an expected value Build small synthetic test data by hand Turn an edge case into a failing test before fixing it 01 Day 1 Shell and history Day 2 Collaborate and lock Day 3 Test, automate, report You are here Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -914,8 +932,8 @@
       "id": "why-tests",
       "n": 5,
       "session": 1,
-      "title": "A test states one expected value, so a machine notices when it changes",
-      "text": "What Day 1's bug would have needed A test states one expected value, so a machine notices when it changes def test_renewal_rate_is_renewals_per_loan(): events = [ev(\"LOAN\", item=f\"IT-{i}\") for i in range(4)] + [ev(\"RENEW\")] assert metrics.renewal_rate(events, \"BR01\") == 0.25 On commit ce47da9 Renewals over all events: 1 of 5, so 0.2. The test fails. After the revert 1 renewal over 4 loans: 0.25. The test passes.",
+      "title": "A unit test checks one function on one small case, so a machine notices when its answer changes",
+      "text": "Catching a wrong rate A unit test checks one function on one small case, so a machine notices when its answer changes def test_renewal_rate_is_renewals_per_loan(): events = [ev(\"LOAN\", item=f\"IT-{i}\") for i in range(4)] + [ev(\"RENEW\")] assert metrics.renewal_rate(events, \"BR01\") == 0.25 On commit ce47da9 Renewals over all events: 1 of 5, so 0.2. The test fails. After the revert 1 renewal over 4 loans: 0.25. The test passes.",
       "href": "../slides/day3.html#why-tests"
     },
     {
@@ -932,8 +950,8 @@
       "id": "edge-cases",
       "n": 7,
       "session": 1,
-      "title": "Test the edges: empty, one, the boundary, and the impossible",
-      "text": "Where calculations break Test the edges: empty, one, the boundary, and the impossible Edge In the loans report Expected Empty BR05 in September: no events at all no rate: None, shown as n/a The boundary a return on the due day on time, not overdue One one loan, one member 1.00 loans per member Impossible a renewal with no loan that month a rate above 100%: decide and test it",
+      "title": "Test the edge cases, the inputs at the limits: empty, one, the boundary, the impossible",
+      "text": "Where calculations break Test the edge cases, the inputs at the limits: empty, one, the boundary, the impossible Edge In the loans report Expected Empty BR05 in September: no events at all no rate: None, shown as n/a The boundary a return on the due day on time, not overdue One one loan, one member 1.00 loans per member Impossible a renewal with no loan that month a rate above 100%: decide and test it",
       "href": "../slides/day3.html#edge-cases"
     },
     {
@@ -942,7 +960,7 @@
       "n": 8,
       "session": 1,
       "title": "A branch with no loans stops the whole report",
-      "text": "The September report, before Lab 3.1 A branch with no loans stops the whole report $ bash scripts/run_report.sh 2026-09 File \"loans/metrics.py\", in renewal_rate return renewals / lent ZeroDivisionError: division by zero 1 · A failing test renewal_rate([], \"BR05\") is None → 2 · The fix return None when nothing was lent → 3 · Green September runs; BR05 shows n/a",
+      "text": "An empty month A branch with no loans stops the whole report $ bash scripts/run_report.sh 2026-09 File \"loans/metrics.py\", in renewal_rate return renewals / lent ZeroDivisionError: division by zero 1 · A failing test renewal_rate([], \"BR05\") is None → 2 · The fix return None when nothing was lent → 3 · Green September runs; BR05 shows n/a",
       "href": "../slides/day3.html#empty-month-crash"
     },
     {
@@ -987,7 +1005,7 @@
       "n": 13,
       "session": 2,
       "title": "Continuous integration",
-      "text": "Session 2 Continuous integration Read a workflow file: trigger, runner, steps Write a pipeline that installs from the lock file and runs the tests Read a failing run and find the failing test 02",
+      "text": "Session 2 Continuous integration Read a workflow file: trigger, runner, steps Write a pipeline that installs from the lock file and runs the tests Read a failing run and find the failing test 02 Day 1 Shell and history Day 2 Collaborate and lock Day 3 Test, automate, report You are here Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -996,7 +1014,7 @@
       "n": 14,
       "session": 2,
       "title": "On every push, a clean machine installs the project and runs the tests",
-      "text": "What continuous integration is On every push, a clean machine installs the project and runs the tests Push or a pull request → Runner a fresh machine, a fresh clone → Steps install from the lock; run the tests → Verdict green or red, on the commit and the request Why a clean machine. It has only what is committed, so \"works on my laptop\" stops being a defence.",
+      "text": "Checks a machine runs On every push, a clean machine installs the project and runs the tests Push or a pull request → Runner a fresh machine, a fresh clone → Steps install from the lock; run the tests → Verdict green or red, on the commit and the request This is continuous integration (CI); its chain of steps is called a pipeline too. Why a clean machine. It has only what is committed, so \"works on my laptop\" stops being a defence.",
       "href": "../slides/day3.html#what-ci-does"
     },
     {
@@ -1004,8 +1022,8 @@
       "id": "workflow-file",
       "n": 15,
       "session": 2,
-      "title": "A workflow names the trigger, the machine and the steps",
-      "text": "The pipeline of Lab 3.2 A workflow names the trigger, the machine and the steps name: tests on: push: pull_request: jobs: test: runs-on: ubuntu-latest steps: - uses: actions/checkout@v7 - uses: astral-sh/setup-uv@v10 - name: Install exactly what the lock file says run: uv sync --locked - name: Run the tests run: uv run pytest",
+      "title": "A workflow, the pipeline's recipe in a file, names the trigger, the machine and the steps",
+      "text": "The pipeline, written down A workflow, the pipeline's recipe in a file, names the trigger, the machine and the steps name: tests on: push: pull_request: jobs: test: runs-on: ubuntu-latest steps: - uses: actions/checkout@v7 - uses: astral-sh/setup-uv@v10 - name: Install exactly what the lock file says run: uv sync --locked - name: Run the tests run: uv run pytest",
       "href": "../slides/day3.html#workflow-file"
     },
     {
@@ -1032,7 +1050,7 @@
       "n": 18,
       "session": 2,
       "title": "A red run names the step, the test and the line",
-      "text": "The membership officer's branch, seeded/overdue-boundary A red run names the step, the test and the line - return sum(1 for e in returns if e.day > e.due) / len(returns) + return sum(1 for e in returns if e.day >= e.due) / len(returns) [4] run: uv run pytest FAILED tests/test_metrics.py::test_return_on_the_due_day_is_on_time FAIL: step 4 exited with 1 Read before you rerun. A red run is information. Rerunning until green hides a flaky test or a real bug.",
+      "text": "Reading a red run A red run names the step, the test and the line - return sum(1 for e in returns if e.day > e.due) / len(returns) + return sum(1 for e in returns if e.day >= e.due) / len(returns) [4] run: uv run pytest FAILED tests/test_metrics.py::test_return_on_the_due_day_is_on_time FAIL: step 4 exited with 1 Read before you rerun. A red run is information. Rerunning until green hides a real bug or a flaky test, one that passes or fails by chance.",
       "href": "../slides/day3.html#red-run"
     },
     {
@@ -1040,8 +1058,8 @@
       "id": "pipeline-on-the-branch",
       "n": 19,
       "session": 2,
-      "title": "The workflow file is code: a branch older than it has no pipeline",
-      "text": "A surprise of the lab, explained The workflow file is code: a branch older than it has no pipeline The branch starts before tests.yml exists → Local run \"no workflow file\" → git merge main the pipeline arrives → Run again red, for the right reason Hosts do the same. A push runs the workflow file found in the pushed commit, so a branch older than the pipeline gets no run until main is merged into it.",
+      "title": "Why does an older branch get no pipeline run?",
+      "text": "An older branch Why does an older branch get no pipeline run? The branch starts before tests.yml exists → Local run \"no workflow file\" → git merge main the pipeline arrives → Run again red, for the right reason The workflow file is code. A push runs the workflow found in the pushed commit, so a branch older than the file gets no run until main is merged into it. Hosts behave the same.",
       "href": "../slides/day3.html#pipeline-on-the-branch"
     },
     {
@@ -1068,7 +1086,7 @@
       "n": 22,
       "session": 3,
       "title": "A README that reports results",
-      "text": "Session 3 A README that reports results Write rebuild steps that start from a clean clone Report a result together with the command that produced it Record a release in a change log and a tag 03",
+      "text": "Session 3 A README that reports results Write rebuild steps that start from a clean clone Report a result together with the command that produced it Record a release in a change log and a tag 03 Day 1 Shell and history Day 2 Collaborate and lock Day 3 Test, automate, report You are here Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1077,7 +1095,7 @@
       "n": 23,
       "session": 3,
       "title": "A README is for the stranger who has to rebuild your numbers",
-      "text": "What the README is for A README is for the stranger who has to rebuild your numbers What it is Two sentences: what the project computes and for whom. How to rebuild it From a clean clone, every command in order, with what each prints. What it found The results, each with the command that produced it. The analyst's README today: \"Monthly loans per branch. Go to scripts and run run_report.sh with the month.\"",
+      "text": "What the README is for A README is for the stranger who has to rebuild your numbers The analyst's README today: \"Monthly loans per branch. Go to scripts and run run_report.sh with the month.\" What it is Two sentences: what the project computes and for whom. How to rebuild it From a clean clone, every command in order, with what each prints. What it found The results, each with the command that produced it.",
       "href": "../slides/day3.html#readme-reader"
     },
     {
@@ -1086,7 +1104,7 @@
       "n": 24,
       "session": 3,
       "title": "Start from nothing, and write every command you actually ran",
-      "text": "The rebuild section of Lab 3.3 Start from nothing, and write every command you actually ran ## Rebuild it on a clean machine You need Git and uv; uv installs Python 3.12 by itself. git clone <the repository's address> loans-report cd loans-report uv sync --locked uv run pytest uv run python -m loans.report --month 2026-10 --format markdown",
+      "text": "Rebuilding from nothing Start from nothing, and write every command you actually ran ## Rebuild it on a clean machine You need Git and uv; uv installs Python 3.12 by itself. git clone <the repository's address> loans-report cd loans-report uv sync --locked uv run pytest uv run python -m loans.report --month 2026-10 --format markdown",
       "href": "../slides/day3.html#rebuild-steps"
     },
     {
@@ -1095,7 +1113,7 @@
       "n": 25,
       "session": 3,
       "title": "A result is reported together with the command that produced it",
-      "text": "October 2026, from the README of Lab 3.3 A result is reported together with the command that produced it <!-- results: uv run python -m loans.report --month 2026-10 --format markdown --> | Branch | Loans | Renewal rate | Loans per member | Overdue rate | Members | Returns | |----------|---------|----------------|--------------------|----------------|-----------|-----------| | BR01 | 156 | 21.2% | 1.97 | 19.5% | 79 | 159 | | BR05 | 65 | 7.7% | 1.55 | 52.1% | 42 | 73 | Two of the six rows shown. A number without its command cannot be checked; with it, anyone can rerun it and a script can compare.",
+      "text": "Results that can be checked A result is reported together with the command that produced it <!-- results: uv run python -m loans.report --month 2026-10 --format markdown --> | Branch | Loans | Renewal rate | Loans per member | Overdue rate | Members | Returns | |----------|---------|----------------|--------------------|----------------|-----------|-----------| | BR01 | 156 | 21.2% | 1.97 | 19.5% | 79 | 159 | | BR05 | 65 | 7.7% | 1.55 | 52.1% | 42 | 73 | Two of the six rows shown. A number without its command cannot be checked; with it, anyone can rerun it and a script can compare.",
       "href": "../slides/day3.html#results-with-command"
     },
     {
@@ -1113,7 +1131,7 @@
       "n": 27,
       "session": 3,
       "title": "A change log tells the report's readers what changed in each version",
-      "text": "What changed, for people A change log tells the report's readers what changed in each version ## [1.0.0] ### Added - Overdue rate, members and returns columns. - Tests for every rate, run on every push. ### Fixed - A month with no loans at a branch no longer stops the report (BR05, September 2026). The commit log is for developers; the change log is for the head of branch services Grouped by Added, Fixed, Removed (Keep a Changelog) Versions as MAJOR.MINOR.PATCH (Semantic Versioning): a changed column is a major change for whoever reads the CSV",
+      "text": "What changed, for people A change log tells the report's readers what changed in each version ## [1.0.0] ### Added - Overdue rate, members and returns columns. - Tests for every rate, run on every push. ### Fixed - A month with no loans at a branch no longer stops the report (BR05, September 2026). The commit log is for developers; the change log is for the head of branch services Grouped by Added, Fixed, Removed (Keep a Changelog) Versions as MAJOR.MINOR.PATCH: semantic versioning A renamed column is a major change for whoever reads the CSV",
       "href": "../slides/day3.html#changelog"
     },
     {
@@ -1149,7 +1167,7 @@
       "n": 31,
       "session": 4,
       "title": "Reproduction from a README",
-      "text": "Session 4 Reproduction from a README Rebuild a project from its README alone Write an issue with the step, the command, the output and the expected result Plan the capstone repository against the rubric 04",
+      "text": "Session 4 Reproduction from a README Rebuild a project from its README alone Write an issue with the step, the command, the output and the expected result Plan the capstone repository against the rubric 04 Day 1 Shell and history Day 2 Collaborate and lock Day 3 Test, automate, report You are here Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1158,7 +1176,7 @@
       "n": 32,
       "session": 4,
       "title": "A README is proven only when someone else rebuilds from it alone",
-      "text": "The last test of a project A README is proven only when someone else rebuilds from it alone A clean workspace An empty folder, a clone, nothing from your own setup. Literal steps Type what is written, not what you know was meant. An issue per failure The author fixes the README, not you, silently.",
+      "text": "The last test of a project A README is proven only when someone else rebuilds from it alone A clean workspace An empty folder, a clone, nothing from your own setup. Literal steps Type what is written, not what you know was meant. An issue per failure A short written report to the author, who fixes the README; not you, silently.",
       "href": "../slides/day3.html#reproduction-is-the-test"
     },
     {
@@ -1167,7 +1185,7 @@
       "n": 33,
       "session": 4,
       "title": "An expert's quiet workaround hides the defect from the author",
-      "text": "Why literally An expert's quiet workaround hides the defect from the author uv run python visits/report.py --month 2026-10 from visits.counts import totals ModuleNotFoundError: No module named 'visits' You may know that python -m visits.report works. Use it to go on, and still file the issue: the next reader may not know.",
+      "text": "Why literally An expert's quiet workaround hides the defect from the author uv run python visits/report.py --month 2026-10 from visits.counts import totals ModuleNotFoundError: No module named 'visits' Recap. A module is one Python file; python -m runs one by its dotted name from the project folder, so the project's own modules import. You may know that python -m visits.report works. Use it to go on, and still file the issue: the next reader may not know.",
       "href": "../slides/day3.html#follow-literally"
     },
     {
@@ -1185,7 +1203,7 @@
       "n": 35,
       "session": 4,
       "title": "Three of five README steps failed on a clean workspace",
-      "text": "The visits report, from the course's run of Lab 3.4 Three of five README steps failed on a clean workspace Step Result Cause 2 · uv sync --locked failed pyproject.toml gained a package; the lock was not updated 3 · uv run pytest passed (and, without --frozen, silently rewrote uv.lock) 4 · python visits/report.py failed run by path: the package is not importable 5 · compare the table failed BR03: 4,611 printed, 5,023 in the README",
+      "text": "What a clean workspace finds Three of five README steps failed on a clean workspace Step Result Cause 2 · uv sync --locked failed pyproject.toml gained a package; the lock was not updated 3 · uv run pytest passed (and, without --frozen, silently rewrote uv.lock) 4 · python visits/report.py failed run by path: the project's modules are not importable 5 · compare the table failed BR03: 4,611 printed, 5,023 in the README",
       "href": "../slides/day3.html#three-failed-steps"
     },
     {
@@ -1284,7 +1302,7 @@
       "n": 5,
       "session": 0,
       "title": "Rebuild a classmate's repository from its README alone",
-      "text": "Morning · as in Lab 3.4 Rebuild a classmate's repository from its README alone 1 · Clone into an empty folder → 2 · Follow each step literally, and log it → 3 · File one issue per failed step → 4 · Reproduce again after one round of fixes Record the result in a closing issue: the commit you reproduced, each step, passed or failed.",
+      "text": "Morning Rebuild a classmate's repository from its README alone 1 · Clone into an empty folder → 2 · Follow each step literally, and log it → 3 · File one issue per failed step → 4 · Reproduce again after one round of fixes Record the result in a closing issue: the commit you reproduced, each step, passed or failed.",
       "href": "../slides/capstone.html#peer-reproduction"
     },
     {

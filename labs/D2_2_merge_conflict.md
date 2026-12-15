@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.2.0"
+version: "2027.3.0"
 lab: "2.2"
 language: "en"
 view: "trainee"
@@ -20,7 +20,7 @@ The membership officer added a "Members" column and the circulation officer a "R
 
 ## What you need
 
-- The workspace; this lab starts from the tag `start/2.2`, with a hub that holds `main`, `feature/members-column` and `feature/returns-column`
+- The workspace; this lab starts from the saved state `start/2.2`, with a hub that holds `main`, `feature/members-column` and `feature/returns-column`
 - A team of three, each on their own laptop with their own copy of the lab, or one person playing all three roles
 - AI policy: **off** for the first attempt. The conflict is the skill the defence asks for
 

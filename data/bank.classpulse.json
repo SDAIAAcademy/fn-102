@@ -63,9 +63,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000,
-      "slide": 16
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000,
+      "slide": 18
     },
     {
       "id": "checkpoint-2-q1",
@@ -99,9 +99,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000,
-      "slide": 26
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000,
+      "slide": 28
     },
     {
       "id": "checkpoint-3-q1",
@@ -129,20 +129,20 @@
       "misconceptions": [
         "Believes .gitignore deletes files: it only tells git status what to leave out",
         "Believes ignoring rewrites the past: yesterday's commit still holds the file",
-        "Believes ignoring untracks: a tracked file stays tracked until it is removed from the index",
+        "Believes ignoring untracks: a tracked file stays tracked until it is removed from the staging area",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000,
-      "slide": 36
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000,
+      "slide": 38
     },
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "Two colleagues have pulled main, which holds the bad commit ce47da9 and a later commit on top. How should the analyst undo the bad commit?",
+      "prompt": "Two colleagues have pulled the shared history, main, which holds the bad commit ce47da9 and a later commit on top. How should the analyst undo the bad commit?",
       "options": [
         "git reset --hard to the commit before it, then push",
         "git commit --amend",
@@ -171,9 +171,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000,
-      "slide": 45
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000,
+      "slide": 47
     },
     {
       "id": "review-day1-q1",
@@ -202,13 +202,13 @@
         "Reaches for the shared-history tool: there is no commit to revert yet",
         "",
         "Throws the edit away: restore without --staged resets the file in the working tree",
-        "Moves the branch and discards work: a hard reset loses the edit"
+        "Moves history back and discards work: a hard reset loses the edit"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000,
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000,
       "slide": 3
     },
     {
@@ -243,8 +243,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000,
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000,
       "slide": 13
     },
     {
@@ -279,8 +279,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000,
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000,
       "slide": 24
     },
     {
@@ -315,8 +315,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000,
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000,
       "slide": 35
     },
     {
@@ -351,8 +351,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000,
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000,
       "slide": 45
     },
     {
@@ -377,7 +377,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "--locked checks that the lock still matches the declared dependencies and refuses to go on when it does not. Today's pipeline uses exactly that.",
+      "explanation": "--locked checks that the lock still matches the declared dependencies and refuses to go on when it does not. Today's checks on every push use exactly that.",
       "misconceptions": [
         "Believes --locked updates the lock: it refuses to",
         "Believes the lock wins silently: that is --frozen, without the check",
@@ -387,8 +387,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000,
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000,
       "slide": 3
     },
     {
@@ -423,8 +423,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000,
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000,
       "slide": 11
     },
     {
@@ -459,8 +459,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000,
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000,
       "slide": 20
     },
     {
@@ -495,8 +495,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000,
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000,
       "slide": 29
     },
     {
@@ -531,8 +531,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000,
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000,
       "slide": 36
     },
     {
@@ -567,8 +567,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d1-env-one-command",
@@ -602,8 +602,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d1-uniq-sort",
@@ -637,8 +637,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d1-exit-code",
@@ -672,8 +672,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d1-redirect-both",
@@ -707,8 +707,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d1-staging",
@@ -742,8 +742,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d1-ignore-tracked",
@@ -753,7 +753,7 @@
         "No: once the file is in .gitignore, Git hides it in every commit, the first one too",
         "No: the key line is deleted, so the next commit removes it from the history",
         "Yes: it is still in the first commit, which anyone with the repository can read",
-        "Yes, but only until the next push, which replaces the old commits on the host"
+        "Yes, but only until the next commit is shared, which replaces the old commits for everyone"
       ],
       "key": {
         "indices": [
@@ -767,18 +767,18 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Deleting a line or ignoring a file changes the future, not the commits already made; the key must be rotated and removed from history.",
+      "explanation": "Deleting a line or ignoring a file changes the future, not the commits already made; the key must be replaced with a new one and removed from history.",
       "misconceptions": [
         "Believes ignoring rewrites history",
         "Believes deleting a line deletes it from earlier commits",
         "",
-        "Believes a push cleans history"
+        "Believes sharing a new commit cleans history"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d1-revert-shared",
@@ -812,8 +812,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d1-log-s",
@@ -847,18 +847,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d1-parent",
       "type": "single",
       "prompt": "In git show 9cf934f^:loans/metrics.py, what does 9cf934f^ name?",
       "options": [
-        "The commit after 9cf934f: the next one made on the same branch",
+        "The commit after 9cf934f: the next one made on top of it",
         "The parent of 9cf934f: the commit just before it in history",
         "The first commit of the repository, where the history starts",
-        "The branch that 9cf934f is on, read at its newest commit"
+        "The newest commit of main, the line of history that 9cf934f is on"
       ],
       "key": {
         "indices": [
@@ -877,13 +877,13 @@
         "Reads ^ as next: history only points backwards",
         "",
         "Confuses the parent with the root commit",
-        "Confuses a commit with a branch"
+        "Confuses a commit with the newest commit of its line of history"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d2-branch-pointer",
@@ -917,8 +917,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d2-pr-record",
@@ -953,8 +953,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d2-review-answer",
@@ -988,8 +988,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d2-conflict-when",
@@ -1023,8 +1023,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d2-markers",
@@ -1058,8 +1058,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d2-rebase-shared",
@@ -1094,8 +1094,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d2-range-not-lock",
@@ -1129,18 +1129,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d2-locked-fails",
       "type": "single",
-      "prompt": "The systems administrator added python-dateutil to pyproject.toml and committed, but did not run uv lock. In CI, uv sync --locked fails. Why is that failure useful?",
+      "prompt": "The systems administrator added python-dateutil to pyproject.toml and committed, but did not run uv lock. On a clean machine, uv sync --locked fails. Why is that failure useful?",
       "options": [
         "It is not useful: uv sync --frozen would have installed the project from the old lock without stopping",
         "It shows that the lock no longer matches pyproject.toml, before anyone installs untested versions",
-        "It shows that python-dateutil cannot be found on the package index the runner uses",
-        "It shows that the runner has no network access, so it cannot download the packages"
+        "It shows that python-dateutil cannot be found on the package index the machine uses",
+        "It shows that the machine has no network access, so it cannot download the packages"
       ],
       "key": {
         "indices": [
@@ -1154,7 +1154,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "--locked refuses an out-of-date lock, so the mismatch surfaces in CI rather than on a colleague's laptop.",
+      "explanation": "--locked refuses an out-of-date lock, so the mismatch surfaces at the first clean install rather than as untested versions on a colleague's laptop.",
       "misconceptions": [
         "Prefers silence: --frozen would install a lock that misses the new dependency",
         "",
@@ -1164,8 +1164,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d2-venv-commit",
@@ -1199,8 +1199,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d2-six-leaks",
@@ -1234,8 +1234,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d2-rotate-first",
@@ -1269,8 +1269,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d2-public-repo",
@@ -1304,8 +1304,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d3-test-data",
@@ -1339,8 +1339,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d3-empty-month",
@@ -1374,8 +1374,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d3-pytest-exit",
@@ -1399,18 +1399,18 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Exit code 5 means nothing was collected; a pipeline treats it as a failure, which is right, because nothing was checked.",
+      "explanation": "Exit code 5 means nothing was collected; a script that reads the exit code treats it as a failure, which is right, because nothing was checked.",
       "misconceptions": [
         "",
         "Reads the exit code as a count of failures",
         "Believes no output means success",
-        "Confuses a test-runner result with an install error"
+        "Confuses a pytest result with an install error"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d3-test-can-fail",
@@ -1444,8 +1444,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d3-ci-locked",
@@ -1480,8 +1480,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d3-red-run",
@@ -1515,8 +1515,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d3-old-branch",
@@ -1551,8 +1551,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d3-results-command",
@@ -1586,8 +1586,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d3-stale-readme",
@@ -1621,8 +1621,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d3-semver",
@@ -1656,8 +1656,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d3-literal",
@@ -1691,8 +1691,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d3-silent-relock",
@@ -1726,8 +1726,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d3-good-issue",
@@ -1762,8 +1762,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d1-script-working-folder",
@@ -1797,8 +1797,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d1-uniq-runs",
@@ -1832,8 +1832,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d1-set-e-grep",
@@ -1867,8 +1867,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d1-ignore-tracked-two",
@@ -1904,13 +1904,13 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d1-revert-shared-case",
       "type": "single",
-      "prompt": "A library network keeps its monthly loans report in a repository with one shared branch, main, on a shared Git host. Three colleagues pull main every morning. On Monday the analyst pushed commit 4e1a5c0, which changed how the renewal rate is computed. On Tuesday the membership officer pushed commit 7b2c9d1 on top of it. It adds a Markdown output that the branch heads now use. On Wednesday the head of branch services sees one branch's renewal rate fall from 21.2% to 9.5%. The analyst checks that branch's October figures: 33 renewals, 156 loans and 348 events of all kinds. The data protection officer has one rule: nothing already shared is rewritten. What should the analyst do?",
+      "prompt": "A library network keeps its monthly loans report in a repository; its history, main, is shared through a server. Three colleagues pull main every morning. On Monday the analyst pushed commit 4e1a5c0, which changed how the renewal rate is computed. On Tuesday the membership officer pushed commit 7b2c9d1 on top of it. It adds a Markdown output that the branch heads now use. On Wednesday the head of branch services sees one branch's renewal rate fall from 21.2% to 9.5%. The analyst checks that branch's October figures: 33 renewals, 156 loans and 348 events of all kinds. The data protection officer has one rule: nothing already shared is rewritten. What should the analyst do?",
       "options": [
         "Run git reset --hard to the commit before 4e1a5c0, then push to main with --force.",
         "Run git commit --amend on 4e1a5c0 to fix the formula, then push the amended commit.",
@@ -1939,13 +1939,13 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d2-rejected-push-count",
       "type": "single",
-      "prompt": "An analyst has 3 new commits on her local main. Her git push is rejected, because the remote contains work she does not have. A git fetch shows 2 new commits on origin/main from the membership officer. Her Git is set to merge when she pulls. She runs git pull, which merges without a conflict, runs the tests and pushes again. How many new commits does this push add to origin/main?",
+      "prompt": "An analyst has 3 new commits on her local main. Her git push is rejected, because the remote contains work she does not have. A git fetch shows 2 new commits on origin/main from the membership officer. Her Git is set to merge when she pulls. She runs git pull, which merges cleanly, runs the tests and pushes again. How many new commits does this push add to origin/main?",
       "options": [
         "3 commits: only her own, because git pull places them on top of the fetched ones.",
         "4 commits: her own 3 plus the merge commit that git pull made to join both lines.",
@@ -1967,7 +1967,7 @@
       "displayMode": "full",
       "explanation": "git pull is git fetch followed by git merge. The remote already has the 2 fetched commits. The merge creates 1 merge commit with two parents. The push adds 3 + 1 = 4 commits. A rejected push is never answered with --force on a shared branch.",
       "misconceptions": [
-        "Describes a rebase: when Git is set to merge, git pull adds a merge commit",
+        "Believes pull replays her commits on top: when Git is set to merge, git pull adds a merge commit",
         "",
         "Forgets that the remote already holds the 2 fetched commits, and forgets the merge commit",
         "Counts the fetched commits as new to the remote, which already holds them"
@@ -1975,8 +1975,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d2-fetch-before-merge",
@@ -2010,8 +2010,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d2-three-way-lines",
@@ -2046,8 +2046,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d2-lock-fee-case",
@@ -2081,8 +2081,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d2-locked-out-of-date",
@@ -2106,7 +2106,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "--locked asserts that uv.lock is up to date with pyproject.toml and fails when it is not, which is what a pipeline wants. The developer runs uv lock (or uv add pyarrow) and commits the new lock.",
+      "explanation": "--locked asserts that uv.lock is up to date with pyproject.toml and fails when it is not, which is what an automatic check wants. The developer runs uv lock (or uv add pyarrow) and commits the new lock.",
       "misconceptions": [
         "",
         "Describes uv sync without --locked, which updates the lock as it installs",
@@ -2116,8 +2116,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d2-public-leaks-two",
@@ -2152,8 +2152,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d3-test-expected-value",
@@ -2187,8 +2187,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d3-test-first-zero",
@@ -2212,7 +2212,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A test that reproduces the edge case (0 returns gives n/a) fails on today's code. The fix makes it pass, and the test then guards the fix in every later run of the pipeline.",
+      "explanation": "A test that reproduces the edge case (0 returns gives n/a) fails on today's code. The fix makes it pass, and the test then guards the fix in every later run of the tests.",
       "misconceptions": [
         "",
         "Hides every error, including real ones, behind n/a",
@@ -2222,8 +2222,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d3-pytest-no-tests",
@@ -2257,8 +2257,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d3-readme-stale-rate",
@@ -2293,8 +2293,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     },
     {
       "id": "fn102-d3-reproduce-points-case",
@@ -2329,8 +2329,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797321176000,
-      "updatedAt": 1797321176000
+      "createdAt": 1797373809000,
+      "updatedAt": 1797373809000
     }
   ]
 }

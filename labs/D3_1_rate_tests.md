@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.2.0"
+version: "2027.3.0"
 lab: "3.1"
 language: "en"
 view: "trainee"
@@ -20,7 +20,7 @@ Write tests for the rate functions on a handful of records written by hand, incl
 
 ## What you need
 
-- The workspace; this lab starts from the tag `start/3.1`: the locked project with an empty `tests/test_metrics.py`
+- The workspace; this lab starts from the saved state `start/3.1`: the locked project with an empty `tests/test_metrics.py`
 - pytest, already in the lock as a development dependency
 - AI policy: tutor. An assistant may explain an assertion error; you write the tests
 

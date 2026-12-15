@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.2.0"
+version: "2027.3.0"
 lab: "1.4"
 language: "en"
 view: "trainee"
@@ -20,7 +20,7 @@ The head of branch services says two things are wrong with the October report: t
 
 ## What you need
 
-- The workspace; this lab starts from the tag `start/1.4` (commit `4f2ed48`): ten commits by the analyst, the systems administrator and the membership officer
+- The workspace; this lab starts from the saved state `start/1.4` (commit `4f2ed48`): ten commits by the analyst, the systems administrator and the membership officer
 - AI policy: **off** for the first attempt. Use `git help <command>`; ask the trainer after ten minutes
 
 ### Read the graph with git log --oneline --graph 4 min
@@ -84,7 +84,7 @@ BR01's renewal rate should read 21.2%.
 
 ### ✱ Stretch
 
-Write one line for the head of branch services on why `git reset --hard 9cf934f^` would have been wrong here once others have pulled the branch, even though it "fixes" both problems at once.
+Write one line for the head of branch services on why `git reset --hard 9cf934f^` would have been wrong here once others have pulled the commits, even though it "fixes" both problems at once.
 
 ## Check yourself
 

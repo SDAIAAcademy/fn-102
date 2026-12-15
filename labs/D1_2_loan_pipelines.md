@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.2.0"
+version: "2027.3.0"
 lab: "1.2"
 language: "en"
 view: "trainee"
@@ -20,7 +20,7 @@ Answer five questions the head of branch services asks every month from the raw 
 
 ## What you need
 
-- The workspace; this lab starts from the tag `start/1.2`: three months of logs in `data/raw`
+- The workspace; this lab starts from the saved state `start/1.2`: three months of logs in `data/raw`
 - `grep`, `cut`, `sort`, `uniq`, `tr`, `wc`, `awk` (all in Git Bash)
 - AI policy: tutor. Ask what a flag does; build the pipelines yourself
 

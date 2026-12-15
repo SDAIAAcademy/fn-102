@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -53,9 +53,11 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 - Write a pull request description a reviewer can act on
 - Answer review comments with new commits, not new branches
 
-#### [day2#branch-is-a-pointer] A branch is a movable name for one commit, not a copy of the files
+Course map: Day 2 of 3, session 1 of 4
 
-*What a branch is*
+#### [day2#branch-is-a-pointer] A Git branch is a movable name for one commit, not a copy of the files
+
+*Parallel lines of work*
 
 1. **104c65d** Revert "Simplify the renewal rate"
 2. **4bcb551** Add the overdue rate
@@ -87,14 +89,16 @@ git branch -v                          # every branch and its last commit
 
 | Command | Moves |
 | --- | --- |
-| `git clone <address>` | a whole copy, with `origin` pointing back to it |
+| `git clone <address>` | a whole copy (a clone), with `origin` pointing back to it |
 | `git push -u origin feature/overdue-rate` | your branch's new commits to the remote |
 | `git fetch origin` | the remote's new commits, without touching your files |
-| `git pull` | fetch, then merge into your branch |
+| `git pull` | fetch, then merge: combine their commits with yours on your branch |
+
+The shared remote usually lives on a Git host: a server that keeps repositories, accounts and reviews.
 
 > **Push rejected?** The remote has commits you lack. `git pull`, run the checks, then push again.
 
-#### [day2#ssh-remote-address] A remote address over SSH uses your key; over HTTPS, a token
+#### [day2#ssh-remote-address] A remote address over SSH (Secure Shell) uses your key; over HTTPS, a token
 
 *How your laptop proves who you are*
 
@@ -105,19 +109,19 @@ git remote set-url origin git@git.library.example:loans/loans-report.git
 ssh -T git@git.library.example
 ```
 
-- **SSH.** The public key you added on Day 1. Nothing to type on each push.
-- **HTTPS.** A host token, kept by Git's credential helper, never in the project.
+- **SSH.** The public half of Day 1's key pair. Nothing to type on each push.
+- **HTTPS.** A token, a password the host issues for tools, kept by Git's credential helper, never in the project.
 
 #### [day2#pull-request-is-a-request] A pull request asks to merge a branch, and keeps the conversation about it
 
-*What a pull request records*
+*Asking for a review*
 
 - **The branch.** Its commits; new pushes update the request.
 - **The description.** What, why, how to check it.
 - **The review.** Comments on lines, answers, approval.
-- **The checks.** The pipeline's result (Day 3).
+- **The checks.** Tests a machine runs on it (Day 3).
 
-> **Not a Git object.** The host keeps the pull request; Git keeps the branch and, after the merge, a merge commit that names it.
+> **Not part of Git.** The host keeps the pull request; Git keeps the branch and, after the merge, a merge commit that names it.
 
 #### [day2#pull-request-description] Say what changes, why, and the command that shows it works
 
@@ -143,9 +147,9 @@ BR01 shows 19.5% (31 of 159 returns late).
 - **As the reviewer.** Point at a line; say what happens and why: "BR05 had no returns in September; this divides by zero."
 - **As the author.** One commit per comment, on the same branch; reply with its id.
 
-#### [day2#overdue-rate-measured] BR05's overdue rate shows why comment 1 mattered
+#### [day2#overdue-rate-measured] Overdue rate per branch, October 2026
 
-*October 2026, from the lab run*
+*One branch stands out*
 
 | Item | Value |
 | --- | --- |
@@ -155,7 +159,7 @@ BR01 shows 19.5% (31 of 159 returns late).
 | BR05 | 52.1% |
 | BR06 | 17.0% |
 
-BR05 was closed in September: no returns, so comment 1's division by zero.
+BR05 was closed in September: no returns, so comment 1's division by zero. This is why comment 1 mattered.
 
 #### [day2#checkpoint-1] Two reviewers left comments on your pull request
 
@@ -193,9 +197,11 @@ Open a pull request that adds an overdue-rate metric to the report and answer tw
 - Read conflict markers and resolve them by hand
 - Verify after a merge that both changes still work
 
+Course map: Day 2 of 3, session 2 of 4
+
 #### [day2#two-colleagues-same-lines] Two colleagues each added a column, in the same lines, from the same commit
 
-*The situation of Lab 2.2*
+*Two changes, one file*
 
 ```bash
 # file: git log --oneline --graph --all
@@ -208,7 +214,7 @@ Open a pull request that adds an overdue-rate metric to the report and answer tw
 - **Membership officer.** "Members": members who borrowed that month.
 - **Circulation officer.** "Returns": items that came back.
 
-#### [day2#three-way-merge] A merge compares both sides with their common ancestor
+#### [day2#three-way-merge] A merge compares both sides with their common ancestor: the commit both started from
 
 *How Git merges*
 
@@ -233,7 +239,7 @@ Open a pull request that adds an overdue-rate metric to the report and answer tw
 
 #### [day2#conflict-markers] Conflict markers show both versions of the lines; neither is wrong
 
-*The real conflict in loans/report.py*
+*Reading a conflict*
 
 ```python
 # file: loans/report.py
@@ -284,7 +290,7 @@ git commit                              # the Members column is gone, and no err
 *Prevention*
 
 - **Merge often:** a branch that lives a day meets a day of others' changes
-- **One change per pull request:** a column, not a column and a refactoring
+- **One change per pull request:** a column, not a column and a tidy-up
 - **Pull before you start:** `git switch main`, `git pull`, then branch
 - **Talk:** two people editing `HEADER` the same morning is a conversation, not a merge
 
@@ -324,13 +330,17 @@ In teams of three, resolve a seeded conflict between two colleagues' pull reques
 - Declare dependencies, pin the interpreter and lock them with one tool
 - Rebuild an environment from nothing and compare the output
 
-#### [day2#what-decides-a-run] The same code gives another result when the interpreter or a package differs
+Course map: Day 2 of 3, session 3 of 4
+
+#### [day2#what-decides-a-run] Why does the same code give another result on another machine?
 
 *Why "it works on my machine"*
 
-- **The interpreter.** Python 3.11 or 3.14: syntax and the standard library change.
+- **The interpreter.** The program that runs Python, 3.11 or 3.14: syntax and the standard library change.
 - **The packages.** Which, and which version: `requirements.txt` says only `tabulate`.
-- **Their dependencies.** pytest alone brings five more packages.
+- **Their dependencies.** Packages a package needs: pytest alone brings five more.
+
+> **Recap.** A package is published Python code you install by name, then import.
 
 > **The aim of today's lab.** A clean machine installs exactly what yours has, and the report matches byte for byte.
 
@@ -347,7 +357,7 @@ uv run python -m loans.report # run inside it, no activation
 ```
 
 - **Per project.** Two projects can need two versions of one package.
-- **Never committed.** `.venv/` is rebuilt from the lock, and holds paths of this machine.
+- **Never committed.** `.venv/` is rebuilt on each machine, and holds paths of this machine.
 
 #### [day2#declared-and-locked] pyproject.toml says what you accept; uv.lock says exactly what you got
 
@@ -373,7 +383,7 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "...", hash = "sha256:..." }
 ```
 
-Both are committed. The lock is written by the tool, never by hand.
+This lock file fixes, or pins, every package to one version. Both files are committed; the tool writes the lock, never you.
 
 #### [day2#pinned-interpreter] .python-version pins the interpreter; uv installs it if it is missing
 
@@ -391,7 +401,7 @@ cat .python-version
 
 #### [day2#uv-commands] Five commands cover the life of a locked project
 
-*The commands of the lab*
+*Locking, day to day*
 
 | Command | Does |
 | --- | --- |
@@ -411,7 +421,7 @@ cat .python-version
 | Lock | `uv lock` → `uv.lock` | `poetry lock` → `poetry.lock` | `pip-compile` → `requirements.txt` |
 | Install exactly | `uv sync --locked` | `poetry install` | `pip-sync` |
 
-`pylock.toml` (PEP 751) is a standard lock format; `uv export --format pylock.toml` writes one.
+`pylock.toml` is a standard lock format; `uv export --format pylock.toml` writes one.
 
 #### [day2#rebuild-from-nothing] Rebuild in a fresh clone and compare the output byte for byte
 
@@ -475,18 +485,20 @@ Lock the dependencies and rebuild the environment from nothing in a fresh folder
 - Rotate a leaked key before rewriting history
 - Add a hook that blocks the same mistake next time
 
+Course map: Day 2 of 3, session 4 of 4
+
 #### [day2#where-leaks-hide] Four kinds of thing leak into a project, often without anyone noticing
 
-*The six seeded problems of Lab 2.4, by kind*
+*Leaks*
 
-- **Secrets.** A catalogue key in a settings file; a mailer password in `.env`.
+- **Secrets.** Anything that grants access: a catalogue key in a settings file; a mailer password in `.env`.
 - **Personal data.** A borrower export; borrower records in a run log.
 - **Large outputs.** A 2.1 MB file of every month's output.
 - **Machine paths.** `cd D:/LibraryShare/...` in a script.
 
-#### [day2#history-keeps-everything] A file deleted in a later commit is still in every earlier one
+#### [day2#history-keeps-everything] Once a file is deleted, is it gone from the repository?
 
-*Why deleting is not enough*
+*Deleted files*
 
 ```bash
 # file: git log --oneline (start/2.4)
@@ -503,14 +515,16 @@ e62134f Add the borrower export for the overdue letters
 git show 3be6f00:config/settings.ini | grep api_key    # the key, still there
 ```
 
-#### [day2#rotate-then-clean] Rotate the secret first, then clean history, then block a repeat
+No: deleted in a later commit, it is still in every earlier one.
+
+#### [day2#rotate-then-clean] First make the leaked secret useless, then clean history, then block a repeat
 
 *The order of the fix*
 
 1. **1 · Rotate** revoke the key; issue a new one into a secret store
 2. **2 · Clean** remove the files from every commit
 3. **3 · Verify** search all history again
-4. **4 · Block** a hook and the host's scanning
+4. **4 · Block** a check before each commit, and the host's scanning
 
 > **Why rotate first.** A rewrite cannot reach existing copies; a revoked key is useless in all of them.
 
@@ -609,7 +623,7 @@ Find a seeded key and a data dump in history, rotate the key and remove both fro
 - **Keep both sides.** A conflict is two intents; the resolution keeps both and is checked by running it.
 - **Lock and clean.** Declare, lock, rebuild; rotate before you rewrite.
 
-#### [day2#next] Tomorrow the report gets tests, a pipeline and a README of results
+#### [day2#next] Tomorrow the report gets tests, checks on every push and a README of results
 
 *Before Day 3*
 

@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.2.0"
+version: "2027.3.0"
 lab: "1.1"
 language: "en"
 view: "trainee"
@@ -20,7 +20,7 @@ Make the analyst's monthly loans report run from any folder on any machine, by f
 
 ## What you need
 
-- The workspace from the setup check (`library-labs`); this lab starts from the tag `start/1.1`
+- The workspace from the setup check (`library-labs`); this lab starts from the saved state `start/1.1`
 - A terminal: Bash or Zsh, or Git Bash on Windows
 - AI policy: tutor. An assistant may explain an error message; you type the commands
 

@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.2.0"
+version: "2027.3.0"
 lab: "2.3"
 language: "en"
 view: "trainee"
@@ -20,7 +20,7 @@ Replace the unpinned `requirements.txt` with declared dependencies, a pinned int
 
 ## What you need
 
-- The workspace; this lab starts from the tag `start/2.3` (both new columns merged)
+- The workspace; this lab starts from the saved state `start/2.3` (both new columns merged)
 - uv, and the network once (the package index)
 - AI policy: tutor
 

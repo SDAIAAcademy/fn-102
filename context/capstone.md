@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "capstone"
 day: 4
 language: "en"
@@ -57,7 +57,7 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 min talk and 
 
 #### [capstone#peer-reproduction] Rebuild a classmate's repository from its README alone
 
-*Morning · as in Lab 3.4*
+*Morning*
 
 1. **1 · Clone** into an empty folder
 2. **2 · Follow** each step literally, and log it
@@ -116,7 +116,8 @@ Close the issues you fixed, check the last pipeline run is green, rehearse an un
 
 - **Follow-up task, within two weeks:** close every issue your peer filed, and ask a second person to reproduce your repository from a clean clone; record the result in an issue
 - **Your repository stays yours:** keep the pipeline green and the README's table checked
-- **Next Academy courses:** AE-204 Software Engineering and Integration for AI Services, AE-205 Deploying AI Services, AE-203 Building Applications on Language Models, AE-306 Modern Data Engineering, DS-311 Data Quality, Labelling and Pipelines for Analysis; each lists this course among its prerequisites
+
+**Next Academy courses:** AE-204 Software Engineering and Integration for AI Services, AE-205 Deploying AI Services, AE-203 Building Applications on Language Models, AE-306 Modern Data Engineering, DS-311 Data Quality, Labelling and Pipelines for Analysis; each lists this course among its prerequisites
 
 #### [capstone#thanks] Thank you
 
