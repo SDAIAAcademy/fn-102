@@ -49,7 +49,7 @@ def main(argv: list[str]) -> int:
         return 0
     if command == "rotate":
         alphabet = string.ascii_letters + string.digits
-        new = "SNBL-" + "".join(secrets.choice(alphabet) for _ in range(24))
+        new = "CTLG-" + "".join(secrets.choice(alphabet) for _ in range(24))
         for k in state["keys"]:
             if k["status"] == "active":
                 k["status"] = "revoked"

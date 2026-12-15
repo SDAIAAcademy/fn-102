@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -57,11 +57,11 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 
 *What a branch is*
 
-1. **8cac2a0** Revert "Simplify the renewal rate"
-2. **33526f2** Add the overdue rate
-3. **1426e5b** Show n/a when no returns
+1. **104c65d** Revert "Simplify the renewal rate"
+2. **4bcb551** Add the overdue rate
+3. **d2f3c42** Show n/a when no returns
 
-- **main.** Still points at `8cac2a0`.
+- **main.** Still points at `104c65d`.
 - **feature/overdue-rate.** Moves forward with each commit you make on it.
 - **HEAD.** The branch you are on: where the next commit goes.
 
@@ -79,7 +79,7 @@ git switch feature/overdue-rate        # and forward again
 git branch -v                          # every branch and its last commit
 ```
 
-> **Uncommitted work travels.** Switching with edits not committed carries them along, or refuses if they would be overwritten. Commit first.
+> **Uncommitted work travels** with you, or blocks the switch. Commit first.
 
 #### [day2#remotes-push-pull] A remote is another copy of the repository; push and fetch move commits between them
 
@@ -92,7 +92,7 @@ git branch -v                          # every branch and its last commit
 | `git fetch origin` | the remote's new commits, without touching your files |
 | `git pull` | fetch, then merge into your branch |
 
-In the labs, `hub/loans-report.git` stands for the class Git host: a bare repository with no working files, which is all a host stores.
+> **Push rejected?** The remote has commits you lack. `git pull`, run the checks, then push again.
 
 #### [day2#ssh-remote-address] A remote address over SSH uses your key; over HTTPS, a token
 
@@ -101,12 +101,12 @@ In the labs, `hub/loans-report.git` stands for the class Git host: a bare reposi
 ```bash
 # file: terminal
 git remote -v
-git remote set-url origin git@git.sanabel.example:loans/loans-report.git
-ssh -T git@git.sanabel.example
+git remote set-url origin git@git.library.example:loans/loans-report.git
+ssh -T git@git.library.example
 ```
 
 - **SSH.** The public key you added on Day 1. Nothing to type on each push.
-- **HTTPS.** An access token from the host, kept by Git's credential helper, never in a file of the project.
+- **HTTPS.** A host token, kept by Git's credential helper, never in the project.
 
 #### [day2#pull-request-is-a-request] A pull request asks to merge a branch, and keeps the conversation about it
 
@@ -140,10 +140,8 @@ BR01 shows 19.5% (31 of 159 returns late).
 
 *Reviewing and being reviewed*
 
-- **As the reviewer.** Point at a line. Say what happens and why it matters: "BR05 had no returns in September; this divides by zero." Ask, or suggest a fix. Approve when your comments are answered.
-- **As the author.** One commit per comment, on the same branch, pushed. Reply with the commit id. Disagree with a reason, not silence.
-
-> **Readable history.** The answers are commits a later reader can find with `git log`, not edits that vanish.
+- **As the reviewer.** Point at a line; say what happens and why: "BR05 had no returns in September; this divides by zero."
+- **As the author.** One commit per comment, on the same branch; reply with its id.
 
 #### [day2#overdue-rate-measured] BR05's overdue rate shows why comment 1 mattered
 
@@ -157,7 +155,7 @@ BR01 shows 19.5% (31 of 159 returns late).
 | BR05 | 52.1% |
 | BR06 | 17.0% |
 
-BR05 was closed in September: no returns at all that month, then 38 of 73 October returns late. Without comment 1, September's report stops on a division by zero.
+BR05 was closed in September: no returns, so comment 1's division by zero.
 
 #### [day2#checkpoint-1] Two reviewers left comments on your pull request
 
@@ -201,10 +199,10 @@ Open a pull request that adds an overdue-rate metric to the report and answer tw
 
 ```bash
 # file: git log --oneline --graph --all
-* 96b02e6 (origin/feature/returns-column) Add the returns column
-| * 3494e26 (origin/feature/members-column) Add the members column
+* 1370437 (origin/feature/returns-column) Add the returns column
+| * 49d0c25 (origin/feature/members-column) Add the members column
 |/
-*   2ee4598 (main) Merge pull request 1: the overdue rate
+*   439810c (main) Merge pull request 1: the overdue rate
 ```
 
 - **Membership officer.** "Members": members who borrowed that month.
@@ -214,7 +212,7 @@ Open a pull request that adds an overdue-rate metric to the report and answer tw
 
 *How Git merges*
 
-1. **Base** 2ee4598, where both started
+1. **Base** 439810c, where both started
 2. **Ours** main, now with the Members column
 3. **Theirs** the returns branch
 
@@ -228,8 +226,8 @@ Open a pull request that adds an overdue-rate metric to the report and answer tw
 
 *Two ways a merge can end*
 
-- **Fast-forward.** `main` moves to the members commit. No merge commit; the graph is a line. You cannot see later that it was a pull request.
-- **A merge commit (`--no-ff`).** A commit with two parents, "Merge pull request 2: the members column". The pull request stays visible in the history.
+- **Fast-forward.** `main` moves to the members commit. No merge commit; the pull request leaves no trace.
+- **A merge commit (`--no-ff`).** A commit with two parents; the pull request stays visible in history.
 
 > **In the labs.** Use `--no-ff`: the check reads the merge commits. Hosts offer both, plus "squash".
 
@@ -272,14 +270,14 @@ git add loans/report.py
 git commit                              # the Members column is gone, and no error says so
 ```
 
-> **The test of a resolution.** Both colleagues' changes still work after the merge. LO4's evidence is exactly that: integrated, with neither side's work lost.
+> **The test of a resolution.** Both colleagues' changes still work after the merge.
 
 #### [day2#merge-or-rebase] Rebase replays your commits on top of main; never rebase what others have pulled
 
 *The other way to integrate*
 
-- **git rebase main.** Your branch's commits are copied onto the newest main, with new ids. A straight line, and conflicts one commit at a time.
-- **The rule.** Rebase your own branch before you share it. Once others have it, new ids mean their copies disagree with yours.
+- **git rebase main.** Your commits are copied onto the newest main with new ids: a straight line.
+- **The rule.** Rebase only before you share. After that, new ids split your copy from theirs.
 
 #### [day2#fewer-conflicts] Small, short-lived branches meet fewer conflicts
 
@@ -331,7 +329,7 @@ In teams of three, resolve a seeded conflict between two colleagues' pull reques
 *Why "it works on my machine"*
 
 - **The interpreter.** Python 3.11 or 3.14: syntax and the standard library change.
-- **The packages.** Which ones, and which version of each: `requirements.txt` says `tabulate`, nothing more.
+- **The packages.** Which, and which version: `requirements.txt` says only `tabulate`.
 - **Their dependencies.** pytest alone brings five more packages.
 
 > **The aim of today's lab.** A clean machine installs exactly what yours has, and the report matches byte for byte.
@@ -389,7 +387,7 @@ cat .python-version
 3.12
 ```
 
-> **Trap from the lab run.** Without `--python 3.12`, `uv init` took the newest Python on the laptop (3.14) as the lower bound, and the pin to 3.12 then failed.
+> **Trap.** Without `--python 3.12`, `uv init` took 3.14 as the lower bound, and the pin failed.
 
 #### [day2#uv-commands] Five commands cover the life of a locked project
 
@@ -492,17 +490,17 @@ Lock the dependencies and rebuild the environment from nothing in a fresh folder
 
 ```bash
 # file: git log --oneline (start/2.4)
-b60dfac Add the course secret scanner
-e1941b8 Delete the borrower export
-f4d74e9 Remove the settings file from the repository
+9379e65 Add the course secret scanner
+ae575c5 Delete the borrower export
+7f2866d Remove the settings file from the repository
 ...
-f2797f9 Add the borrower export for the overdue letters
-aae981d First version of the loans report
+e62134f Add the borrower export for the overdue letters
+3be6f00 First version of the loans report
 ```
 
 ```bash
 # file: terminal
-git show aae981d:config/settings.ini | grep api_key    # the key, still there
+git show 3be6f00:config/settings.ini | grep api_key    # the key, still there
 ```
 
 #### [day2#rotate-then-clean] Rotate the secret first, then clean history, then block a repeat
@@ -514,7 +512,7 @@ git show aae981d:config/settings.ini | grep api_key    # the key, still there
 3. **3 · Verify** search all history again
 4. **4 · Block** a hook and the host's scanning
 
-> **Why rotation comes first.** Rewriting history cannot reach copies that already exist. A revoked key is useless in all of them.
+> **Why rotate first.** A rewrite cannot reach existing copies; a revoked key is useless in all of them.
 
 #### [day2#filter-repo] git-filter-repo removes paths from every commit; every id after them changes
 
@@ -558,10 +556,10 @@ repos:
 
 *The national rules behind it*
 
-- **Data Classification Policy.** Four levels: Top Secret, Secret, Restricted, Public. Data is Public only when its disclosure has no impact. The policy names encryption keys among its Top Secret examples.
-- **Personal Data Protection Law.** Borrowers' names and phone numbers are personal data: a dump in a repository is a disclosure to be reported, not only a file to delete.
+- **Data Classification Policy.** Four levels: Top Secret, Secret, Restricted, Public. Public means disclosure has no impact.
+- **Personal Data Protection Law.** Borrowers' names and phones are personal data: a dump in a repository is a disclosure to report.
 
-> **For the capstone.** Your repository is public: its data is synthetic or open, and nothing else.
+> **For the capstone.** Public repository: synthetic or open data only.
 
 #### [day2#large-outputs] A large output in a commit makes every clone pay for it, for ever
 
@@ -575,7 +573,7 @@ git rev-list --objects --all | git cat-file --batch-check='%(objectsize) %(rest)
 61712 data/raw/loans-2026-09.log
 ```
 
-> **Fix.** `git rm --cached` it, ignore `output/`, and rebuild it with the report. If it is already pushed, removing it from history is the same filter-repo step.
+> **Fix.** `git rm --cached` it, ignore `output/`, rebuild it. If pushed: filter-repo.
 
 #### [day2#checkpoint-4] A key has been in the history since August
 
@@ -607,9 +605,9 @@ Find a seeded key and a data dump in history, rotate the key and remove both fro
 
 *Day 2 · What to keep*
 
-- **Branch, request, answer.** One change per branch; a description with a command; review comments answered by commits.
+- **Branch, request, answer.** One change per branch; a command in the description; comments answered by commits.
 - **Keep both sides.** A conflict is two intents; the resolution keeps both and is checked by running it.
-- **Lock and clean.** Declare, lock, rebuild from nothing; rotate before you rewrite, then block a repeat.
+- **Lock and clean.** Declare, lock, rebuild; rotate before you rewrite.
 
 #### [day2#next] Tomorrow the report gets tests, a pipeline and a README of results
 

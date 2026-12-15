@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -64,7 +64,7 @@ def test_renewal_rate_is_renewals_per_loan():
     assert metrics.renewal_rate(events, "BR01") == 0.25
 ```
 
-- **On commit b99f2d3.** Renewals over all events: 1 of 5, so 0.2. The test fails.
+- **On commit ce47da9.** Renewals over all events: 1 of 5, so 0.2. The test fails.
 - **After the revert.** 1 renewal over 4 loans: 0.25. The test passes.
 
 #### [day3#small-synthetic-data] Build each test's records by hand, a handful at a time

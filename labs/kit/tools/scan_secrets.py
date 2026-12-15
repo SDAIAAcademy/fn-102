@@ -8,7 +8,7 @@
     uv run tools/scan_secrets.py --tree      every tracked file as it is now
     uv run tools/scan_secrets.py --history   every line ever added, on every branch
 
-Rules: the catalogue service's keys (SNBL-...), password, secret, token and api_key settings with a
+Rules: the catalogue service's keys (CTLG-...), password, secret, token and api_key settings with a
 value, private key blocks, a CSV header with a phone column (borrower records), and a file over
 1 MB (outputs and dumps). Exit code 1 when anything is found. Tools such as gitleaks do the same
 job with hundreds of rules; this one is short enough to read.
@@ -22,7 +22,7 @@ import subprocess
 import sys
 
 RULES = [
-    ("catalogue key", re.compile(r"SNBL-[A-Za-z0-9]{16,}")),
+    ("catalogue key", re.compile(r"CTLG-[A-Za-z0-9]{16,}")),
     ("credential setting", re.compile(r"(?i)(password|passwd|secret|token|api_key)\s*[=:]\s*(?![\s\"']*$)(?!<)(?!\$)\S+")),
     ("private key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
     ("personal data (phone column)", re.compile(r"(?i)^[\w,]*\bphone\b[\w,]*$")),
@@ -35,7 +35,7 @@ def git(*args: str) -> str:
 
 
 def redact(text: str) -> str:
-    return re.sub(r"(SNBL-[A-Za-z0-9]{2})[A-Za-z0-9]+", r"\1****", re.sub(r"([=:]\s*\S{2})\S+", r"\1****", text))
+    return re.sub(r"(CTLG-[A-Za-z0-9]{2})[A-Za-z0-9]+", r"\1****", re.sub(r"([=:]\s*\S{2})\S+", r"\1****", text))
 
 
 def scan_lines(where: str, lines) -> list[str]:

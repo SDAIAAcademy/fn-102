@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.1.0"
+version: "2027.2.0"
 lab: "1.4"
 language: "en"
 view: "trainee"
@@ -20,7 +20,7 @@ The head of branch services says two things are wrong with the October report: t
 
 ## What you need
 
-- The workspace; this lab starts from the tag `start/1.4` (commit `c755138`): ten commits by the analyst, the systems administrator and the membership officer
+- The workspace; this lab starts from the tag `start/1.4` (commit `4f2ed48`): ten commits by the analyst, the systems administrator and the membership officer
 - AI policy: **off** for the first attempt. Use `git help <command>`; ask the trainer after ten minutes
 
 ### Read the graph with git log --oneline --graph 4 min
@@ -40,7 +40,7 @@ Which commits touched `loans/metrics.py`? `git log --oneline -- loans/metrics.py
 ```bash
 # file: terminal
 git log --oneline -S'def loans_per_member' -- loans/metrics.py
-git show 0b35a88
+git show 9cf934f
 ```
 
 `-S` finds the commits that added or removed the text. The newest one is the deletion. Read the whole commit: what else did it change that you want to keep?
@@ -49,7 +49,7 @@ git show 0b35a88
 
 ```bash
 # file: terminal
-git show 0b35a88^:loans/metrics.py | less     # the file just before the deletion
+git show 9cf934f^:loans/metrics.py | less     # the file just before the deletion
 ```
 
 Copy `loans_per_member` back into `loans/metrics.py` (give it a docstring like its neighbours) and put the column back in `loans/report.py`: the commit's diff shows the two lines. Run the report, then commit.
@@ -65,8 +65,8 @@ git commit -am "Restore loans_per_member and its report column"
 ```bash
 # file: terminal
 git log --oneline --grep='renewal'
-git show b99f2d3
-git revert b99f2d3
+git show ce47da9
+git revert ce47da9
 ```
 
 The renewal rate now divides by every event, not by loans. `git revert` adds a new commit that undoes it; the bad commit stays in the history, where everyone can see what happened.
@@ -84,11 +84,11 @@ BR01's renewal rate should read 21.2%.
 
 ### ✱ Stretch
 
-Write one line for the head of branch services on why `git reset --hard 0b35a88^` would have been wrong here once others have pulled the branch, even though it "fixes" both problems at once.
+Write one line for the head of branch services on why `git reset --hard 9cf934f^` would have been wrong here once others have pulled the branch, even though it "fixes" both problems at once.
 
 ## Check yourself
 
-1. Why not `git revert 0b35a88` for the deleted function?
-2. What does `0b35a88^` mean?
+1. Why not `git revert 9cf934f` for the deleted function?
+2. What does `9cf934f^` mean?
 3. After your revert, how many commits does the history have, and which one would a newcomer read to learn what happened?
 4. On paper, without a terminal: annotate the graph of `labs/practice/history_graph.md` with the commit and the command for each of its three mistakes.

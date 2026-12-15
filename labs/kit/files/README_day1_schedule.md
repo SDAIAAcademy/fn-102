@@ -1,7 +1,7 @@
 # Loans report
 
-The monthly loans report of the Sanabel Public Library Network: loans, renewal rate and loans per
-member for each of the six branches.
+The monthly loans report of a public library network: loans, renewal rate and loans per member
+for each of its six branch libraries.
 
 ## Run it
 

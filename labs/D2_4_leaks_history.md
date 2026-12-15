@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.1.0"
+version: "2027.2.0"
 lab: "2.4"
 language: "en"
 view: "trainee"
@@ -45,7 +45,7 @@ The scanner finds some; reading finds the rest. Fill one row of `../findings.md`
 # file: terminal
 uv run ../keyservice.py status
 uv run ../keyservice.py rotate
-uv run ../keyservice.py try SNBL-7Hq2Vx9Lm4Rt8Wc3Nb6Kp1Zd
+uv run ../keyservice.py try CTLG-7Hq2Vx9Lm4Rt8Wc3Nb6Kp1Zd
 ```
 
 Rotate first: the key has been readable by everyone with a clone since August. Cleaning history does not reach their copies; revoking it does.
@@ -66,7 +66,7 @@ Every commit id from the first one on changes. git-filter-repo also removes the 
 ```bash
 # file: terminal
 git rev-list --all -- config/settings.ini exports/borrowers_2026-10.csv   # prints nothing
-git log --all -p | grep -c SNBL-7Hq2                                       # 0
+git log --all -p | grep -c CTLG-7Hq2                                       # 0
 uv run tools/scan_secrets.py --history
 ```
 

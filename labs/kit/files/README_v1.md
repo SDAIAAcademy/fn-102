@@ -1,7 +1,7 @@
 # Loans report
 
-The monthly loans report of the Sanabel Public Library Network: loans, renewal rate, overdue rate,
-loans per member, members and returns for each of the six branches. The logs in `data/raw` are
+The monthly loans report of a public library network: loans, renewal rate, overdue rate, loans
+per member, members and returns for each of its six branch libraries. The logs in `data/raw` are
 synthetic.
 
 ## Rebuild it on a clean machine

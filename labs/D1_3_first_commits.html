@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 1.3 · Five small commits · Command Line, Git and Reproducible Projects</title>
-<meta name="generator" content="SDAIA Academy engine 1.0.2">
+<meta name="generator" content="SDAIA Academy engine 1.0.3">
 <link rel="icon" href="../_engine/icon.svg">
 <link rel="alternate" type="text/markdown" href="D1_3_first_commits.md">
 <link rel="describedby" href="../llms.txt">
@@ -60,7 +60,7 @@ git status --ignored --short</code></pre>
 
   <div class="step">
     <h3>Move the key from settings.ini into .env <span class="min">4 min</span></h3>
-    <p><code>config/settings.ini</code> holds <code>api_key = SNBL-...</code>. Move the line's value into <code>.env</code> as <code>SANABEL_API_KEY=...</code>, delete the line from the settings, and write a <code>.env.example</code> that names the variable with no value.</p>
+    <p><code>config/settings.ini</code> holds <code>api_key = CTLG-...</code>. Move the line's value into <code>.env</code> as <code>CATALOGUE_API_KEY=...</code>, delete the line from the settings, and write a <code>.env.example</code> that names the variable with no value.</p>
     <pre class="code" data-file="terminal"><code class="language-bash">grep -n api_key config/settings.ini
 git check-ignore -v .env      # proves .env is ignored, and by which line</code></pre>
   </div>
@@ -84,7 +84,7 @@ git log --oneline</code></pre>
   <div class="step">
     <h3>Check that nothing ignored is tracked <span class="min">3 min</span></h3>
     <pre class="code" data-file="terminal"><code class="language-bash">git ls-files | grep -E 'output/|exports/|\.env$'    # prints nothing
-git log --all -p | grep -c SNBL-                    # 0
+git log --all -p | grep -c CTLG-                    # 0
 uv run ../../lab.py check 1.3</code></pre>
   </div>
 
@@ -108,8 +108,8 @@ uv run ../../lab.py check 1.3</code></pre>
 </article>
 <nav class="pager"><a href="D1_2_loan_pipelines.html" rel="prev">← Previous lab</a><a href="D1_4_recover_revert.html" rel="next">Next lab →</a></nav>
 </main>
-<footer><div class="wrap">SDAIA Academy · Data &amp; AI Foundations Track · Command Line, Git and Reproducible Projects<br><span class="muted">Course version 2027.1.0 · engine 1.0.2 · built 2026-12-10 · commit 44a367d</span></div></footer>
-<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.2","build":{"at":"2026-12-10T09:38:32Z","version":"2027.1.0","commit":"44a367d"},"course":{"id":"fn-102","code":"FN-102","title":"Command Line, Git and Reproducible Projects","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-102/","repo":"SDAIAAcademy/fn-102","home":"../index.html"},"lab":{"id":"1.3","title":"Five small commits","summary":"Put the library project under version control with an ignore file and five small commits, moving the access key into an ignored file before the first commit.","minutes":25,"day":1,"unit":"Day 1","session":3,"deck":"../slides/day1.html#lab-1-3","prev":"D1_2_loan_pipelines.html","next":"D1_4_recover_revert.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<footer><div class="wrap">SDAIA Academy · Data &amp; AI Foundations Track · Command Line, Git and Reproducible Projects<br><span class="muted">Course version 2027.2.0 · engine 1.0.3 · built 2026-12-15 · commit 0b44f17</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.3","build":{"at":"2026-12-15T07:52:56Z","version":"2027.2.0","commit":"0b44f17"},"course":{"id":"fn-102","code":"FN-102","title":"Command Line, Git and Reproducible Projects","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-102/","repo":"SDAIAAcademy/fn-102","home":"../index.html"},"lab":{"id":"1.3","title":"Five small commits","summary":"Put the library project under version control with an ignore file and five small commits, moving the access key into an ignored file before the first commit.","minutes":25,"day":1,"unit":"Day 1","session":3,"deck":"../slides/day1.html#lab-1-3","prev":"D1_2_loan_pipelines.html","next":"D1_4_recover_revert.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
 <script src="../_engine/academy.js"></script>
 </body>
 </html>

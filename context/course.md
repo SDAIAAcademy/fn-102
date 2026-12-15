@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.1.0"
+version: "2027.2.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -16,7 +16,7 @@ Participants take a working but fragile analysis project and make it something a
 
 - **Audience:** Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
 - **Prerequisites:** FN-101 Python for Data and AI Work; Opens a terminal and runs a Python script with arguments; Setup: a laptop with Git, a Bash shell (Git Bash on Windows) and uv. Run the setup check of Day 1 before the course; see labs/README.md. Nothing downloads a model and no lab needs a key.
-- **Case study:** Sanabel Public Library Network: Sanabel Public Library Network is a fictional network of six branch libraries whose monthly loans report lives in one analyst's folder: a drive path in the configuration, no history, unpinned packages, an access key in a settings file and a dump of borrower records beside the code. Participants make it reproducible: they script the shell over the loan logs, put the report under Git, review and merge through pull requests, lock the environment, clean the history, add tests that run on every push and write a README whose numbers a colleague reproduces. All data is synthetic and generated with a fixed seed.
+- **Case study:** A public library network: A fictional network of six branch libraries (the case organisation) whose monthly loans report lives in one analyst's folder: a drive path in the configuration, no history, unpinned packages, an access key in a settings file and a dump of borrower records beside the code. Participants make it reproducible: they script the shell over the loan logs, put the report under Git, review and merge through pull requests, lock the environment, clean the history, add tests that run on every push and write a README whose numbers a colleague reproduces. All data is synthetic and generated with a fixed seed.
 
 ## Outcomes
 
@@ -43,33 +43,44 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 
 *The course at a glance*
 
-- **Day 1 · Shell and history.** Paths and permissions, pipelines over the logs, first commits, undoing history.
-- **Day 2 · Collaborate and lock.** Pull requests, merge conflicts, a lock file, secrets out of history.
+- **Day 1 · Shell and history.** Paths, pipelines over the logs, first commits, undoing history.
+- **Day 2 · Collaborate and lock.** Pull requests, conflicts, a lock file, secrets out of history.
 - **Day 3 · Test, automate, report.** Tests, a pipeline on every push, a README of measured results, a reproduction.
 
-> **Capstone day.** Your own repository, rebuilt by a classmate from its README, and a ten-minute defence in which you undo a change and resolve a conflict on request.
+> **Capstone day.** A classmate rebuilds your repository from its README; then a ten-minute defence.
+
+#### [day1#what-reproducible-means] Reproducible: another person runs your commands on your data and gets your numbers
+
+*The word of the week*
+
+| Same | Kept by | Day |
+| --- | --- | --- |
+| data and paths | relative paths, files listed in the README | 1 |
+| code | a commit id in the history | 1 and 2 |
+| environment | a lock file and a pinned Python | 2 |
+| commands and checks | a README, tests and continuous integration | 3 |
 
 #### [day1#how-we-work] You type every command; every lab starts from a tagged checkpoint
 
 *How this course works*
 
-- **Hands on the keys.** Twelve 25-minute labs in a terminal. No notebook hides the tool.
-- **Start from start/\<lab>.** `lab.py start 2.3` gives everyone the same starting state, whatever happened in 2.2.
-- **Check your evidence.** `lab.py check 2.3` says what is there and what is missing.
+- **Hands on the keys.** Twelve 25-minute labs in a terminal.
+- **Start from start/\<lab>.** `lab.py start 2.3`: the same start for everyone.
+- **Check your evidence.** `lab.py check 2.3` lists what is missing.
 
-> **AI policy.** AI off for the supervised check and for the first attempt at the history lab (1.4) and the conflict lab (2.2). In the other labs an assistant may explain a command or an error; you type the commands. In the capstone, anything goes, as long as you can do every step live.
+> **AI policy.** AI off for the supervised check and the first attempt at Labs 1.4 and 2.2. Elsewhere an assistant may explain; you type.
 
-#### [day1#sanabel-library-network] Sanabel Public Library Network and its monthly loans report
+#### [day1#library-network-case] A public library network and its monthly loans report
 
 *One case study all week*
 
-Six branch libraries, BR01 to BR06. Every month the branch terminals log each loan, renewal and return, and one analyst turns the logs into a report.
+The case organisation: six branch libraries, BR01 to BR06. Terminals log each loan, renewal and return; one analyst turns the logs into a monthly report.
 
-- **The logs.** August to October 2026: 3,580 events in three files, one line per event.
-- **The report.** Loans, renewal rate, loans per member, per branch. A small Python package.
+- **The logs.** August to October 2026: 3,580 events, one per line.
+- **The report.** Loans, renewal rate and loans per member, per branch.
 - **The folder.** A drive path, no history, unpinned packages, a key in a settings file, borrower records beside the code.
 
-#### [day1#sanabel-people] Four roles care about this report, for four different reasons
+#### [day1#case-people] Four roles care about this report, for four different reasons
 
 *Who is who*
 
@@ -94,12 +105,12 @@ git config user.name   # prints your name
 git clone https://github.com/SDAIAAcademy/fn-102
 cd fn-102
 uv run labs/kit/setup.py
-cd ../sanabel-labs
+cd ../library-labs
 uv run lab.py start 1.1
 ```
 
-- **The workspace.** `sanabel-labs/` beside the course: a checkpoints repository and `lab.py`.
-- **Same ids everywhere.** Fixed authors and dates: `start/1.4` is `c755138` on every laptop, as on these slides.
+- **The workspace.** `library-labs/` beside the course: a checkpoints repository and `lab.py`.
+- **Same ids everywhere.** `start/1.4` is `4f2ed48` on every laptop.
 
 #### [day1#agenda] Shell and history
 
@@ -133,7 +144,7 @@ $ ls -l data/raw
 ```
 
 - **ls** is the program, **-l** an option, **data/raw** an argument
-- The shell (Bash, Zsh, Git Bash) only finds and starts programs
+- The shell only finds and starts programs
 - What you type can be saved, repeated and reviewed; a click cannot
 
 > **Why it matters here.** Every step of a reproducible project is a command someone else can run.
@@ -154,7 +165,7 @@ loans-report/
 
 | Written | Means |
 | --- | --- |
-| `/srv/sanabel/loans-report` | absolute: the same from anywhere, on this machine only |
+| `/srv/library/loans-report` | absolute: the same from anywhere, on this machine only |
 | `data/raw` | relative to the working folder |
 | `..` and `.` | the folder above, this folder |
 | `~` | your home folder |
@@ -189,7 +200,7 @@ $ ls -l output/report-2026-10.csv
 -rw-r--r-- 1 analyst staff 113 output/report-2026-10.csv
 ```
 
-- **r w x.** Read, write, execute, for the owner, the group, everyone else.
+- **r w x.** Read, write, run: for owner, group, others.
 - **chmod.** `u+w` adds write for the owner; `+x` makes a script runnable.
 - **The symptom.** Python says `PermissionError: [Errno 13]`.
 
@@ -206,11 +217,9 @@ LOANS_DATA_DIR=data/raw uv run ... --month 2026-10
 export LOANS_DATA_DIR=data/raw
 echo "$LOANS_DATA_DIR"
 unset LOANS_DATA_DIR
-
-echo "$PATH"   # where the shell looks for programs
 ```
 
-- **In the report.** `report.py` reads `LOANS_DATA_DIR` first, then `data_dir` of the settings.
+- **In the report.** `report.py` reads `LOANS_DATA_DIR` before the settings file.
 - **Good for.** What differs per machine or must not be committed: a data folder, a key.
 
 #### [day1#machine-specific-paths] A path of one computer in a shared file is a fault waiting for the next person
@@ -224,22 +233,8 @@ echo "$PATH"   # where the shell looks for programs
 data_dir = D:/LibraryShare/loans/raw
 ```
 
-- **What it leaks.** The layout of the analyst's computer, and a report that runs nowhere else: `FileNotFoundError`.
-- **The rule.** Paths in a project are relative to the project. What differs per machine comes from the environment.
-
-#### [day1#ssh-keys-preview] An SSH key pair proves who you are without a password crossing the network
-
-*Remote login, for Day 2*
-
-```bash
-# file: terminal
-ssh-keygen -t ed25519 -C "you@sanabel.example"
-cat ~/.ssh/id_ed25519.pub     # the public half: give it out
-ssh -T git@your-git-host      # test the login
-```
-
-- **Public key.** Pasted into the Git host's settings, or a server's `authorized_keys`.
-- **Private key.** Never leaves your laptop, never enters a repository. Protect it with a passphrase.
+- **What it leaks.** The analyst's disk layout, and a report that runs nowhere else.
+- **The rule.** Paths are relative to the project. What differs per machine comes from the environment.
 
 #### [day1#checkpoint-1] Where does the relative path land?
 
@@ -287,7 +282,7 @@ Navigate the report's project tree and fix three seeded faults: a drive path, a 
 3. **stdout** the results
 4. **stderr** the errors, kept apart
 
-> **Why two outputs.** You can save the results to a file and still see the errors on the screen.
+> **Why two outputs.** Results go to a file; errors still reach the screen.
 
 #### [day1#redirection] Redirection decides where each stream goes
 
@@ -321,14 +316,14 @@ Navigate the report's project tree and fix three seeded faults: a drive path, a 
 
 *The filters of Lab 1.2*
 
-| Tool | Does | On the logs |
-| --- | --- | --- |
-| `head`, `wc -l` | first lines; line count | `head -n 5 loans-2026-10.log` |
-| `grep` | lines that match; `-c` counts, `-v` inverts, `-h` drops file names | `grep -c '\|LOAN\|'` |
-| `cut` | fields (`-d'\|' -f2`) or characters (`-c1-7`) | the branch, the month |
-| `tr` | replace characters | `tr 'a-z' 'A-Z'` |
-| `sort`, `uniq -c` | order; count equal neighbours | loans per branch |
-| `awk -F'\|'` | fields and conditions | `'NF != 6'`: wrong field count |
+| Tool | Does |
+| --- | --- |
+| `head`, `wc -l` | first lines; line count |
+| `grep` | matching lines; `-c` counts, `-v` inverts |
+| `cut` | fields (`-d'\|' -f2`) or characters (`-c1-7`) |
+| `tr` | replace characters: `tr 'a-z' 'A-Z'` |
+| `sort`, `uniq -c` | order; count equal neighbours |
+| `awk -F'\|'` | fields and conditions: `'NF != 6'` |
 
 #### [day1#read-the-data-first] Raw logs always hold lines that are not data
 
@@ -347,15 +342,6 @@ date|branch|event|item|member|due
 - **br04.** An old terminal wrote lower case: 134 lines in August.
 - **Bad lines.** Comments, a seventh field, a truncated line.
 
-#### [day1#sort-before-uniq] uniq counts runs of equal lines, so sort first
-
-*The classic trap, measured on the October log*
-
-- **178** rows from `cut -f2 | uniq -c`
-- **6** rows from `cut -f2 | sort | uniq -c`
-
-The log is in date order, so the branches interleave: BR01, BR02, BR01 again. Without `sort`, every change of branch starts a new count.
-
 #### [day1#exit-codes] Every command ends with a number: 0 means success
 
 *How a program says it worked*
@@ -372,8 +358,8 @@ $ echo $?
 1
 ```
 
-- **Chain on success.** `uv sync && uv run pytest`: the tests run only if the install worked.
-- **Stop on failure.** `set -e` stops a script at the first failing command. Careful: grep that finds nothing "fails".
+- **Chain on success.** `uv sync && uv run pytest`: tests run only if the install worked.
+- **Stop on failure.** `set -e` stops a script at the first failure. Careful: grep that finds nothing "fails".
 
 #### [day1#short-scripts] A short script is the commands you typed, in a file, in order
 
@@ -382,7 +368,7 @@ $ echo $?
 ```bash
 # file: counts.sh
 #!/usr/bin/env bash
-# Five questions over the branch loan logs. Run it from loan-logs: bash counts.sh
+# Five questions over the loan logs. Run from loan-logs: bash counts.sh
 set -uo pipefail
 logs=data/raw
 
@@ -393,7 +379,7 @@ echo "2. Loans per month"
 grep -h '|LOAN|' "$logs"/*.log | cut -c1-7 | sort | uniq -c
 ```
 
-> **Habits.** A comment that says how to run it; a variable for the folder; quotes around every variable.
+> **Habits.** A comment on how to run it; a variable for the folder; quoted variables.
 
 #### [day1#checkpoint-2] Why are there so many rows?
 
@@ -448,14 +434,13 @@ report_DONT_USE.py
 - Which one produced September's numbers?
 - What changed between two of them, and why?
 - Who changed it, and can it be undone?
-- Version control answers all three, for every file, for ever
 
 #### [day1#three-places] A change moves through three places: the working tree, the staging area, a commit
 
 *What git add and git commit do*
 
 1. **Working tree** the files you edit
-2. **Staging area** `git add` picks what goes into the next commit
+2. **Staging area** `git add` picks the next commit's contents
 3. **Commit** `git commit` records a snapshot for good
 
 - **git status.** Where every changed file is right now.
@@ -467,16 +452,16 @@ report_DONT_USE.py
 
 ```bash
 # file: terminal
-$ git log -1 --format=fuller 9d95dd6
-commit 9d95dd6...
-Author:     Report Analyst <analyst@sanabel.example>
+$ git log -1 --format=fuller 8842383
+commit 8842383...
+Author:     Report Analyst <analyst@library.example>
 AuthorDate: Thu Sep 10 2026 +0300   (time cut)
     Add the monthly loans report
 ```
 
-- **The id.** A hash of everything in it: change one byte, get a new id.
+- **The id.** A hash of the contents: one changed byte, a new id.
 - **The parent.** The commit before; the chain of parents is the history.
-- **For ever.** Whatever is in a commit stays in history, even after you delete the file.
+- **For ever.** What is committed stays in history, even after you delete the file.
 
 #### [day1#ignore-file] Write .gitignore before the first git add
 
@@ -506,19 +491,19 @@ __pycache__/
 ```ini
 # file: before: config/settings.ini
 [catalogue]
-api_url = https://catalogue.sanabel.example/api/v2
-api_key = SNBL-7Hq2Vx9...
+api_url = https://catalogue.library.example/api/v2
+api_key = CTLG-7Hq2Vx9...
 ```
 
 ```bash
 # file: after: .env (ignored) and .env.example (committed)
 # .env
-SANABEL_API_KEY=SNBL-7Hq2Vx9...
+CATALOGUE_API_KEY=CTLG-7Hq2Vx9...
 # .env.example
-SANABEL_API_KEY=
+CATALOGUE_API_KEY=
 ```
 
-> **Why now.** Once a key is in a commit, deleting the line later leaves it in history. Day 2 shows what it costs to get it out.
+> **Why now.** Deleting the line later leaves the key in history.
 
 #### [day1#small-commits-messages] One idea per commit, with a subject that says what and why
 
@@ -530,8 +515,8 @@ SANABEL_API_KEY=
 | `fix` | `Read the data folder from the project, not a drive` |
 | `changes from friday` (40 files) | five commits, one per idea |
 
-- The imperative, as a command to the code: "Add", "Ignore", "Keep"
-- Small commits make `revert` precise in session 4
+- Imperative: "Add", "Ignore", "Keep"
+- Small commits make a `revert` precise
 
 #### [day1#daily-git-loop] Status, diff, add, commit, log: five commands carry most days
 
@@ -546,7 +531,7 @@ git commit -m "Say what counts as overdue"
 git log --oneline -n 5       # the last five commits
 ```
 
-> **Read before you add.** `git add .` without `git status` first is how outputs and keys get committed.
+> **Read before you add.** A blind `git add .` is how outputs and keys get committed.
 
 #### [day1#checkpoint-3] The analyst adds output/ to .gitignore
 
@@ -590,16 +575,16 @@ Put the library project under version control with an ignore file and five small
 
 ```bash
 # file: git log --oneline --graph
-* c755138 Note the monthly schedule in the README
-* b99f2d3 Simplify the renewal rate
-* f593423 Add a Markdown format to the report
-* 0b35a88 Tidy the metrics module
-* cb1c5ae Say where the monthly logs come from
-* eeedb4f Add a README with the run command
-* 6615601 Add three months of synthetic loan logs
-* 92c3145 Read the catalogue key from the environment
-* 8b36430 Ignore outputs, exports, caches and the .env file
-* 9d95dd6 Add the monthly loans report
+* 4f2ed48 Note the monthly schedule in the README
+* ce47da9 Simplify the renewal rate
+* 2564710 Add a Markdown format to the report
+* 9cf934f Tidy the metrics module
+* a1a60bd Say where the monthly logs come from
+* 02df845 Add a README with the run command
+* c8d16cc Add three months of synthetic loan logs
+* a3875cb Read the catalogue key from the environment
+* 28afd61 Ignore outputs, exports, caches and the .env file
+* 8842383 Add the monthly loans report
 ```
 
 #### [day1#finding-a-change] Five commands find the commit behind a line
@@ -612,7 +597,7 @@ Put the library project under version control with an ignore file and five small
 | Which commit added or removed this text? | `git log -S'def loans_per_member'` |
 | Which commit message mentions it? | `git log --grep='renewal'` |
 | Who last changed each line? | `git blame loans/metrics.py` |
-| What exactly did a commit change? | `git show 0b35a88` |
+| What exactly did a commit change? | `git show 9cf934f` |
 
 #### [day1#old-versions] Any file at any commit is one command away
 
@@ -621,17 +606,17 @@ Put the library project under version control with an ignore file and five small
 ```bash
 # file: terminal
 # read it
-git show 0b35a88^:loans/metrics.py
+git show 9cf934f^:loans/metrics.py
 
-# put the whole file back as it was
-git restore --source=0b35a88^ loans/metrics.py
+# the whole file, as it was
+git restore --source=9cf934f^ loans/metrics.py
 
 # compare two commits
-git diff 0b35a88^ 0b35a88 -- loans/report.py
+git diff 9cf934f^ 9cf934f -- loans/report.py
 ```
 
-- **`0b35a88^`.** The parent: the commit just before.
-- **Whole file or one function.** Restoring the whole file also undoes the docstrings the tidy commit added. Copy the function instead.
+- **`9cf934f^`.** The parent: the commit just before.
+- **Whole file or one function.** Restoring the whole file also undoes the tidy commit's docstrings. Copy the function instead.
 
 #### [day1#undo-table] Choose the undo by where the mistake is
 
@@ -649,8 +634,8 @@ git diff 0b35a88^ 0b35a88 -- loans/report.py
 
 *Undoing shared history*
 
-- **git revert b99f2d3.** A new commit, 'Revert "Simplify the renewal rate"', applies the opposite change. Everyone pulls it like any other commit. The mistake and its fix both stay readable.
-- **git reset --hard 0b35a88.** The branch forgets the last three commits on your laptop. The membership officer still has them; his next push brings them back or is refused.
+- **git revert ce47da9.** A new commit applies the opposite change. Everyone pulls it; the mistake and its fix stay readable.
+- **git reset --hard 9cf934f.** Your branch forgets three commits. Colleagues still have them; their next push brings them back or is refused.
 
 > **Rule.** Once a commit is pushed, undo it with a new commit.
 
@@ -658,20 +643,20 @@ git diff 0b35a88^ 0b35a88 -- loans/report.py
 
 *BR01, October 2026, from the lab run*
 
-- **9.5%** after b99f2d3: 33 renewals over 348 events
+- **9.5%** after ce47da9: 33 renewals over 348 events
 - **21.2%** after the revert: 33 renewals over 156 loans
 
-A plausible number is the dangerous kind of wrong: nobody would have noticed 9.5% without the head of branch services remembering last month. Day 3 adds tests so that the next one is caught by a machine.
+A plausible number is the dangerous kind of wrong. Day 3 adds tests so that a machine catches the next one.
 
 #### [day1#checkpoint-4] The bad commit is already on the shared branch
 
 *Checkpoint*
 
-**Question:** The membership officer and the systems administrator have pulled `main`, which includes the analyst's bad commit `b99f2d3` and a later commit on top of it. How should the analyst undo the bad commit?
+**Question:** Two colleagues have pulled `main`, which holds the bad commit `ce47da9` and a later commit on top. How should the analyst undo the bad commit?
 
 - A. git reset --hard to the commit before it, then push
 - B. git commit --amend
-- C. git revert b99f2d3, then push the new commit
+- C. git revert ce47da9, then push the new commit
 - D. git restore loans/metrics.py
 
 #### [day1#lab-1-4] Recover and revert
@@ -693,15 +678,15 @@ Recover a deleted function and revert a bad commit on a supplied repository, kee
 
 *Day 1 · What to keep*
 
-- **Relative to the project.** Paths in a project are relative to it; what differs per machine comes from the environment.
-- **Small tools, joined.** Look at the data, then build one pipeline a command at a time. Exit codes say whether it worked.
+- **Relative to the project.** Paths relative to the project; what differs per machine from the environment.
+- **Small tools, joined.** Look at the data; build a pipeline one command at a time; read the exit code.
 - **Commits are for ever.** Ignore first, keys out first, small commits; undo shared work with revert.
 
 #### [day1#next] Tomorrow you work with other people's changes
 
 *Before Day 2*
 
-- If the cohort uses a Git host: create your account and add your SSH public key
+- If the cohort uses a Git host: create your account, run `ssh-keygen -t ed25519` and add the public key (`.pub`)
 - Read Pro Git, chapter 3.1, "Branches in a Nutshell"
 - Run `uv run lab.py list`: tomorrow starts from `start/2.1`, whatever you finished today
 
@@ -751,11 +736,11 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 
 *What a branch is*
 
-1. **8cac2a0** Revert "Simplify the renewal rate"
-2. **33526f2** Add the overdue rate
-3. **1426e5b** Show n/a when no returns
+1. **104c65d** Revert "Simplify the renewal rate"
+2. **4bcb551** Add the overdue rate
+3. **d2f3c42** Show n/a when no returns
 
-- **main.** Still points at `8cac2a0`.
+- **main.** Still points at `104c65d`.
 - **feature/overdue-rate.** Moves forward with each commit you make on it.
 - **HEAD.** The branch you are on: where the next commit goes.
 
@@ -773,7 +758,7 @@ git switch feature/overdue-rate        # and forward again
 git branch -v                          # every branch and its last commit
 ```
 
-> **Uncommitted work travels.** Switching with edits not committed carries them along, or refuses if they would be overwritten. Commit first.
+> **Uncommitted work travels** with you, or blocks the switch. Commit first.
 
 #### [day2#remotes-push-pull] A remote is another copy of the repository; push and fetch move commits between them
 
@@ -786,7 +771,7 @@ git branch -v                          # every branch and its last commit
 | `git fetch origin` | the remote's new commits, without touching your files |
 | `git pull` | fetch, then merge into your branch |
 
-In the labs, `hub/loans-report.git` stands for the class Git host: a bare repository with no working files, which is all a host stores.
+> **Push rejected?** The remote has commits you lack. `git pull`, run the checks, then push again.
 
 #### [day2#ssh-remote-address] A remote address over SSH uses your key; over HTTPS, a token
 
@@ -795,12 +780,12 @@ In the labs, `hub/loans-report.git` stands for the class Git host: a bare reposi
 ```bash
 # file: terminal
 git remote -v
-git remote set-url origin git@git.sanabel.example:loans/loans-report.git
-ssh -T git@git.sanabel.example
+git remote set-url origin git@git.library.example:loans/loans-report.git
+ssh -T git@git.library.example
 ```
 
 - **SSH.** The public key you added on Day 1. Nothing to type on each push.
-- **HTTPS.** An access token from the host, kept by Git's credential helper, never in a file of the project.
+- **HTTPS.** A host token, kept by Git's credential helper, never in the project.
 
 #### [day2#pull-request-is-a-request] A pull request asks to merge a branch, and keeps the conversation about it
 
@@ -834,10 +819,8 @@ BR01 shows 19.5% (31 of 159 returns late).
 
 *Reviewing and being reviewed*
 
-- **As the reviewer.** Point at a line. Say what happens and why it matters: "BR05 had no returns in September; this divides by zero." Ask, or suggest a fix. Approve when your comments are answered.
-- **As the author.** One commit per comment, on the same branch, pushed. Reply with the commit id. Disagree with a reason, not silence.
-
-> **Readable history.** The answers are commits a later reader can find with `git log`, not edits that vanish.
+- **As the reviewer.** Point at a line; say what happens and why: "BR05 had no returns in September; this divides by zero."
+- **As the author.** One commit per comment, on the same branch; reply with its id.
 
 #### [day2#overdue-rate-measured] BR05's overdue rate shows why comment 1 mattered
 
@@ -851,7 +834,7 @@ BR01 shows 19.5% (31 of 159 returns late).
 | BR05 | 52.1% |
 | BR06 | 17.0% |
 
-BR05 was closed in September: no returns at all that month, then 38 of 73 October returns late. Without comment 1, September's report stops on a division by zero.
+BR05 was closed in September: no returns, so comment 1's division by zero.
 
 #### [day2#checkpoint-1] Two reviewers left comments on your pull request
 
@@ -895,10 +878,10 @@ Open a pull request that adds an overdue-rate metric to the report and answer tw
 
 ```bash
 # file: git log --oneline --graph --all
-* 96b02e6 (origin/feature/returns-column) Add the returns column
-| * 3494e26 (origin/feature/members-column) Add the members column
+* 1370437 (origin/feature/returns-column) Add the returns column
+| * 49d0c25 (origin/feature/members-column) Add the members column
 |/
-*   2ee4598 (main) Merge pull request 1: the overdue rate
+*   439810c (main) Merge pull request 1: the overdue rate
 ```
 
 - **Membership officer.** "Members": members who borrowed that month.
@@ -908,7 +891,7 @@ Open a pull request that adds an overdue-rate metric to the report and answer tw
 
 *How Git merges*
 
-1. **Base** 2ee4598, where both started
+1. **Base** 439810c, where both started
 2. **Ours** main, now with the Members column
 3. **Theirs** the returns branch
 
@@ -922,8 +905,8 @@ Open a pull request that adds an overdue-rate metric to the report and answer tw
 
 *Two ways a merge can end*
 
-- **Fast-forward.** `main` moves to the members commit. No merge commit; the graph is a line. You cannot see later that it was a pull request.
-- **A merge commit (`--no-ff`).** A commit with two parents, "Merge pull request 2: the members column". The pull request stays visible in the history.
+- **Fast-forward.** `main` moves to the members commit. No merge commit; the pull request leaves no trace.
+- **A merge commit (`--no-ff`).** A commit with two parents; the pull request stays visible in history.
 
 > **In the labs.** Use `--no-ff`: the check reads the merge commits. Hosts offer both, plus "squash".
 
@@ -966,14 +949,14 @@ git add loans/report.py
 git commit                              # the Members column is gone, and no error says so
 ```
 
-> **The test of a resolution.** Both colleagues' changes still work after the merge. LO4's evidence is exactly that: integrated, with neither side's work lost.
+> **The test of a resolution.** Both colleagues' changes still work after the merge.
 
 #### [day2#merge-or-rebase] Rebase replays your commits on top of main; never rebase what others have pulled
 
 *The other way to integrate*
 
-- **git rebase main.** Your branch's commits are copied onto the newest main, with new ids. A straight line, and conflicts one commit at a time.
-- **The rule.** Rebase your own branch before you share it. Once others have it, new ids mean their copies disagree with yours.
+- **git rebase main.** Your commits are copied onto the newest main with new ids: a straight line.
+- **The rule.** Rebase only before you share. After that, new ids split your copy from theirs.
 
 #### [day2#fewer-conflicts] Small, short-lived branches meet fewer conflicts
 
@@ -1025,7 +1008,7 @@ In teams of three, resolve a seeded conflict between two colleagues' pull reques
 *Why "it works on my machine"*
 
 - **The interpreter.** Python 3.11 or 3.14: syntax and the standard library change.
-- **The packages.** Which ones, and which version of each: `requirements.txt` says `tabulate`, nothing more.
+- **The packages.** Which, and which version: `requirements.txt` says only `tabulate`.
 - **Their dependencies.** pytest alone brings five more packages.
 
 > **The aim of today's lab.** A clean machine installs exactly what yours has, and the report matches byte for byte.
@@ -1083,7 +1066,7 @@ cat .python-version
 3.12
 ```
 
-> **Trap from the lab run.** Without `--python 3.12`, `uv init` took the newest Python on the laptop (3.14) as the lower bound, and the pin to 3.12 then failed.
+> **Trap.** Without `--python 3.12`, `uv init` took 3.14 as the lower bound, and the pin failed.
 
 #### [day2#uv-commands] Five commands cover the life of a locked project
 
@@ -1186,17 +1169,17 @@ Lock the dependencies and rebuild the environment from nothing in a fresh folder
 
 ```bash
 # file: git log --oneline (start/2.4)
-b60dfac Add the course secret scanner
-e1941b8 Delete the borrower export
-f4d74e9 Remove the settings file from the repository
+9379e65 Add the course secret scanner
+ae575c5 Delete the borrower export
+7f2866d Remove the settings file from the repository
 ...
-f2797f9 Add the borrower export for the overdue letters
-aae981d First version of the loans report
+e62134f Add the borrower export for the overdue letters
+3be6f00 First version of the loans report
 ```
 
 ```bash
 # file: terminal
-git show aae981d:config/settings.ini | grep api_key    # the key, still there
+git show 3be6f00:config/settings.ini | grep api_key    # the key, still there
 ```
 
 #### [day2#rotate-then-clean] Rotate the secret first, then clean history, then block a repeat
@@ -1208,7 +1191,7 @@ git show aae981d:config/settings.ini | grep api_key    # the key, still there
 3. **3 · Verify** search all history again
 4. **4 · Block** a hook and the host's scanning
 
-> **Why rotation comes first.** Rewriting history cannot reach copies that already exist. A revoked key is useless in all of them.
+> **Why rotate first.** A rewrite cannot reach existing copies; a revoked key is useless in all of them.
 
 #### [day2#filter-repo] git-filter-repo removes paths from every commit; every id after them changes
 
@@ -1252,10 +1235,10 @@ repos:
 
 *The national rules behind it*
 
-- **Data Classification Policy.** Four levels: Top Secret, Secret, Restricted, Public. Data is Public only when its disclosure has no impact. The policy names encryption keys among its Top Secret examples.
-- **Personal Data Protection Law.** Borrowers' names and phone numbers are personal data: a dump in a repository is a disclosure to be reported, not only a file to delete.
+- **Data Classification Policy.** Four levels: Top Secret, Secret, Restricted, Public. Public means disclosure has no impact.
+- **Personal Data Protection Law.** Borrowers' names and phones are personal data: a dump in a repository is a disclosure to report.
 
-> **For the capstone.** Your repository is public: its data is synthetic or open, and nothing else.
+> **For the capstone.** Public repository: synthetic or open data only.
 
 #### [day2#large-outputs] A large output in a commit makes every clone pay for it, for ever
 
@@ -1269,7 +1252,7 @@ git rev-list --objects --all | git cat-file --batch-check='%(objectsize) %(rest)
 61712 data/raw/loans-2026-09.log
 ```
 
-> **Fix.** `git rm --cached` it, ignore `output/`, and rebuild it with the report. If it is already pushed, removing it from history is the same filter-repo step.
+> **Fix.** `git rm --cached` it, ignore `output/`, rebuild it. If pushed: filter-repo.
 
 #### [day2#checkpoint-4] A key has been in the history since August
 
@@ -1301,9 +1284,9 @@ Find a seeded key and a data dump in history, rotate the key and remove both fro
 
 *Day 2 · What to keep*
 
-- **Branch, request, answer.** One change per branch; a description with a command; review comments answered by commits.
+- **Branch, request, answer.** One change per branch; a command in the description; comments answered by commits.
 - **Keep both sides.** A conflict is two intents; the resolution keeps both and is checked by running it.
-- **Lock and clean.** Declare, lock, rebuild from nothing; rotate before you rewrite, then block a repeat.
+- **Lock and clean.** Declare, lock, rebuild; rotate before you rewrite.
 
 #### [day2#next] Tomorrow the report gets tests, a pipeline and a README of results
 
@@ -1366,7 +1349,7 @@ def test_renewal_rate_is_renewals_per_loan():
     assert metrics.renewal_rate(events, "BR01") == 0.25
 ```
 
-- **On commit b99f2d3.** Renewals over all events: 1 of 5, so 0.2. The test fails.
+- **On commit ce47da9.** Renewals over all events: 1 of 5, so 0.2. The test fails.
 - **After the revert.** 1 renewal over 4 loans: 0.25. The test passes.
 
 #### [day3#small-synthetic-data] Build each test's records by hand, a handful at a time
@@ -1948,7 +1931,7 @@ Close the issues you fixed, check the last pipeline run is green, rehearse an un
 
 - **Follow-up task, within two weeks:** close every issue your peer filed, and ask a second person to reproduce your repository from a clean clone; record the result in an issue
 - **Your repository stays yours:** keep the pipeline green and the README's table checked
-- **Next Academy courses:** AE-204 Software Engineering with Coding Agents, AE-205 Deploying AI Services, AE-203 Building Applications on Language Models, AE-306 Modern Data Engineering, DS-311 Data Quality, Labelling and Pipelines for Analysis; each lists this course among its prerequisites
+- **Next Academy courses:** AE-204 Software Engineering and Integration for AI Services, AE-205 Deploying AI Services, AE-203 Building Applications on Language Models, AE-306 Modern Data Engineering, DS-311 Data Quality, Labelling and Pipelines for Analysis; each lists this course among its prerequisites
 
 #### [capstone#thanks] Thank you
 

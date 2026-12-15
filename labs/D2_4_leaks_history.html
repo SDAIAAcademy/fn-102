@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 2.4 · Leaks out of history · Command Line, Git and Reproducible Projects</title>
-<meta name="generator" content="SDAIA Academy engine 1.0.2">
+<meta name="generator" content="SDAIA Academy engine 1.0.3">
 <link rel="icon" href="../_engine/icon.svg">
 <link rel="alternate" type="text/markdown" href="D2_4_leaks_history.md">
 <link rel="describedby" href="../llms.txt">
@@ -50,7 +50,7 @@ grep -rn 'D:/' scripts config</code></pre>
     <h3>Rotate the key <span class="min">3 min</span></h3>
     <pre class="code" data-file="terminal"><code class="language-bash">uv run ../keyservice.py status
 uv run ../keyservice.py rotate
-uv run ../keyservice.py try SNBL-7Hq2Vx9Lm4Rt8Wc3Nb6Kp1Zd</code></pre>
+uv run ../keyservice.py try CTLG-7Hq2Vx9Lm4Rt8Wc3Nb6Kp1Zd</code></pre>
     <p>Rotate first: the key has been readable by everyone with a clone since August. Cleaning history does not reach their copies; revoking it does.</p>
   </div>
 
@@ -65,7 +65,7 @@ git log --oneline</code></pre>
   <div class="step">
     <h3>Verify that nothing is left <span class="min">3 min</span></h3>
     <pre class="code" data-file="terminal"><code class="language-bash">git rev-list --all -- config/settings.ini exports/borrowers_2026-10.csv   # prints nothing
-git log --all -p | grep -c SNBL-7Hq2                                       # 0
+git log --all -p | grep -c CTLG-7Hq2                                       # 0
 uv run tools/scan_secrets.py --history</code></pre>
     <p>What does the scanner still report, and which row of your findings is it?</p>
   </div>
@@ -103,8 +103,8 @@ uv run ../../lab.py check 2.4</code></pre>
 </article>
 <nav class="pager"><a href="D2_3_lock_rebuild.html" rel="prev">← Previous lab</a><a href="D3_1_rate_tests.html" rel="next">Next lab →</a></nav>
 </main>
-<footer><div class="wrap">SDAIA Academy · Data &amp; AI Foundations Track · Command Line, Git and Reproducible Projects<br><span class="muted">Course version 2027.1.0 · engine 1.0.2 · built 2026-12-10 · commit 44a367d</span></div></footer>
-<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.2","build":{"at":"2026-12-10T09:38:32Z","version":"2027.1.0","commit":"44a367d"},"course":{"id":"fn-102","code":"FN-102","title":"Command Line, Git and Reproducible Projects","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-102/","repo":"SDAIAAcademy/fn-102","home":"../index.html"},"lab":{"id":"2.4","title":"Leaks out of history","summary":"Find a seeded key and a data dump in history, rotate the key and remove both from every commit, after listing all six seeded problems with a fix for each.","minutes":25,"day":2,"unit":"Day 2","session":4,"deck":"../slides/day2.html#lab-2-4","prev":"D2_3_lock_rebuild.html","next":"D3_1_rate_tests.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<footer><div class="wrap">SDAIA Academy · Data &amp; AI Foundations Track · Command Line, Git and Reproducible Projects<br><span class="muted">Course version 2027.2.0 · engine 1.0.3 · built 2026-12-15 · commit 0b44f17</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.3","build":{"at":"2026-12-15T07:52:56Z","version":"2027.2.0","commit":"0b44f17"},"course":{"id":"fn-102","code":"FN-102","title":"Command Line, Git and Reproducible Projects","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-102/","repo":"SDAIAAcademy/fn-102","home":"../index.html"},"lab":{"id":"2.4","title":"Leaks out of history","summary":"Find a seeded key and a data dump in history, rotate the key and remove both from every commit, after listing all six seeded problems with a fix for each.","minutes":25,"day":2,"unit":"Day 2","session":4,"deck":"../slides/day2.html#lab-2-4","prev":"D2_3_lock_rebuild.html","next":"D3_1_rate_tests.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
 <script src="../_engine/academy.js"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 Every number below comes from `labs/_tools/prepare_data.py` (seed 102) and from the solution runs
 (`bash labs/solutions/run_all.sh`, all twelve PASS). The kit's commit ids are fixed: start/1.4 is
-`c755138` on every machine.
+`4f2ed48` on every machine.
 
 ## The data
 
@@ -32,9 +32,9 @@ BR06 118/29/112/19/71.
 | A truncated line `2026-10-17\|BR06\|LOAN` | October | Lab 1.2, question 5; it has no trailing `\|` so `grep '\|LOAN\|'` does not count it |
 | BR05 closed in September: no events at all | September | Lab 3.1 (the empty month); the September report crashes with ZeroDivisionError until 3.1 |
 | Returns piled up when BR05 reopened | October, BR05 | The overdue rate of BR05 is 52.1% (38 of 73): a real effect of the closure, not a bug |
-| The catalogue key `SNBL-7Hq2...` in `config/settings.ini` | the folder of 1.1 and 1.3; the history of 2.4 | Lab 1.3 (moved to `.env` before the first commit), lab 2.4 (rotated and removed) |
-| The deleted `loans_per_member` | commit "Tidy the metrics module" (`0b35a88`) | Lab 1.4 |
-| The wrong renewal rate (renewals over all events) | commit "Simplify the renewal rate" (`b99f2d3`): BR01 October shows 9.5% instead of 21.2% | Lab 1.4 |
+| The catalogue key `CTLG-7Hq2...` in `config/settings.ini` | the folder of 1.1 and 1.3; the history of 2.4 | Lab 1.3 (moved to `.env` before the first commit), lab 2.4 (rotated and removed) |
+| The deleted `loans_per_member` | commit "Tidy the metrics module" (`9cf934f`) | Lab 1.4 |
+| The wrong renewal rate (renewals over all events) | commit "Simplify the renewal rate" (`ce47da9`): BR01 October shows 9.5% instead of 21.2% | Lab 1.4 |
 | Two colleagues adding a column in the same lines | branches `feature/members-column`, `feature/returns-column` | Lab 2.2 |
 | A return on the due day counted as overdue (`>=`) | branch `seeded/overdue-boundary` | Lab 3.2 (the test `test_return_on_the_due_day_is_on_time` fails) |
 
@@ -57,8 +57,8 @@ rows in place of six.
 - **1.2** As above. `set -e` with `grep -c` that finds nothing stops a script: grep exits with 1.
 - **1.3** Five commits; `git status --ignored` lists `.env`, `exports/`, `output/`. Trap: a file
   committed before it was ignored stays tracked (`git rm --cached`).
-- **1.4** `git log -S'def loans_per_member'` names `0b35a88`; `git show 0b35a88^:loans/metrics.py`
-  holds the function. `git revert b99f2d3` restores 21.2%. Reverting the tidy commit would also
+- **1.4** `git log -S'def loans_per_member'` names `9cf934f`; `git show 9cf934f^:loans/metrics.py`
+  holds the function. `git revert ce47da9` restores 21.2%. Reverting the tidy commit would also
   throw away its docstrings and is wrong.
 - **2.1** BR01 overdue rate 19.5% (31 of 159). Comment 1: `overdue_rate([])` returns None, shown n/a.
 - **2.2** Conflicts in `loans/metrics.py` (two functions at the end of the file) and
@@ -88,16 +88,16 @@ rows in place of six.
 
 The three mistakes are described on the page; they are not seeded in the kit.
 
-Reading: `2ee4598` has two parents and records that the branch was integrated, and by its message
-which pull request it was; `3b3e3e7`, `fab8817` and `c8210ac` are the branch's commits, and the
+Reading: `439810c` has two parents and records that the branch was integrated, and by its message
+which pull request it was; `4bcb551`, `d2f3c42` and `2f43e96` are the branch's commits, and the
 review comments are on the host, not in Git; a shared commit is undone by a new commit, so the
 mistake and its fix both stay readable and nobody's copy disagrees.
 
 | Mistake | Commit | Command | Why |
 |---|---|---|---|
-| A | `f593423`, the commit to undo | `git revert f593423`, then push | a new commit applies the opposite change; later commits stay and others pull it normally. `git reset --hard 0b35a88` would drop nine later commits that everyone has |
-| B | `2ee4598`, the last commit that still has the paragraph (`cb1c5ae`, where it was written, is right too) | `git show 2ee4598:README.md`, copy the paragraph back, commit, push | reverting the circulation officer's commit or restoring the whole file would also remove her troubleshooting section; a new commit with the paragraph keeps both |
-| C | `2ee4598`, the commit to go back to | fix the staging, then `git commit --amend`; or `git reset --soft HEAD~1` and commit again | the commit is on one laptop only, so replacing it rewrites nobody else's history |
+| A | `2564710`, the commit to undo | `git revert 2564710`, then push | a new commit applies the opposite change; later commits stay and others pull it normally. `git reset --hard 9cf934f` would drop nine later commits that everyone has |
+| B | `439810c`, the last commit that still has the paragraph (`a1a60bd`, where it was written, is right too) | `git show 439810c:README.md`, copy the paragraph back, commit, push | reverting the circulation officer's commit or restoring the whole file would also remove her troubleshooting section; a new commit with the paragraph keeps both |
+| C | `439810c`, the commit to go back to | fix the staging, then `git commit --amend`; or `git reset --soft HEAD~1` and commit again | the commit is on one laptop only, so replacing it rewrites nobody else's history |
 
 A full answer names the commit and the command for all three; "revert" for C, or "reset" for A,
 is the misconception to discuss.

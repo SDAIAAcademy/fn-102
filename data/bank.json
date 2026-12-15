@@ -6,7 +6,7 @@
     "code": "FN-102",
     "title": "Command Line, Git and Reproducible Projects",
     "lang": "en",
-    "version": "2027.1.0"
+    "version": "2027.2.0"
   },
   "questions": [
     {
@@ -22,7 +22,7 @@
       "correct": [
         2
       ],
-      "explanation": "A relative path is read from the working folder, and the script starts in yours: loans-report. One level up is outside the project.",
+      "explanation": "The script starts in your working folder, loans-report. One level up is outside the project.",
       "misconceptions": [
         "Believes a script runs from its own folder: it runs from the folder you were in",
         "Believes cd inside a script moves your terminal: the script has its own working folder",
@@ -52,7 +52,7 @@
       "correct": [
         0
       ],
-      "explanation": "The log is in date order, so the branches alternate. uniq -c starts a new count each time the line changes; sort brings equal codes together first.",
+      "explanation": "The log is in date order, so branches alternate. uniq -c counts runs; sort first.",
       "misconceptions": [
         "",
         "Blames the data: the codes in October are all upper case, so case is not the cause here",
@@ -82,7 +82,7 @@
       "correct": [
         3
       ],
-      "explanation": "The ignore file only applies to untracked files. A file already in a commit stays tracked, and its old versions stay in history.",
+      "explanation": "The ignore file applies only to untracked files. A tracked file stays tracked; old versions stay in history.",
       "misconceptions": [
         "Believes .gitignore deletes files: it only tells git status what to leave out",
         "Believes ignoring rewrites the past: yesterday's commit still holds the file",
@@ -102,17 +102,17 @@
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "The membership officer and the systems administrator have pulled main, which includes the analyst's bad commit b99f2d3 and a later commit on top of it. How should the analyst undo the bad commit?",
+      "prompt": "Two colleagues have pulled main, which holds the bad commit ce47da9 and a later commit on top. How should the analyst undo the bad commit?",
       "options": [
         "git reset --hard to the commit before it, then push",
         "git commit --amend",
-        "git revert b99f2d3, then push the new commit",
+        "git revert ce47da9, then push the new commit",
         "git restore loans/metrics.py"
       ],
       "correct": [
         2
       ],
-      "explanation": "A shared commit is undone with a new commit that applies the opposite change. Everyone pulls it normally, and the later commit stays.",
+      "explanation": "A new commit applies the opposite change. Everyone pulls it, and the later commit stays.",
       "misconceptions": [
         "Uses a local-only tool on shared history: the others' copies keep the commits and disagree with his",
         "Thinks amend reaches back: it only replaces the last commit, which is not the bad one",
@@ -142,7 +142,7 @@
       "correct": [
         1
       ],
-      "explanation": "The change is only in the staging area. restore --staged takes it out of the next commit and leaves the file as he edited it.",
+      "explanation": "The change is only staged. restore --staged unstages it and keeps the edit.",
       "misconceptions": [
         "Reaches for the shared-history tool: there is no commit to revert yet",
         "",
@@ -171,7 +171,7 @@
       "correct": [
         2
       ],
-      "explanation": "A pull request follows its branch: new commits pushed to it appear in the request, next to the comments they answer.",
+      "explanation": "A pull request follows its branch: new commits appear next to the comments they answer.",
       "misconceptions": [
         "Believes a review needs a fresh start: a new branch splits the conversation and loses the comments' context",
         "Bypasses review: committing to main skips the request the reviewers are reading",
@@ -201,7 +201,7 @@
       "correct": [
         3
       ],
-      "explanation": "--theirs takes the returns branch's whole file, written before the members change was on main. Nothing fails, so only reading the result shows the loss.",
+      "explanation": "--theirs takes the returns branch's whole file, which predates the Members column. Nothing fails.",
       "misconceptions": [
         "Believes a running report proves the merge: the Members column is gone without an error",
         "Mixes up the sides: theirs is the branch being merged, the returns branch",
@@ -231,7 +231,7 @@
       "correct": [
         1
       ],
-      "explanation": "A range says what is acceptable, not what was used. Only a committed lock makes the next install repeat the last one.",
+      "explanation": "A range says what is acceptable, not what was used. Only a committed lock repeats an install.",
       "misconceptions": [
         "Reads a lower bound as a pin: >= accepts every later version",
         "",
@@ -261,7 +261,7 @@
       "correct": [
         2
       ],
-      "explanation": "Only revoking the key makes every existing copy harmless. Cleaning history and adding a hook come after.",
+      "explanation": "Only revoking makes every existing copy harmless. Cleaning and a hook come after.",
       "misconceptions": [
         "Believes a new commit removes the past: the old commits still hold the key",
         "Believes rewriting reaches every copy: existing clones keep the key",
@@ -432,10 +432,10 @@
       "type": "single",
       "prompt": "The systems administrator copies the loans report to his own laptop and runs it from the project folder. The settings say data_dir = D:/LibraryShare/loans/raw. What is the best fix?",
       "options": [
-        "Change data_dir to data/raw, read relative to the project",
-        "Change data_dir to his own full path",
-        "Copy the logs to a D: drive on his laptop",
-        "Run the report from the scripts folder"
+        "Change data_dir to data/raw, so it is read relative to the project",
+        "Change data_dir to the full path of the logs folder on his own laptop",
+        "Give his laptop a D: drive and copy the logs to LibraryShare/loans/raw on it",
+        "Run the report from the scripts folder instead of the project folder"
       ],
       "correct": [
         0
@@ -462,10 +462,10 @@
       "type": "single",
       "prompt": "The analyst runs LOANS_DATA_DIR=data/raw uv run python -m loans.report --month 2026-10, then, in the same terminal, uv run python -m loans.report --month 2026-09. Which data folder does the second run use?",
       "options": [
-        "data/raw, because the variable was set earlier in this terminal",
-        "The data_dir of the settings file, because the variable was set for one command only",
-        "None: the second run fails because the variable was removed",
-        "The folder the terminal is in"
+        "data/raw, because a variable set earlier in a terminal stays set for later commands",
+        "The settings file's data_dir, because the variable was set for the first command only",
+        "None: the second run stops with an error, because LOANS_DATA_DIR is no longer set",
+        "The folder the terminal is in, since no data folder is given for the second run"
       ],
       "correct": [
         1
@@ -492,10 +492,10 @@
       "type": "single",
       "prompt": "The head of branch services wants loans per branch for October. Which pipeline gives one line per branch with its count?",
       "options": [
-        "grep '|LOAN|' loans-2026-10.log | cut -d'|' -f2 | uniq -c",
-        "grep -c '|LOAN|' loans-2026-10.log | sort | uniq",
+        "grep '|LOAN|' loans-2026-10.log | cut -d'|' -f2 | uniq -c | sort -rn",
+        "grep -c '|LOAN|' loans-2026-10.log | cut -d'|' -f2 | sort | uniq -c",
         "grep '|LOAN|' loans-2026-10.log | cut -d'|' -f2 | sort | uniq -c",
-        "cut -d'|' -f2 loans-2026-10.log | sort | uniq -c"
+        "cut -d'|' -f2 loans-2026-10.log | sort | uniq -c | sort -rn"
       ],
       "correct": [
         2
@@ -522,9 +522,9 @@
       "type": "single",
       "prompt": "A monthly script starts with set -e. Its third line is grep -c 'br0' data/raw/loans-2026-10.log, and October has no lower-case codes. What happens?",
       "options": [
-        "It prints 0 and goes on",
-        "It prints nothing and goes on",
-        "It stops with a syntax error",
+        "It prints 0 and goes on, because a count of zero is a normal grep result",
+        "It prints nothing and goes on, because grep -c has no line to count",
+        "It stops with a syntax error at the third line and prints nothing",
         "It prints 0 and stops, because grep exits with 1 when nothing matches"
       ],
       "correct": [
@@ -582,10 +582,10 @@
       "type": "single",
       "prompt": "You edit loans/metrics.py and README.md, then run git add README.md and git commit -m \"Say how to run the report\". Where is the change to metrics.py now?",
       "options": [
-        "In the commit, with the README",
-        "Only in the working tree, not staged and not committed",
-        "In the staging area, waiting for the next commit",
-        "Lost: git commit discards unstaged changes"
+        "In the new commit, together with the change to README.md",
+        "Only in the working tree: not staged and not committed",
+        "In the staging area, waiting to go into the next commit",
+        "Lost: git commit throws away every change it did not take"
       ],
       "correct": [
         1
@@ -612,10 +612,10 @@
       "type": "single",
       "prompt": "The key in config/settings.ini went into the first commit. The analyst then adds config/settings.ini to .gitignore and deletes the key line. Is the key still a problem?",
       "options": [
-        "No: the ignore file hides it",
-        "No: the line is deleted",
+        "No: once the file is in .gitignore, Git hides it in every commit, the first one too",
+        "No: the key line is deleted, so the next commit removes it from the history",
         "Yes: it is still in the first commit, which anyone with the repository can read",
-        "Yes, but only until the next push"
+        "Yes, but only until the next push, which replaces the old commits on the host"
       ],
       "correct": [
         2
@@ -640,17 +640,17 @@
     {
       "id": "fn102-d1-revert-shared",
       "type": "single",
-      "prompt": "Commit b99f2d3 broke the renewal rate. It was pushed on Sunday and two colleagues have committed on top of it since. What should the analyst run?",
+      "prompt": "Commit ce47da9 broke the renewal rate. It was pushed on Sunday and two colleagues have committed on top of it since. What should the analyst run?",
       "options": [
-        "git reset --hard b99f2d3^ and push",
+        "git reset --hard ce47da9^ and push",
         "git commit --amend",
-        "git restore --source=b99f2d3^ .",
-        "git revert b99f2d3 and push"
+        "git restore --source=ce47da9^ .",
+        "git revert ce47da9 and push"
       ],
       "correct": [
         3
       ],
-      "explanation": "revert adds a new commit that undoes b99f2d3 and keeps everyone's later commits.",
+      "explanation": "revert adds a new commit that undoes ce47da9 and keeps everyone's later commits.",
       "misconceptions": [
         "Uses a local-only undo on shared history: the colleagues' commits are thrown away",
         "Believes amend reaches older commits: it replaces only the last one",
@@ -673,9 +673,9 @@
       "prompt": "The function loans_per_member has disappeared from loans/metrics.py. Which command names the commit that removed it?",
       "options": [
         "git log -S'def loans_per_member' -- loans/metrics.py",
-        "git status",
-        "git diff",
-        "git log --grep='loans_per_member'"
+        "git status --untracked-files=no -- loans/metrics.py",
+        "git diff --staged -- loans/metrics.py",
+        "git log --oneline --grep='loans_per_member' -- loans/metrics.py"
       ],
       "correct": [
         0
@@ -684,7 +684,7 @@
       "misconceptions": [
         "",
         "Believes status shows history: it shows uncommitted changes only",
-        "Believes diff searches history: without arguments it shows uncommitted changes",
+        "Believes diff searches history: without a commit id it compares only changes not yet committed",
         "Searches the messages: the deleting commit may not mention the function"
       ],
       "lo": [
@@ -700,12 +700,12 @@
     {
       "id": "fn102-d1-parent",
       "type": "single",
-      "prompt": "In git show 0b35a88^:loans/metrics.py, what does 0b35a88^ name?",
+      "prompt": "In git show 9cf934f^:loans/metrics.py, what does 9cf934f^ name?",
       "options": [
-        "The commit after 0b35a88",
-        "The parent of 0b35a88: the commit just before it",
-        "The first commit of the repository",
-        "The branch 0b35a88 is on"
+        "The commit after 9cf934f: the next one made on the same branch",
+        "The parent of 9cf934f: the commit just before it in history",
+        "The first commit of the repository, where the history starts",
+        "The branch that 9cf934f is on, read at its newest commit"
       ],
       "correct": [
         1
@@ -732,10 +732,10 @@
       "type": "single",
       "prompt": "The analyst runs git switch -c feature/overdue-rate on main and makes two commits. What does main point at now?",
       "options": [
-        "The second of his new commits",
-        "A copy of the files from before the branch",
-        "The commit it pointed at before he created the branch",
-        "Nothing until he merges"
+        "The newer of his two commits, since main follows every commit",
+        "A saved copy of the files as they were before the branch",
+        "The same commit it pointed at before he created the branch",
+        "Nothing: main is empty until he merges the branch into it"
       ],
       "correct": [
         2
@@ -762,9 +762,9 @@
       "type": "single",
       "prompt": "After the circulation officer's pull request is merged with a merge commit, what does Git itself keep of it?",
       "options": [
-        "The review comments and approvals",
-        "Nothing: pull requests exist only on the host",
-        "Only the description, as a file",
+        "The review comments and approvals, stored with the branch's commits",
+        "Nothing: a pull request lives on the host, so Git keeps no trace of it",
+        "Only the description, saved as a file in the repository",
         "The merge commit with two parents, and the branch's commits"
       ],
       "correct": [
@@ -793,10 +793,10 @@
       "type": "single",
       "prompt": "The head of branch services comments on your pull request: 'Call the column Overdue rate.' How do you answer so that the history shows it?",
       "options": [
-        "Commit the rename on the same branch with a message that says so, push, and reply with the commit id",
-        "Edit the file on the host's web page without a message",
-        "Open a second pull request with the rename",
-        "Reply 'done' and rename it after the merge"
+        "Commit the rename on the same branch, push it, and reply with the commit id",
+        "Edit the column name on the host's web page and save it with no commit message",
+        "Open a second pull request from a new branch that holds only the rename",
+        "Reply 'done' to the comment and make the rename after the merge"
       ],
       "correct": [
         0
@@ -853,10 +853,10 @@
       "type": "single",
       "prompt": "During the merge of the returns branch into main, loans/report.py shows <<<<<<< HEAD, a HEADER with Members, =======, a HEADER with Returns, >>>>>>> origin/feature/returns-column. What is the correct resolution?",
       "options": [
-        "Keep the line under HEAD",
-        "Keep the line under =======",
-        "Write one HEADER with both Members and Returns, delete the markers, run the report",
-        "Keep both HEADER lines and delete only the markers"
+        "Keep the HEADER line under HEAD, the one with Members, and delete the markers",
+        "Keep the HEADER line under =======, the one with Returns, and delete the markers",
+        "Write one HEADER with Members and Returns, delete the markers, run the report",
+        "Keep both HEADER lines one after the other and delete only the markers"
       ],
       "correct": [
         2
@@ -883,10 +883,10 @@
       "type": "single",
       "prompt": "The membership officer's branch is on the host and the circulation officer has based her work on it. He wants a straight history and runs git rebase main, then pushes with --force. What is the problem?",
       "options": [
-        "Nothing: rebase only tidies the graph",
-        "The push removes main's commits",
-        "Rebase deletes the conflicts, so his changes are lost",
-        "His commits get new ids, so her work now builds on commits that no longer exist on the host"
+        "Nothing: rebase only tidies the graph, and the commits stay the same as before",
+        "The force-push to his branch also removes main's newest commits from the host",
+        "Rebase throws away the conflicting lines, so some of his changes are lost",
+        "His commits get new ids, so her work builds on commits the host no longer has"
       ],
       "correct": [
         3
@@ -944,10 +944,10 @@
       "type": "single",
       "prompt": "The systems administrator added python-dateutil to pyproject.toml and committed, but did not run uv lock. In CI, uv sync --locked fails. Why is that failure useful?",
       "options": [
-        "It is not: --frozen would have been better",
-        "It shows that the lock no longer describes the declared dependencies, before anyone installs something untested",
-        "It shows that python-dateutil does not exist",
-        "It shows that the runner has no network"
+        "It is not useful: uv sync --frozen would have installed the project from the old lock without stopping",
+        "It shows that the lock no longer matches pyproject.toml, before anyone installs untested versions",
+        "It shows that python-dateutil cannot be found on the package index the runner uses",
+        "It shows that the runner has no network access, so it cannot download the packages"
       ],
       "correct": [
         1
@@ -974,10 +974,10 @@
       "type": "single",
       "prompt": "Which of these belong in the loans report's repository?",
       "options": [
-        ".venv and uv.lock",
-        "pyproject.toml and .venv",
-        "pyproject.toml, uv.lock and .python-version",
-        "uv.lock only"
+        "uv.lock, .python-version and the .venv folder",
+        "pyproject.toml, .python-version and the .venv folder",
+        "pyproject.toml, uv.lock and the .python-version file",
+        "uv.lock only, since it already lists every package"
       ],
       "correct": [
         2
@@ -1034,10 +1034,10 @@
       "type": "single",
       "prompt": "A catalogue key has been in the repository's history for three months and the repository has been cloned by six people. Which order is right?",
       "options": [
-        "Rotate the key, rewrite history, verify, then add a hook",
-        "Rewrite history, force-push, then rotate the key",
-        "Add a hook, then rotate the key",
-        "Delete the key in a new commit, then rotate it"
+        "Rotate the key, rewrite history, verify it is gone, then add a hook",
+        "Rewrite history with git-filter-repo, force-push, then rotate the key",
+        "Add a pre-commit hook that blocks keys, then rotate the key",
+        "Delete the key line in a new commit, push it, then rotate the key"
       ],
       "correct": [
         0
@@ -1064,10 +1064,10 @@
       "type": "single",
       "prompt": "Under the national Data Classification Policy, which data may a public capstone repository hold?",
       "options": [
-        "Any data the participant collected at work",
+        "Any data the participant collected at work for the project",
         "Only data classified Public, such as synthetic or open data",
-        "Restricted data, if names are removed",
-        "Secret data, if the repository is renamed"
+        "Restricted data, once the borrowers' names and phone numbers are removed",
+        "Secret data, if the repository is renamed so that nobody can find it"
       ],
       "correct": [
         1
@@ -1094,10 +1094,10 @@
       "type": "single",
       "prompt": "You are writing a unit test for overdue_rate. Which test data is best?",
       "options": [
-        "The full October log, expecting the rate the report printed last month",
-        "A random sample of 100 real returns, expecting a rate near 20%",
+        "The full October log of all six branches, expecting the rate the report printed last month",
+        "A random sample of 100 real returns from the logs, expecting a rate near 20%",
         "Two returns written by hand in the test, one late and one on time, expecting 0.5",
-        "No data: check that the function returns a number"
+        "No data at all: check only that the function returns a number between 0 and 1"
       ],
       "correct": [
         2
@@ -1154,10 +1154,10 @@
       "type": "single",
       "prompt": "uv run pytest prints \"no tests ran\" and exits with code 5. What does that mean?",
       "options": [
-        "pytest collected no test: the file or function names do not match what it looks for",
-        "Five tests failed",
-        "The tests passed but slowly",
-        "The lock file is out of date"
+        "pytest collected no test: the file or function names are not what it looks for",
+        "Five tests failed: pytest's exit code is the number of tests that failed",
+        "The tests passed, but too slowly for pytest to print a result for each one",
+        "The lock file is out of date, so uv stopped pytest before any of the tests ran"
       ],
       "correct": [
         0
@@ -1184,10 +1184,10 @@
       "type": "single",
       "prompt": "The analyst writes a test for the empty month and it passes the first time he runs it, before he has changed any code. What should he do?",
       "options": [
-        "Commit it: a passing test is the goal",
-        "Check that the test really exercises the empty month, since the code at that point still crashes",
-        "Delete it: the code must already be correct",
-        "Run it again until it fails"
+        "Commit it as it is: a test that passes the first time it runs is exactly the goal",
+        "Check that the test really calls the code with an empty month, since that code still crashes",
+        "Delete it: a test that passes before any change shows the code already handles the empty month",
+        "Run it again a few times until it fails, since a new test can pass by chance at first"
       ],
       "correct": [
         1
@@ -1214,10 +1214,10 @@
       "type": "single",
       "prompt": "Why does the pipeline install with uv sync --locked rather than uv sync?",
       "options": [
-        "--locked is faster on a runner",
-        "--locked upgrades every package to its latest version",
-        "--locked installs exactly the committed lock, or stops if it no longer matches pyproject.toml",
-        "--locked is needed to run pytest"
+        "--locked makes the install faster on a fresh runner that has no packages cached yet",
+        "--locked upgrades every package to its newest version before the tests run",
+        "--locked installs exactly the committed lock, or stops if the lock is out of date",
+        "--locked is required by pytest, which runs only in a locked environment"
       ],
       "correct": [
         2
@@ -1245,10 +1245,10 @@
       "type": "single",
       "prompt": "A pipeline on the membership officer's branch fails at step 4, uv run pytest, naming test_return_on_the_due_day_is_on_time. What is the best first action?",
       "options": [
-        "Rerun the pipeline until it passes",
-        "Remove the failing test so the branch can merge",
-        "Upgrade pytest",
-        "Read the diff of the function the test covers, starting with the comparison against the due date"
+        "Rerun the pipeline until step 4 passes, then merge the branch",
+        "Remove the failing test so that step 4 passes and the branch can merge",
+        "Upgrade pytest in pyproject.toml and the lock, then run the pipeline again",
+        "Read the branch's diff of the function that the failing test covers"
       ],
       "correct": [
         3
@@ -1275,10 +1275,10 @@
       "type": "single",
       "prompt": "The membership officer created his branch on Monday. The pipeline file was added to main on Tuesday. On Wednesday his branch shows no pipeline run at all. Why?",
       "options": [
-        "His branch does not contain the workflow file; merging main into it brings the file in",
-        "Pipelines run only on main",
-        "The runner skips branches older than a day",
-        "He must enable the pipeline separately for each branch"
+        "His branch has no workflow file yet; merging main into it brings the file in",
+        "Pipelines run only on main, and a branch is checked only when it is merged",
+        "The runner skips branches that are older than a day, to save machine time",
+        "He must turn the pipeline on for his branch in the host's settings page first"
       ],
       "correct": [
         0
@@ -1306,10 +1306,10 @@
       "type": "single",
       "prompt": "Which README line lets a peer check BR01's October overdue rate?",
       "options": [
-        "\"BR01's overdue rate is 19.5%, reviewed by the head of branch services.\"",
+        "\"BR01's overdue rate is 19.5%, as reviewed and approved by the head of branch services.\"",
         "\"BR01's overdue rate is 19.5%: uv run python -m loans.report --month 2026-10, at v1.0.0.\"",
-        "\"BR01's overdue rate is 19.5% (screenshot below).\"",
-        "\"BR01's overdue rate is 19.497%.\""
+        "\"BR01's overdue rate is 19.5%: see the screenshot of the report's output below.\"",
+        "\"BR01's overdue rate is 19.497%, given to three decimal places.\""
       ],
       "correct": [
         1
@@ -1336,10 +1336,10 @@
       "type": "single",
       "prompt": "The circulation officer fixes the renewal rate. The README's results table was pasted from the old output. What keeps the README from going stale unnoticed?",
       "options": [
-        "Asking reviewers to read the table carefully",
-        "Rounding all numbers to whole percents so they change less",
-        "A checker that reruns the command in the README's marker and compares it with the table, run before each release",
-        "Moving the table to a separate document"
+        "Asking every reviewer of a pull request to read the table carefully against the report's output",
+        "Rounding all the numbers to whole percents, so that small fixes change fewer of them",
+        "A checker that reruns the README's command and compares its output with the table",
+        "Moving the results table out of the README into a separate document in the repository"
       ],
       "correct": [
         2
@@ -1397,9 +1397,9 @@
       "prompt": "Reproducing the systems administrator's README, step 4 fails with ModuleNotFoundError. You know python -m visits.report works. What do you do?",
       "options": [
         "Use -m to go on, and file an issue with the command, the error and the workaround",
-        "Use -m and say nothing: the step works now",
-        "Edit the README on main yourself",
-        "Stop the reproduction"
+        "Use -m to go on and report nothing, because the step works once you know the fix",
+        "Correct step 4 in the README yourself and push the change straight to main",
+        "Stop the reproduction there and report that the README cannot be followed at all"
       ],
       "correct": [
         0
@@ -1426,10 +1426,10 @@
       "type": "single",
       "prompt": "In a fresh clone, uv sync --locked fails. You run uv run pytest next, and it passes. Afterwards git status shows uv.lock as modified. What happened?",
       "options": [
-        "pytest wrote its results into uv.lock",
-        "uv run updated the lock to match pyproject.toml before running, so you tested versions nobody committed",
-        "The clone was damaged",
-        "Git changed the line endings of uv.lock only"
+        "pytest wrote the results of the passing tests into uv.lock, as a record of the run",
+        "uv run relocked to match pyproject.toml, so you tested versions nobody committed",
+        "The clone was damaged, so uv.lock arrived different from the one in the repository",
+        "Git rewrote only the line endings of uv.lock while the tests were running"
       ],
       "correct": [
         1
@@ -1456,10 +1456,10 @@
       "type": "single",
       "prompt": "Which issue lets the systems administrator fix his README without asking you anything?",
       "options": [
-        "\"The install doesn't work on my laptop.\"",
-        "\"Steps 2, 4 and 5 are all broken, please fix.\"",
+        "\"The install doesn't work on my laptop. I followed the README step by step and it still fails. Please help.\"",
+        "\"Steps 2, 4 and 5 all fail on a clean machine: the install, the run command and the BR03 table. Please fix.\"",
         "\"Step 2: uv sync --locked printed: the lockfile needs to be updated. The README says it installs from the lock.\"",
-        "\"Please use Poetry instead of uv.\""
+        "\"Please switch the project from uv to Poetry, which installs packages in a way my team already knows.\""
       ],
       "correct": [
         2
@@ -1470,6 +1470,493 @@
         "Bundles three problems into one issue that cannot be closed piece by piece",
         "",
         "Proposes a change of tool instead of reporting the failure"
+      ],
+      "lo": [
+        "LO5",
+        "LO6"
+      ],
+      "day": 3,
+      "session": 4,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "fn102-d1-script-working-folder",
+      "type": "single",
+      "prompt": "A data analyst keeps a project in a folder named loans-report. The script scripts/build.sh reads data/raw/loans-2026-10.log through a relative path. Yesterday a colleague ran bash scripts/build.sh from loans-report, and it worked. Today the analyst opens a terminal in loans-report/scripts and runs bash build.sh. It stops with \"No such file or directory\". The log file has not moved. What is the most likely cause?",
+      "options": [
+        "Relative paths are read from the working folder, which is now scripts instead of loans-report.",
+        "The log file lost its read permission after the colleague's run, so the script cannot open it.",
+        "Relative paths are read from the script's own folder, so the path now needs a leading ../ part.",
+        "The PATH variable does not list the data folder, so the shell can no longer find the log file."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A relative path is read from the working folder of the running program. From loans-report, data/raw/loans-2026-10.log exists; from loans-report/scripts it means scripts/data/raw/loans-2026-10.log, which does not exist. The lasting fix is cd \"$(dirname \"$0\")/..\" at the top of the script, so that it works from any folder.",
+      "misconceptions": [
+        "",
+        "Blames permissions: a permission problem prints \"Permission denied\", not \"No such file or directory\"",
+        "Believes paths are read from the script's folder: then the colleague's run would have failed too",
+        "Confuses PATH, which lists folders of programs, with the place where data files are looked up"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 1,
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "fn102-d1-uniq-runs",
+      "type": "single",
+      "prompt": "A circulation officer wants one loan total per branch. The log is kept in date order, and the branch column of its six loan lines reads:\nLine 1: BR01;\nLine 2: BR01;\nLine 3: BR02;\nLine 4: BR01;\nLine 5: BR02;\nLine 6: BR02.\nShe cuts out the branch column and pipes these six values straight into uniq -c, without sorting them first. Which output does she get?",
+      "options": [
+        "Two rows with one total per branch: BR01 with 3 loans and BR02 with 3 loans.",
+        "Four rows sorted by code: BR01 2, BR01 1, BR02 1 and BR02 2.",
+        "Four rows in the order of the log: BR01 2, BR02 1, BR01 1 and BR02 2.",
+        "Six rows with a count of 1 each, because uniq -c groups lines only when -d is also given."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "uniq -c counts runs of equal neighbouring lines and prints them in input order. The runs are BR01 BR01 (2), BR02 (1), BR01 (1), BR02 BR02 (2): four rows. With sort before uniq -c she would get BR01 3 and BR02 3.",
+      "misconceptions": [
+        "Believes uniq counts a value across the whole input: it only joins neighbouring lines",
+        "Believes uniq sorts its output: it keeps the order of the input",
+        "",
+        "Confuses -c with -d: -c alone already groups equal neighbours and counts them"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 1,
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "fn102-d1-set-e-grep",
+      "type": "single",
+      "prompt": "A short script starts with set -e and has six commands. Command 3 is grep -c '|LOST|' loans-2026-10.log, which counts lost items. No item was lost in October, so grep prints 0. Commands 4 to 6 write the summary file. The analyst runs the script and then types echo $? straight away. How many of the six commands run, and what does echo $? print?",
+      "options": [
+        "All 6 commands run, and echo $? prints 0, because grep printed a valid count.",
+        "All 6 commands run, and echo $? prints 1, because set -e reports a failure only at the end.",
+        "3 commands run, and echo $? prints 1, because grep exits with 1 when no line matches.",
+        "3 commands run, and echo $? prints 0, which is the count that grep printed on the screen."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "grep exits with 1 when no line matches, even with -c and a printed 0. set -e stops the script at the first command with a non-zero exit code, so commands 1 to 3 run and 4 to 6 do not, and the script's exit code is 1. When zero matches is a valid answer, write grep -c ... || true.",
+      "misconceptions": [
+        "Reads the printed 0 as success: the exit code, not the output, says whether grep matched",
+        "Believes set -e only reports at the end: it stops at the first failing command",
+        "",
+        "Confuses the count grep prints with the exit code the shell keeps in $?"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 1,
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "fn102-d1-ignore-tracked-two",
+      "type": "multi",
+      "prompt": "The last commit of a project tracks two files:\nTracked: loans/report.py;\nTracked: output/report-2026-09.csv.\nThe analyst then commits a .gitignore with two lines, output/ and .env. After that he edits loans/report.py and creates .env with a key. The report rewrites output/report-2026-09.csv with new figures and writes a new output/report-2026-10.csv. Which TWO files does git status list as changed or new? (Choose TWO.)",
+      "options": [
+        "loans/report.py, listed as modified because it is tracked and was edited.",
+        "output/report-2026-10.csv, listed as untracked because it is a new file in output/.",
+        "output/report-2026-09.csv, listed as modified because a tracked file stays tracked.",
+        ".env, listed as untracked because it was created after the ignore file was committed."
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "An ignore rule only hides untracked files. loans/report.py is tracked and edited, so it is modified. output/report-2026-09.csv was tracked before the rule existed, so it stays tracked and shows as modified. output/report-2026-10.csv and .env are untracked and match a rule, so git status hides them. git rm --cached untracks the old output.",
+      "misconceptions": [
+        "",
+        "Forgets that output/ is ignored: a new untracked file there is hidden",
+        "",
+        "Believes timing matters: an ignore rule hides any matching untracked file, whenever it was made"
+      ],
+      "lo": [
+        "LO1",
+        "LO2"
+      ],
+      "day": 1,
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "fn102-d1-revert-shared-case",
+      "type": "single",
+      "prompt": "A library network keeps its monthly loans report in a repository with one shared branch, main, on a shared Git host. Three colleagues pull main every morning. On Monday the analyst pushed commit 4e1a5c0, which changed how the renewal rate is computed. On Tuesday the membership officer pushed commit 7b2c9d1 on top of it. It adds a Markdown output that the branch heads now use. On Wednesday the head of branch services sees one branch's renewal rate fall from 21.2% to 9.5%. The analyst checks that branch's October figures: 33 renewals, 156 loans and 348 events of all kinds. The data protection officer has one rule: nothing already shared is rewritten. What should the analyst do?",
+      "options": [
+        "Run git reset --hard to the commit before 4e1a5c0, then push to main with --force.",
+        "Run git commit --amend on 4e1a5c0 to fix the formula, then push the amended commit.",
+        "Run git restore --source=4e1a5c0^ on all files, commit the result and push it to main.",
+        "Run git revert 4e1a5c0, check that 33 / 156 gives 21.2% again, and push the new commit."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "33 / 348 = 9.5% divides by every event; 33 / 156 = 21.2% divides by loans, the agreed rate, so 4e1a5c0 is the bad commit. It is shared and has a later commit on top. git revert adds a new commit with the opposite change, keeps 7b2c9d1 and rewrites nothing.",
+      "misconceptions": [
+        "Rewrites shared history and also throws away 7b2c9d1, against the data protection officer's rule",
+        "Believes amend reaches back: it only replaces the last commit, and pushing it still rewrites history",
+        "Restores every file to before 4e1a5c0, which also removes the Markdown output of 7b2c9d1",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 4,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "fn102-d2-rejected-push-count",
+      "type": "single",
+      "prompt": "An analyst has 3 new commits on her local main. Her git push is rejected, because the remote contains work she does not have. A git fetch shows 2 new commits on origin/main from the membership officer. Her Git is set to merge when she pulls. She runs git pull, which merges without a conflict, runs the tests and pushes again. How many new commits does this push add to origin/main?",
+      "options": [
+        "3 commits: only her own, because git pull places them on top of the fetched ones.",
+        "4 commits: her own 3 plus the merge commit that git pull made to join both lines.",
+        "5 commits: her own 3 plus the 2 fetched ones, because a push sends her whole branch.",
+        "6 commits: her own 3, the 2 fetched ones and the merge commit that joins them."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "git pull is git fetch followed by git merge. The remote already has the 2 fetched commits. The merge creates 1 merge commit with two parents. The push adds 3 + 1 = 4 commits. A rejected push is never answered with --force on a shared branch.",
+      "misconceptions": [
+        "Describes a rebase: when Git is set to merge, git pull adds a merge commit",
+        "",
+        "Forgets that the remote already holds the 2 fetched commits, and forgets the merge commit",
+        "Counts the fetched commits as new to the remote, which already holds them"
+      ],
+      "lo": [
+        "LO4",
+        "LO1"
+      ],
+      "day": 2,
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "fn102-d2-fetch-before-merge",
+      "type": "single",
+      "prompt": "A data analyst wants to read the 4 new commits on origin/main before any of them changes her branch or her files. Which command should she run first?",
+      "options": [
+        "git pull, which downloads the commits and shows them without merging them into her branch.",
+        "git push, which compares her branch with the remote and lists the commits she is missing.",
+        "git fetch origin, which downloads the commits and leaves her branch and her files as they are.",
+        "git clone into the same folder, which refreshes the remote branches and keeps her own work."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "git fetch updates origin/main and nothing else. She can read the new commits with git log main..origin/main and merge when she is ready. git pull is git fetch followed by a merge into the current branch.",
+      "misconceptions": [
+        "Believes pull only downloads: it fetches and then merges into the current branch",
+        "Believes push compares: it sends commits, and is refused when the remote has commits you lack",
+        "",
+        "Believes clone refreshes: it makes a new copy and refuses a folder that is not empty"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 2,
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "fn102-d2-three-way-lines",
+      "type": "single",
+      "prompt": "Two branches started from the same commit and changed loans/settings.py. The common base, main and the feature branch hold these values:\nLine 12: base TITLE = \"Loans\"; main \"Monthly loans\"; branch \"Loans\".\nLine 30: base ROUND = 1; main 1; branch 2.\nLine 48: base SEP = \",\"; main \";\"; branch \"|\".\nLine 66: base LIMIT = 30; main 21; branch 21.\nThe analyst merges the branch into main. Which lines stop the merge with a conflict?",
+      "options": [
+        "Lines 12, 30 and 48, because main and the branch hold different values on each of them.",
+        "Only line 48, because both sides changed it from the base, and each changed it differently.",
+        "Lines 48 and 66, because both sides changed them from the base, whatever the new values are.",
+        "No line, because Git keeps the value on main whenever the two sides disagree on a line."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A three-way merge compares each side with the base. Line 12 changed on main only, so main's value is kept. Line 30 changed on the branch only, so the branch's value is taken. Line 66 changed the same way on both sides, so 21 is taken once. Only line 48 changed differently on both sides: 1 conflict for a person to decide.",
+      "misconceptions": [
+        "Compares only the two sides: with the base, a change on one side merges cleanly",
+        "",
+        "Forgets that the same change on both sides is taken once without a conflict",
+        "Believes main wins: Git never picks a side for lines changed differently on both"
+      ],
+      "lo": [
+        "LO4",
+        "LO1"
+      ],
+      "day": 2,
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "fn102-d2-lock-fee-case",
+      "type": "single",
+      "prompt": "A library network pays partner libraries SAR 2.50 for each inter-library loan. A small Python project writes the monthly fee file. Its pyproject.toml declares pandas>=2.1 and tabulate>=0.9, and no lock file is committed. In March the analyst's laptop wrote 1,650 loans and a total of SAR 4,125.00. In April the systems administrator rebuilt the project on a new server and ran it on the same March data. The total is the same, but the amounts now print without decimals, and the finance officer's import rejects the file. The laptop has pandas 2.1.4; the server installed pandas 2.3.1 and a newer tabulate. The finance officer wants one change that makes every future machine install what the laptop has. Which change meets the request?",
+      "options": [
+        "Raise the ranges to pandas>=2.3 and tabulate>=0.10, so that every machine starts from the newer versions.",
+        "Copy the laptop's .venv folder to the server each month, so that both use the same installed packages.",
+        "Pin the versions the laptop used, commit the uv.lock this writes, and install with uv sync --locked.",
+        "Check on the server that 1,650 times SAR 2.50 gives SAR 4,125.00 before each export."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "1,650 x SAR 2.50 = SAR 4,125.00 on both machines, so the data and the arithmetic are fine; the difference is the environment. A range says what is acceptable, not what was used. A committed lock records exact versions and hashes, and uv sync --locked installs exactly those on any machine.",
+      "misconceptions": [
+        "A higher lower bound still floats: next year's install gets whatever is newest then",
+        "A .venv holds paths of one machine and is rebuilt from the lock, never copied or committed",
+        "",
+        "Checks the total, which was never wrong: the format changed with the package versions"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 2,
+      "session": 3,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "fn102-d2-locked-out-of-date",
+      "type": "single",
+      "prompt": "A developer adds pyarrow>=17 to pyproject.toml by hand and pushes, but does not update uv.lock. What does uv sync --locked do on the next install?",
+      "options": [
+        "It stops with an error, because the lock no longer matches what pyproject.toml declares.",
+        "It installs the newest pyarrow and writes that version into uv.lock for the next install.",
+        "It installs only the packages already in uv.lock and leaves pyarrow out without a warning.",
+        "It installs pyarrow 17 exactly, because --locked turns every lower bound into a fixed pin."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "--locked asserts that uv.lock is up to date with pyproject.toml and fails when it is not, which is what a pipeline wants. The developer runs uv lock (or uv add pyarrow) and commits the new lock.",
+      "misconceptions": [
+        "",
+        "Describes uv sync without --locked, which updates the lock as it installs",
+        "Describes --frozen, which installs the lock without checking it against pyproject.toml",
+        "Believes --locked pins ranges: it only refuses a lock that is out of date"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 2,
+      "session": 3,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "fn102-d2-public-leaks-two",
+      "type": "multi",
+      "prompt": "Before a project is made public, a reviewer lists its files:\nconfig/settings.ini: an application programming interface (API) key that works today;\ndata/sample/loans-synthetic.csv: 200 made-up rows, 14 KB;\nexports/borrowers-2026-10.csv: 1,240 rows of borrower names and phone numbers;\n.env.example: the variable name LIB_API_KEY with no value;\nREADME.md: the run command and the expected total of 640 loans.\nWhich TWO files must leave the repository before it is public? (Choose TWO.)",
+      "options": [
+        "data/sample/loans-synthetic.csv, because any data file in a public repository is a leak.",
+        "config/settings.ini, because a working key lets anyone call the service in the project's name.",
+        ".env.example, because the name of the key's variable tells an attacker where to look.",
+        "exports/borrowers-2026-10.csv, because names and phone numbers are personal data under the Personal Data Protection Law."
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "A public repository is publication. A working key is a secret, and borrower names and phone numbers are personal data under the Personal Data Protection Law. Synthetic sample data and an empty .env.example belong in the repository. If either file was ever committed, revoke the key first, then clean the history.",
+      "misconceptions": [
+        "Treats synthetic sample data as a leak: it is what lets a stranger rebuild and test",
+        "",
+        "Treats a variable name as a secret: .env.example holds no value and is meant to be committed",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 4,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "fn102-d3-test-expected-value",
+      "type": "single",
+      "prompt": "An analyst writes a unit test for the overdue rate: late returns divided by all returns, as a percentage with one decimal. A return is late only when it comes back after its due date. She builds six returns by hand:\nReturn 1: due 2026-10-05, back 2026-10-04;\nReturn 2: due 2026-10-05, back 2026-10-09;\nReturn 3: due 2026-10-12, back 2026-10-12;\nReturn 4: due 2026-10-12, back 2026-10-20;\nReturn 5: due 2026-10-19, back 2026-10-18;\nReturn 6: due 2026-10-19, back 2026-10-22.\nWhich value should the test expect?",
+      "options": [
+        "66.7: 4 of the 6 returns are late.",
+        "33.3: 2 of the 6 returns are late.",
+        "100.0: 3 late returns for 3 returns on time.",
+        "50.0: 3 of the 6 returns are late."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Late returns: 2 (day 9 after day 5), 4 (day 20 after day 12) and 6 (day 22 after day 19). Return 3 came back on its due date, so it is not late. 3 / 6 = 50.0%. A hand-built case with a known answer, including the due-date boundary, makes a good test.",
+      "misconceptions": [
+        "Counts a return on its due date as late",
+        "Adds a grace period that the definition does not have",
+        "Divides late returns by on-time returns instead of by all returns",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 3,
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "fn102-d3-test-first-zero",
+      "type": "single",
+      "prompt": "The overdue rate divides late returns by returns. In September one branch was closed for repairs and had 0 returns, so the report crashed with ZeroDivisionError. The team agrees that the report should show n/a for a branch with no returns. The analyst wants the fix to stay fixed after later changes. What should she do first?",
+      "options": [
+        "Write a test with 0 returns that expects n/a, watch it fail, and then fix the function.",
+        "Wrap the whole report in try and except, so that any error prints n/a for every branch.",
+        "Add a test with 5 returns and 1 late that expects 20.0, then fix the function.",
+        "Fix the function to return n/a, rerun the September report, and check the output by eye."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A test that reproduces the edge case (0 returns gives n/a) fails on today's code. The fix makes it pass, and the test then guards the fix in every later run of the pipeline.",
+      "misconceptions": [
+        "",
+        "Hides every error, including real ones, behind n/a",
+        "Tests the ordinary case, which already works: the test cannot fail on the defect",
+        "A check by eye does not stay: a later change can break the fix again unnoticed"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 3,
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "fn102-d3-pytest-no-tests",
+      "type": "single",
+      "prompt": "A team adds a continuous integration (CI) pipeline that runs uv run pytest on every push. The first run turns red, but the log shows no failed test. The log ends with \"collected 0 items\", and the step exited with code 5. The tests folder holds 4 files: check_rates.py, check_dates.py, check_io.py and check_readme.py. Why did the step fail?",
+      "options": [
+        "The runner could not open the tests folder, because exit code 5 is a permission error.",
+        "The 4 files failed to import, because the runner installed other versions than the lock.",
+        "pytest ran the tests, but exit code 5 means that 5 of the tests were skipped on the runner.",
+        "pytest found no tests, because by default it collects only files named test_*.py or *_test.py."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "pytest's default discovery collects files named test_*.py or *_test.py. None of the 4 files match, so 0 tests are collected and pytest exits with code 5, which the pipeline treats as a failure. Renaming the files to test_rates.py and so on fixes it.",
+      "misconceptions": [
+        "Reads exit code 5 as a permission error: for pytest it means no tests were collected",
+        "An import failure shows as an error with a traceback, not as 0 items collected",
+        "Reads the exit code as a count of skipped tests",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 3,
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "fn102-d3-readme-stale-rate",
+      "type": "single",
+      "prompt": "A README reports the results of the October run:\nCommand: uv run python -m loans.report --month 2026-10;\nAll branches: 640 loans;\nBranch BR01: 156 loans and 33 renewals;\nBranch BR01 renewal rate (renewals per loan): 9.5%.\nA reviewer reruns the command from a clean clone and gets 640, 156 and 33 again. What should the reviewer report?",
+      "options": [
+        "The README is reproducible, because a clean clone gives the same 640, 156 and 33.",
+        "The rate line does not fit its own counts: 33 / 156 is 21.2%, so the line is stale.",
+        "The loans line is wrong, because 156 loans at one branch cannot be part of 640 in all.",
+        "The command is not enough, because a README result needs a notebook rather than a command."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "33 / 156 = 0.2115, which is 21.2%. 9.5% is 33 / 348, an old formula that divided by every event. A README result must come from the command it names, so the line is rerun and updated, and the change log says what changed.",
+      "misconceptions": [
+        "Checks only the counts that were rerun, not the claim built on them",
+        "",
+        "156 of 640 is 24%, a plausible share for one of six branches",
+        "A command that a stranger can run is exactly what a result needs"
+      ],
+      "lo": [
+        "LO6",
+        "LO5"
+      ],
+      "day": 3,
+      "session": 3,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "fn102-d3-reproduce-points-case",
+      "type": "single",
+      "prompt": "On the capstone day a trainee rebuilds a classmate's project from its README alone, on a clean laptop. The README has 5 steps. Step 1, git clone, works. Step 2, uv sync --locked, stops because the lock file needs to be updated. Step 3 runs the report with uv run --locked and reads data from D:/LibraryShare/data, a folder only the classmate has. Steps 4 and 5 run the tests and build the README table, also with uv run --locked. The rubric gives 20 points for reproduction, split evenly across the 5 steps, and only for steps that work. The classmate asks how many points the README earns today and which problem to fix first. Which answer is right?",
+      "options": [
+        "8 of 20 points; fix the machine path in step 3 first, because it also blocks steps 4 and 5.",
+        "0 of 20 points; rewrite the README as one script, so that a single issue covers every step.",
+        "4 of 20 points; fix steps 4 and 5 first, because the last steps decide whether the result is right.",
+        "4 of 20 points; fix the lock in step 2 first, because steps 3 to 5 also stop on the out-of-date lock."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "20 / 5 = 4 points per step. Only step 1 works, so the README earns 4 of 20. Steps 3 to 5 use uv run --locked, which refuses to run while the lock is out of date, so the lock comes first (uv lock, then commit). The machine path comes next: read the data folder from the project or an environment variable. Write one issue per problem.",
+      "misconceptions": [
+        "Counts the failed step 2 as working; and step 3 stops on the lock before it reaches the path",
+        "Gives no credit for step 1, and one issue for several problems cannot be closed piece by piece",
+        "Starts from the end: steps 4 and 5 cannot run until steps 2 and 3 work",
+        ""
       ],
       "lo": [
         "LO5",

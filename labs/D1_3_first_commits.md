@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.1.0"
+version: "2027.2.0"
 lab: "1.3"
 language: "en"
 view: "trainee"
@@ -59,7 +59,7 @@ git status --ignored --short
 
 ### Move the key from settings.ini into .env 4 min
 
-`config/settings.ini` holds `api_key = SNBL-...`. Move the line's value into `.env` as `SANABEL_API_KEY=...`, delete the line from the settings, and write a `.env.example` that names the variable with no value.
+`config/settings.ini` holds `api_key = CTLG-...`. Move the line's value into `.env` as `CATALOGUE_API_KEY=...`, delete the line from the settings, and write a `.env.example` that names the variable with no value.
 
 ```bash
 # file: terminal
@@ -91,7 +91,7 @@ git log --oneline
 ```bash
 # file: terminal
 git ls-files | grep -E 'output/|exports/|\.env$'    # prints nothing
-git log --all -p | grep -c SNBL-                    # 0
+git log --all -p | grep -c CTLG-                    # 0
 uv run ../../lab.py check 1.3
 ```
 
