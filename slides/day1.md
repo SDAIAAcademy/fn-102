@@ -237,7 +237,7 @@ Lab 1.1 · 25 min
 
 Navigate the report's project tree and fix three seeded faults: a drive path, a read-only output, a script tied to one folder.
 
-[D1_1_three_faults.html](https://sdaiaacademy.github.io/fn-102/labs/D1_1_three_faults.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D1_1_three_faults.html)
 
 - [ ] Start the lab and look around with pwd, ls and cd (4 min)
 - [ ] Run the report as its README says, and read the error (4 min)
@@ -382,7 +382,7 @@ Lab 1.2 · 25 min
 
 Count loans per branch and month from raw logs, one pipeline per question, and save the five pipelines as a script whose outputs match the reference counts.
 
-[D1_2_loan_pipelines.html](https://sdaiaacademy.github.io/fn-102/labs/D1_2_loan_pipelines.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D1_2_loan_pipelines.html)
 
 - [ ] Look at the logs with head, wc and grep (4 min)
 - [ ] Question 1: loans in October (3 min)
@@ -534,7 +534,7 @@ Lab 1.3 · 25 min
 
 Put the library project under version control with an ignore file and five small commits, moving the access key into an ignored file before the first commit.
 
-[D1_3_first_commits.html](https://sdaiaacademy.github.io/fn-102/labs/D1_3_first_commits.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D1_3_first_commits.html)
 
 - [ ] git init, and a first look with git status (3 min)
 - [ ] Write .gitignore for outputs, exports, caches and .env (6 min)
@@ -649,7 +649,7 @@ Lab 1.4 · 25 min
 
 Recover a deleted function and revert a bad commit on a supplied repository, keeping every existing commit. AI off for the first attempt.
 
-[D1_4_recover_revert.html](https://sdaiaacademy.github.io/fn-102/labs/D1_4_recover_revert.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D1_4_recover_revert.html)
 
 - [ ] Read the graph with git log --oneline --graph (4 min)
 - [ ] Find the commit that deleted loans_per_member (5 min)

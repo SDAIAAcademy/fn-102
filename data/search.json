@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T07:52:56Z",
     "version": "2027.2.0",
@@ -159,7 +159,7 @@
       "n": 17,
       "session": 1,
       "title": "Three faults in the project tree",
-      "text": "Lab 1.1 · 25 min Three faults in the project tree Navigate the report's project tree and fix three seeded faults: a drive path, a read-only output, a script tied to one folder. D1_1_three_faults.html Start the lab and look around with pwd, ls and cd 4 min Run the report as its README says, and read the error 4 min Fault 1: a drive path in the configuration 6 min Fault 2: a read-only output file 4 min Fault 3: a script that runs from one folder only 5 min Run it from another folder to prove the fixes 2 min ✱ Stretch: Give run_report.sh a shebang and the executable bit, and compare ls -l before and after",
+      "text": "Lab 1.1 · 25 min Three faults in the project tree Navigate the report's project tree and fix three seeded faults: a drive path, a read-only output, a script tied to one folder. Open the lab Start the lab and look around with pwd, ls and cd 4 min Run the report as its README says, and read the error 4 min Fault 1: a drive path in the configuration 6 min Fault 2: a read-only output file 4 min Fault 3: a script that runs from one folder only 5 min Run it from another folder to prove the fixes 2 min ✱ Stretch: Give run_report.sh a shebang and the executable bit, and compare ls -l before and after",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -249,7 +249,7 @@
       "n": 27,
       "session": 2,
       "title": "One pipeline per question",
-      "text": "Lab 1.2 · 25 min One pipeline per question Count loans per branch and month from raw logs, one pipeline per question, and save the five pipelines as a script whose outputs match the reference counts. D1_2_loan_pipelines.html Look at the logs with head, wc and grep 4 min Question 1: loans in October 3 min Question 2: loans per month 5 min Question 3: loans per month and branch, with lower-case codes handled 5 min Questions 4 and 5: the busiest branch-month, and malformed lines 5 min Save the five as counts.sh and check its exit code 3 min ✱ Stretch: Make counts.sh exit with 1 when any log holds a malformed line",
+      "text": "Lab 1.2 · 25 min One pipeline per question Count loans per branch and month from raw logs, one pipeline per question, and save the five pipelines as a script whose outputs match the reference counts. Open the lab Look at the logs with head, wc and grep 4 min Question 1: loans in October 3 min Question 2: loans per month 5 min Question 3: loans per month and branch, with lower-case codes handled 5 min Questions 4 and 5: the busiest branch-month, and malformed lines 5 min Save the five as counts.sh and check its exit code 3 min ✱ Stretch: Make counts.sh exit with 1 when any log holds a malformed line",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -339,7 +339,7 @@
       "n": 37,
       "session": 3,
       "title": "Five small commits",
-      "text": "Lab 1.3 · 25 min Five small commits Put the library project under version control with an ignore file and five small commits, moving the access key into an ignored file before the first commit. D1_3_first_commits.html git init, and a first look with git status 3 min Write .gitignore for outputs, exports, caches and .env 6 min Move the key from settings.ini into .env 4 min Five small commits with clear messages 9 min Check that nothing ignored is tracked 3 min ✱ Stretch: Use git add -p to split the changes of one file into two commits",
+      "text": "Lab 1.3 · 25 min Five small commits Put the library project under version control with an ignore file and five small commits, moving the access key into an ignored file before the first commit. Open the lab git init, and a first look with git status 3 min Write .gitignore for outputs, exports, caches and .env 6 min Move the key from settings.ini into .env 4 min Five small commits with clear messages 9 min Check that nothing ignored is tracked 3 min ✱ Stretch: Use git add -p to split the changes of one file into two commits",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -420,7 +420,7 @@
       "n": 46,
       "session": 4,
       "title": "Recover and revert",
-      "text": "Lab 1.4 · 25 min Recover and revert Recover a deleted function and revert a bad commit on a supplied repository, keeping every existing commit. AI off for the first attempt. D1_4_recover_revert.html Read the graph with git log --oneline --graph 4 min Find the commit that deleted loans_per_member 5 min Restore the function from the commit before it 6 min Find the renewal-rate commit and revert it 6 min Check: the report is right and no commit was lost 4 min ✱ Stretch: Write one line on why git reset --hard would be wrong here once the branch is shared",
+      "text": "Lab 1.4 · 25 min Recover and revert Recover a deleted function and revert a bad commit on a supplied repository, keeping every existing commit. AI off for the first attempt. Open the lab Read the graph with git log --oneline --graph 4 min Find the commit that deleted loans_per_member 5 min Restore the function from the commit before it 6 min Find the renewal-rate commit and revert it 6 min Check: the report is right and no commit was lost 4 min ✱ Stretch: Write one line on why git reset --hard would be wrong here once the branch is shared",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -564,7 +564,7 @@
       "n": 14,
       "session": 1,
       "title": "A pull request for the overdue rate",
-      "text": "Lab 2.1 · 25 min A pull request for the overdue rate Open a pull request that adds an overdue-rate metric to the report and answer two review comments with commits on the same branch. D2_1_pull_request.html Branch from main and add overdue_rate 7 min Add the column to the report and run it 4 min Push the branch and write the pull request description 5 min Answer the two review comments with commits 7 min Check the branch on the hub 2 min ✱ Stretch: Create an SSH key, add it to the class host and push over SSH",
+      "text": "Lab 2.1 · 25 min A pull request for the overdue rate Open a pull request that adds an overdue-rate metric to the report and answer two review comments with commits on the same branch. Open the lab Branch from main and add overdue_rate 7 min Add the column to the report and run it 4 min Push the branch and write the pull request description 5 min Answer the two review comments with commits 7 min Check the branch on the hub 2 min ✱ Stretch: Create an SSH key, add it to the class host and push over SSH",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -663,7 +663,7 @@
       "n": 25,
       "session": 2,
       "title": "Both changes survive",
-      "text": "Lab 2.2 · 25 min Both changes survive In teams of three, resolve a seeded conflict between two colleagues' pull requests so that both new report columns survive. AI off for the first attempt. D2_2_merge_conflict.html Take roles and read both branches 4 min Merge the members branch 3 min Merge the returns branch and read the conflict 5 min Resolve so both columns stay, and run the report 8 min Review, commit and push the merge 5 min ✱ Stretch: Redo the integration with a rebase on a copy and compare the two graphs",
+      "text": "Lab 2.2 · 25 min Both changes survive In teams of three, resolve a seeded conflict between two colleagues' pull requests so that both new report columns survive. AI off for the first attempt. Open the lab Take roles and read both branches 4 min Merge the members branch 3 min Merge the returns branch and read the conflict 5 min Resolve so both columns stay, and run the report 8 min Review, commit and push the merge 5 min ✱ Stretch: Redo the integration with a rebase on a copy and compare the two graphs",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -762,7 +762,7 @@
       "n": 36,
       "session": 3,
       "title": "Lock and rebuild",
-      "text": "Lab 2.3 · 25 min Lock and rebuild Lock the dependencies and rebuild the environment from nothing in a fresh folder, then show that the report there matches byte for byte. D2_3_lock_rebuild.html See what is unpinned 4 min Declare the dependencies and pin Python 6 min Lock, and read the lock file 4 min Rebuild from nothing in a fresh clone 7 min Compare the outputs and keep the install log 4 min ✱ Stretch: Export the lock as pylock.toml or requirements.txt for someone who uses pip",
+      "text": "Lab 2.3 · 25 min Lock and rebuild Lock the dependencies and rebuild the environment from nothing in a fresh folder, then show that the report there matches byte for byte. Open the lab See what is unpinned 4 min Declare the dependencies and pin Python 6 min Lock, and read the lock file 4 min Rebuild from nothing in a fresh clone 7 min Compare the outputs and keep the install log 4 min ✱ Stretch: Export the lock as pylock.toml or requirements.txt for someone who uses pip",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -852,7 +852,7 @@
       "n": 46,
       "session": 4,
       "title": "Leaks out of history",
-      "text": "Lab 2.4 · 25 min Leaks out of history Find a seeded key and a data dump in history, rotate the key and remove both from every commit, after listing all six seeded problems with a fix for each. D2_4_leaks_history.html Audit the repository for six problems 7 min Rotate the key 3 min Remove the key file and the dump from every commit 7 min Verify that nothing is left 3 min Add a hook that blocks a repeat 5 min ✱ Stretch: Configure gitleaks with pre-commit and compare what it finds with the course scanner",
+      "text": "Lab 2.4 · 25 min Leaks out of history Find a seeded key and a data dump in history, rotate the key and remove both from every commit, after listing all six seeded problems with a fix for each. Open the lab Audit the repository for six problems 7 min Rotate the key 3 min Remove the key file and the dump from every commit 7 min Verify that nothing is left 3 min Add a hook that blocks a repeat 5 min ✱ Stretch: Configure gitleaks with pre-commit and compare what it finds with the course scanner",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -978,7 +978,7 @@
       "n": 12,
       "session": 1,
       "title": "Tests for the rates",
-      "text": "Lab 3.1 · 25 min Tests for the rates Write tests for the loan-rate functions on small synthetic records, including an empty month, and fix the crash the empty month exposes. D3_1_rate_tests.html Run pytest and read the empty test file 3 min Tests for the renewal and overdue rates 7 min One parametrized test over three cases 5 min The empty month: a failing test, then the fix 7 min Run everything and commit 3 min ✱ Stretch: Add a test that the report's October loan total equals the count of Lab 1.2",
+      "text": "Lab 3.1 · 25 min Tests for the rates Write tests for the loan-rate functions on small synthetic records, including an empty month, and fix the crash the empty month exposes. Open the lab Run pytest and read the empty test file 3 min Tests for the renewal and overdue rates 7 min One parametrized test over three cases 5 min The empty month: a failing test, then the fix 7 min Run everything and commit 3 min ✱ Stretch: Add a test that the report's October loan total equals the count of Lab 1.2",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -1059,7 +1059,7 @@
       "n": 21,
       "session": 2,
       "title": "A pipeline on every push",
-      "text": "Lab 3.2 · 25 min A pipeline on every push Add a pipeline that installs from the lock file and runs the tests on every push, run it on main and on a seeded defect, and read both results. D3_2_ci_pipeline.html Read a workflow file 4 min Write tests.yml: checkout, uv, sync from the lock, pytest 7 min Run it with the local runner 4 min Run it on the seeded defect and read the red run 5 min Push, and see the run on the hub 5 min ✱ Stretch: Push to the class host and compare the hosted run with the local one",
+      "text": "Lab 3.2 · 25 min A pipeline on every push Add a pipeline that installs from the lock file and runs the tests on every push, run it on main and on a seeded defect, and read both results. Open the lab Read a workflow file 4 min Write tests.yml: checkout, uv, sync from the lock, pytest 7 min Run it with the local runner 4 min Run it on the seeded defect and read the red run 5 min Push, and see the run on the hub 5 min ✱ Stretch: Push to the class host and compare the hosted run with the local one",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1140,7 +1140,7 @@
       "n": 30,
       "session": 3,
       "title": "Results with their command",
-      "text": "Lab 3.3 · 25 min Results with their command Write the rebuild steps and a results table produced by one command, check the README against that command, and tag the first release. D3_3_results_readme.html Write the rebuild steps from a clean clone 6 min Produce the results table with one command 5 min Put the table and its command in the README 5 min Check the README against the command 4 min A change log entry and the tag v1.0.0 5 min ✱ Stretch: Write under the table the commit id the numbers came from",
+      "text": "Lab 3.3 · 25 min Results with their command Write the rebuild steps and a results table produced by one command, check the README against that command, and tag the first release. Open the lab Write the rebuild steps from a clean clone 6 min Produce the results table with one command 5 min Put the table and its command in the README 5 min Check the README against the command 4 min A change log entry and the tag v1.0.0 5 min ✱ Stretch: Write under the table the commit id the numbers came from",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1203,7 +1203,7 @@
       "n": 37,
       "session": 4,
       "title": "Rebuild from the README alone",
-      "text": "Lab 3.4 · 25 min Rebuild from the README alone Rebuild a supplied project from its README alone on a clean workspace and file an issue for each failed step. D3_4_reproduce_readme.html Clone into a clean workspace 3 min Follow each step literally and log what happens 10 min File one issue per failed step 8 min Swap issues with a neighbour and confirm one 4 min ✱ Stretch: Propose the fix for one issue as a branch with a pull request description",
+      "text": "Lab 3.4 · 25 min Rebuild from the README alone Rebuild a supplied project from its README alone on a clean workspace and file an issue for each failed step. Open the lab Clone into a clean workspace 3 min Follow each step literally and log what happens 10 min File one issue per failed step 8 min Swap issues with a neighbour and confirm one 4 min ✱ Stretch: Propose the fix for one issue as a branch with a pull request description",
       "href": "../slides/day3.html#lab-3-4"
     },
     {

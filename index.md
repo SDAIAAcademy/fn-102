@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/fn-102/slides/day1.md
   - Navigate a project tree with absolute and relative paths
   - Read a permission error and change a file's permissions
   - Set an environment variable for one command and for a session
-  - [Lab 1.1: Three faults in the project tree (25 min)](https://sdaiaacademy.github.io/fn-102/labs/D1_1_three_faults.html)
+  - [Lab 1.1: Three faults in the project tree](https://sdaiaacademy.github.io/fn-102/labs/D1_1_three_faults.html)
 - **Session 2: Pipelines over text**
   - Chain filters with pipes to answer a counting question
   - Redirect output and errors to files
   - Use exit codes to make a script stop or continue
-  - [Lab 1.2: One pipeline per question (25 min)](https://sdaiaacademy.github.io/fn-102/labs/D1_2_loan_pipelines.html)
+  - [Lab 1.2: One pipeline per question](https://sdaiaacademy.github.io/fn-102/labs/D1_2_loan_pipelines.html)
 - **Session 3: First commits**
   - Explain what the working tree, the staging area and a commit each hold
   - Write an ignore file for outputs, caches, dumps and secrets
   - Make small commits with messages that say why
-  - [Lab 1.3: Five small commits (25 min)](https://sdaiaacademy.github.io/fn-102/labs/D1_3_first_commits.html)
+  - [Lab 1.3: Five small commits](https://sdaiaacademy.github.io/fn-102/labs/D1_3_first_commits.html)
 - **Session 4: Reading and undoing history**
   - Read a history graph and name what each commit changed
   - Find the commit that removed a function and restore it
   - Undo a pushed commit with revert instead of reset
-  - [Lab 1.4: Recover and revert (25 min)](https://sdaiaacademy.github.io/fn-102/labs/D1_4_recover_revert.html)
+  - [Lab 1.4: Recover and revert](https://sdaiaacademy.github.io/fn-102/labs/D1_4_recover_revert.html)
 
 ### Day 2: Collaborate and lock
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/fn-102/slides/day2.md
   - Create a branch, commit on it and push it to a remote
   - Write a pull request description a reviewer can act on
   - Answer review comments with new commits, not new branches
-  - [Lab 2.1: A pull request for the overdue rate (25 min)](https://sdaiaacademy.github.io/fn-102/labs/D2_1_pull_request.html)
+  - [Lab 2.1: A pull request for the overdue rate](https://sdaiaacademy.github.io/fn-102/labs/D2_1_pull_request.html)
 - **Session 2: Merge conflicts**
   - Explain how a three-way merge uses the common ancestor
   - Read conflict markers and resolve them by hand
   - Verify after a merge that both changes still work
-  - [Lab 2.2: Both changes survive (25 min)](https://sdaiaacademy.github.io/fn-102/labs/D2_2_merge_conflict.html)
+  - [Lab 2.2: Both changes survive](https://sdaiaacademy.github.io/fn-102/labs/D2_2_merge_conflict.html)
 - **Session 3: Environments and lock files**
   - Explain the difference between a declared range and a locked version
   - Declare dependencies, pin the interpreter and lock them with one tool
   - Rebuild an environment from nothing and compare the output
-  - [Lab 2.3: Lock and rebuild (25 min)](https://sdaiaacademy.github.io/fn-102/labs/D2_3_lock_rebuild.html)
+  - [Lab 2.3: Lock and rebuild](https://sdaiaacademy.github.io/fn-102/labs/D2_3_lock_rebuild.html)
 - **Session 4: Secrets and large files**
   - Find a secret and a data dump anywhere in a repository's history
   - Rotate a leaked key before rewriting history
   - Add a hook that blocks the same mistake next time
-  - [Lab 2.4: Leaks out of history (25 min)](https://sdaiaacademy.github.io/fn-102/labs/D2_4_leaks_history.html)
+  - [Lab 2.4: Leaks out of history](https://sdaiaacademy.github.io/fn-102/labs/D2_4_leaks_history.html)
 
 ### Day 3: Test, automate, report
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/fn-102/slides/day3.md
   - Write unit tests that state an expected value
   - Build small synthetic test data by hand
   - Turn an edge case into a failing test before fixing it
-  - [Lab 3.1: Tests for the rates (25 min)](https://sdaiaacademy.github.io/fn-102/labs/D3_1_rate_tests.html)
+  - [Lab 3.1: Tests for the rates](https://sdaiaacademy.github.io/fn-102/labs/D3_1_rate_tests.html)
 - **Session 2: Continuous integration**
   - Read a workflow file: trigger, runner, steps
   - Write a pipeline that installs from the lock file and runs the tests
   - Read a failing run and find the failing test
-  - [Lab 3.2: A pipeline on every push (25 min)](https://sdaiaacademy.github.io/fn-102/labs/D3_2_ci_pipeline.html)
+  - [Lab 3.2: A pipeline on every push](https://sdaiaacademy.github.io/fn-102/labs/D3_2_ci_pipeline.html)
 - **Session 3: A README that reports results**
   - Write rebuild steps that start from a clean clone
   - Report a result together with the command that produced it
   - Record a release in a change log and a tag
-  - [Lab 3.3: Results with their command (25 min)](https://sdaiaacademy.github.io/fn-102/labs/D3_3_results_readme.html)
+  - [Lab 3.3: Results with their command](https://sdaiaacademy.github.io/fn-102/labs/D3_3_results_readme.html)
 - **Session 4: Reproduction from a README**
   - Rebuild a project from its README alone
   - Write an issue with the step, the command, the output and the expected result
   - Plan the capstone repository against the rubric
-  - [Lab 3.4: Rebuild from the README alone (25 min)](https://sdaiaacademy.github.io/fn-102/labs/D3_4_reproduce_readme.html)
+  - [Lab 3.4: Rebuild from the README alone](https://sdaiaacademy.github.io/fn-102/labs/D3_4_reproduce_readme.html)
 
 ### Capstone: Capstone: a reproducible repository and its defence
 
@@ -193,4 +193,4 @@ The participant's own small project, or the library report extended with one new
 
 SDAIA Academy · Data & AI Foundations Track · Command Line, Git and Reproducible Projects
 
-Course version 2027.2.0 · engine 1.0.4 · built 2026-12-15 · commit 0b44f17
+Course version 2027.2.0 · engine 1.0.5 · built 2026-12-15 · commit 0b44f17

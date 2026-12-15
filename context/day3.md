@@ -160,7 +160,7 @@ Lab 3.1 · 25 min
 
 Write tests for the loan-rate functions on small synthetic records, including an empty month, and fix the crash the empty month exposes.
 
-[D3_1_rate_tests.html](https://sdaiaacademy.github.io/fn-102/labs/D3_1_rate_tests.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D3_1_rate_tests.html)
 
 - [ ] Run pytest and read the empty test file (3 min)
 - [ ] Tests for the renewal and overdue rates (7 min)
@@ -283,7 +283,7 @@ Lab 3.2 · 25 min
 
 Add a pipeline that installs from the lock file and runs the tests on every push, run it on main and on a seeded defect, and read both results.
 
-[D3_2_ci_pipeline.html](https://sdaiaacademy.github.io/fn-102/labs/D3_2_ci_pipeline.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D3_2_ci_pipeline.html)
 
 - [ ] Read a workflow file (4 min)
 - [ ] Write tests.yml: checkout, uv, sync from the lock, pytest (7 min)
@@ -411,7 +411,7 @@ Lab 3.3 · 25 min
 
 Write the rebuild steps and a results table produced by one command, check the README against that command, and tag the first release.
 
-[D3_3_results_readme.html](https://sdaiaacademy.github.io/fn-102/labs/D3_3_results_readme.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D3_3_results_readme.html)
 
 - [ ] Write the rebuild steps from a clean clone (6 min)
 - [ ] Produce the results table with one command (5 min)
@@ -499,7 +499,7 @@ Lab 3.4 · 25 min
 
 Rebuild a supplied project from its README alone on a clean workspace and file an issue for each failed step.
 
-[D3_4_reproduce_readme.html](https://sdaiaacademy.github.io/fn-102/labs/D3_4_reproduce_readme.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D3_4_reproduce_readme.html)
 
 - [ ] Clone into a clean workspace (3 min)
 - [ ] Follow each step literally and log what happens (10 min)

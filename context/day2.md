@@ -174,7 +174,7 @@ Lab 2.1 · 25 min
 
 Open a pull request that adds an overdue-rate metric to the report and answer two review comments with commits on the same branch.
 
-[D2_1_pull_request.html](https://sdaiaacademy.github.io/fn-102/labs/D2_1_pull_request.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D2_1_pull_request.html)
 
 - [ ] Branch from main and add overdue_rate (7 min)
 - [ ] Add the column to the report and run it (4 min)
@@ -305,7 +305,7 @@ Lab 2.2 · 25 min
 
 In teams of three, resolve a seeded conflict between two colleagues' pull requests so that both new report columns survive. AI off for the first attempt.
 
-[D2_2_merge_conflict.html](https://sdaiaacademy.github.io/fn-102/labs/D2_2_merge_conflict.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D2_2_merge_conflict.html)
 
 - [ ] Take roles and read both branches (4 min)
 - [ ] Merge the members branch (3 min)
@@ -456,7 +456,7 @@ Lab 2.3 · 25 min
 
 Lock the dependencies and rebuild the environment from nothing in a fresh folder, then show that the report there matches byte for byte.
 
-[D2_3_lock_rebuild.html](https://sdaiaacademy.github.io/fn-102/labs/D2_3_lock_rebuild.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D2_3_lock_rebuild.html)
 
 - [ ] See what is unpinned (4 min)
 - [ ] Declare the dependencies and pin Python (6 min)
@@ -592,7 +592,7 @@ Lab 2.4 · 25 min
 
 Find a seeded key and a data dump in history, rotate the key and remove both from every commit, after listing all six seeded problems with a fix for each.
 
-[D2_4_leaks_history.html](https://sdaiaacademy.github.io/fn-102/labs/D2_4_leaks_history.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D2_4_leaks_history.html)
 
 - [ ] Audit the repository for six problems (7 min)
 - [ ] Rotate the key (3 min)

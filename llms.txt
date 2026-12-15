@@ -7,14 +7,14 @@ Each slide is a heading such as "#### [day1#slide-id] Title": cite slides by tha
 ## Course
 
 - [Course page](https://sdaiaacademy.github.io/fn-102/index.md): overview, outcomes, schedule and labs; the page itself is https://sdaiaacademy.github.io/fn-102/index.html
-- [The whole course](https://sdaiaacademy.github.io/fn-102/llms-full.txt): every unit, session and slide in one file, about 18,338 tokens
+- [The whole course](https://sdaiaacademy.github.io/fn-102/llms-full.txt): every unit, session and slide in one file, about 18,305 tokens
 - [Practice questions](https://sdaiaacademy.github.io/fn-102/practice.html): questions to check yourself, with feedback after each answer
 
 ## Slides
 
-- [Day 1: Shell and history](https://sdaiaacademy.github.io/fn-102/slides/day1.md): Paths, pipelines and the first history of the loans report; sessions: Working in the shell, Pipelines over text, First commits, Reading and undoing history; page: https://sdaiaacademy.github.io/fn-102/slides/day1.html; about 5,849 tokens
-- [Day 2: Collaborate and lock](https://sdaiaacademy.github.io/fn-102/slides/day2.md): Branches, reviews, conflicts, a locked environment and a clean history; sessions: Branches and pull requests, Merge conflicts, Environments and lock files, Secrets and large files; page: https://sdaiaacademy.github.io/fn-102/slides/day2.html; about 5,698 tokens
-- [Day 3: Test, automate, report](https://sdaiaacademy.github.io/fn-102/slides/day3.md): Tests, a pipeline on every push, a README of measured results and a reproduction; sessions: Tests for calculations, Continuous integration, A README that reports results, Reproduction from a README; page: https://sdaiaacademy.github.io/fn-102/slides/day3.html; about 5,115 tokens
+- [Day 1: Shell and history](https://sdaiaacademy.github.io/fn-102/slides/day1.md): Paths, pipelines and the first history of the loans report; sessions: Working in the shell, Pipelines over text, First commits, Reading and undoing history; page: https://sdaiaacademy.github.io/fn-102/slides/day1.html; about 5,838 tokens
+- [Day 2: Collaborate and lock](https://sdaiaacademy.github.io/fn-102/slides/day2.md): Branches, reviews, conflicts, a locked environment and a clean history; sessions: Branches and pull requests, Merge conflicts, Environments and lock files, Secrets and large files; page: https://sdaiaacademy.github.io/fn-102/slides/day2.html; about 5,687 tokens
+- [Day 3: Test, automate, report](https://sdaiaacademy.github.io/fn-102/slides/day3.md): Tests, a pipeline on every push, a README of measured results and a reproduction; sessions: Tests for calculations, Continuous integration, A README that reports results, Reproduction from a README; page: https://sdaiaacademy.github.io/fn-102/slides/day3.html; about 5,104 tokens
 - [Capstone: Capstone: a reproducible repository and its defence](https://sdaiaacademy.github.io/fn-102/slides/capstone.md): Peer reproduction in the morning, a ten-minute defence with an undo and a conflict in the afternoon; page: https://sdaiaacademy.github.io/fn-102/slides/capstone.html; about 1,149 tokens
 
 ## Labs
@@ -34,8 +34,8 @@ Each slide is a heading such as "#### [day1#slide-id] Title": cite slides by tha
 
 ## Context files
 
-- [context/course.md](https://sdaiaacademy.github.io/fn-102/context/course.md): the whole course, for an assistant that takes a file, about 18,338 tokens
-- [context/day1.md](https://sdaiaacademy.github.io/fn-102/context/day1.md): Day 1, about 5,849 tokens
-- [context/day2.md](https://sdaiaacademy.github.io/fn-102/context/day2.md): Day 2, about 5,698 tokens
-- [context/day3.md](https://sdaiaacademy.github.io/fn-102/context/day3.md): Day 3, about 5,115 tokens
+- [context/course.md](https://sdaiaacademy.github.io/fn-102/context/course.md): the whole course, for an assistant that takes a file, about 18,305 tokens
+- [context/day1.md](https://sdaiaacademy.github.io/fn-102/context/day1.md): Day 1, about 5,838 tokens
+- [context/day2.md](https://sdaiaacademy.github.io/fn-102/context/day2.md): Day 2, about 5,687 tokens
+- [context/day3.md](https://sdaiaacademy.github.io/fn-102/context/day3.md): Day 3, about 5,104 tokens
 - [context/capstone.md](https://sdaiaacademy.github.io/fn-102/context/capstone.md): Capstone, about 1,149 tokens

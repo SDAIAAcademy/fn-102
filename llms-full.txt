@@ -253,7 +253,7 @@ Lab 1.1 · 25 min
 
 Navigate the report's project tree and fix three seeded faults: a drive path, a read-only output, a script tied to one folder.
 
-[D1_1_three_faults.html](https://sdaiaacademy.github.io/fn-102/labs/D1_1_three_faults.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D1_1_three_faults.html)
 
 - [ ] Start the lab and look around with pwd, ls and cd (4 min)
 - [ ] Run the report as its README says, and read the error (4 min)
@@ -398,7 +398,7 @@ Lab 1.2 · 25 min
 
 Count loans per branch and month from raw logs, one pipeline per question, and save the five pipelines as a script whose outputs match the reference counts.
 
-[D1_2_loan_pipelines.html](https://sdaiaacademy.github.io/fn-102/labs/D1_2_loan_pipelines.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D1_2_loan_pipelines.html)
 
 - [ ] Look at the logs with head, wc and grep (4 min)
 - [ ] Question 1: loans in October (3 min)
@@ -550,7 +550,7 @@ Lab 1.3 · 25 min
 
 Put the library project under version control with an ignore file and five small commits, moving the access key into an ignored file before the first commit.
 
-[D1_3_first_commits.html](https://sdaiaacademy.github.io/fn-102/labs/D1_3_first_commits.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D1_3_first_commits.html)
 
 - [ ] git init, and a first look with git status (3 min)
 - [ ] Write .gitignore for outputs, exports, caches and .env (6 min)
@@ -665,7 +665,7 @@ Lab 1.4 · 25 min
 
 Recover a deleted function and revert a bad commit on a supplied repository, keeping every existing commit. AI off for the first attempt.
 
-[D1_4_recover_revert.html](https://sdaiaacademy.github.io/fn-102/labs/D1_4_recover_revert.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D1_4_recover_revert.html)
 
 - [ ] Read the graph with git log --oneline --graph (4 min)
 - [ ] Find the commit that deleted loans_per_member (5 min)
@@ -853,7 +853,7 @@ Lab 2.1 · 25 min
 
 Open a pull request that adds an overdue-rate metric to the report and answer two review comments with commits on the same branch.
 
-[D2_1_pull_request.html](https://sdaiaacademy.github.io/fn-102/labs/D2_1_pull_request.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D2_1_pull_request.html)
 
 - [ ] Branch from main and add overdue_rate (7 min)
 - [ ] Add the column to the report and run it (4 min)
@@ -984,7 +984,7 @@ Lab 2.2 · 25 min
 
 In teams of three, resolve a seeded conflict between two colleagues' pull requests so that both new report columns survive. AI off for the first attempt.
 
-[D2_2_merge_conflict.html](https://sdaiaacademy.github.io/fn-102/labs/D2_2_merge_conflict.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D2_2_merge_conflict.html)
 
 - [ ] Take roles and read both branches (4 min)
 - [ ] Merge the members branch (3 min)
@@ -1135,7 +1135,7 @@ Lab 2.3 · 25 min
 
 Lock the dependencies and rebuild the environment from nothing in a fresh folder, then show that the report there matches byte for byte.
 
-[D2_3_lock_rebuild.html](https://sdaiaacademy.github.io/fn-102/labs/D2_3_lock_rebuild.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D2_3_lock_rebuild.html)
 
 - [ ] See what is unpinned (4 min)
 - [ ] Declare the dependencies and pin Python (6 min)
@@ -1271,7 +1271,7 @@ Lab 2.4 · 25 min
 
 Find a seeded key and a data dump in history, rotate the key and remove both from every commit, after listing all six seeded problems with a fix for each.
 
-[D2_4_leaks_history.html](https://sdaiaacademy.github.io/fn-102/labs/D2_4_leaks_history.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D2_4_leaks_history.html)
 
 - [ ] Audit the repository for six problems (7 min)
 - [ ] Rotate the key (3 min)
@@ -1445,7 +1445,7 @@ Lab 3.1 · 25 min
 
 Write tests for the loan-rate functions on small synthetic records, including an empty month, and fix the crash the empty month exposes.
 
-[D3_1_rate_tests.html](https://sdaiaacademy.github.io/fn-102/labs/D3_1_rate_tests.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D3_1_rate_tests.html)
 
 - [ ] Run pytest and read the empty test file (3 min)
 - [ ] Tests for the renewal and overdue rates (7 min)
@@ -1568,7 +1568,7 @@ Lab 3.2 · 25 min
 
 Add a pipeline that installs from the lock file and runs the tests on every push, run it on main and on a seeded defect, and read both results.
 
-[D3_2_ci_pipeline.html](https://sdaiaacademy.github.io/fn-102/labs/D3_2_ci_pipeline.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D3_2_ci_pipeline.html)
 
 - [ ] Read a workflow file (4 min)
 - [ ] Write tests.yml: checkout, uv, sync from the lock, pytest (7 min)
@@ -1696,7 +1696,7 @@ Lab 3.3 · 25 min
 
 Write the rebuild steps and a results table produced by one command, check the README against that command, and tag the first release.
 
-[D3_3_results_readme.html](https://sdaiaacademy.github.io/fn-102/labs/D3_3_results_readme.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D3_3_results_readme.html)
 
 - [ ] Write the rebuild steps from a clean clone (6 min)
 - [ ] Produce the results table with one command (5 min)
@@ -1784,7 +1784,7 @@ Lab 3.4 · 25 min
 
 Rebuild a supplied project from its README alone on a clean workspace and file an issue for each failed step.
 
-[D3_4_reproduce_readme.html](https://sdaiaacademy.github.io/fn-102/labs/D3_4_reproduce_readme.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-102/labs/D3_4_reproduce_readme.html)
 
 - [ ] Clone into a clean workspace (3 min)
 - [ ] Follow each step literally and log what happens (10 min)
