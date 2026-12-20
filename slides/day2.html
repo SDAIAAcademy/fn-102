@@ -39,7 +39,7 @@
     <div class="card c-teal flat frag"><h4>feature/overdue-rate</h4><p class="small mb0">Moves forward with each commit you make on it.</p></div>
     <div class="card c-coral flat frag"><h4>HEAD</h4><p class="small mb0">The branch you are on: where the next commit goes.</p></div>
   </div>
-  <aside class="notes"><p>"Git branch" here, because the case's branches are libraries. First the three commits. Press 1: main, the branch every repository starts with; press 2: the new branch that moves with each commit; press 3: HEAD, where you are. The ids are those of the reference commits on ref/2.1 of the checkpoints repository, the same on every laptop (start/2.1 is 104c65d). A participant's own two commits get other ids, because the author and the time are part of what is hashed. Creating a branch costs nothing: it writes one name. That is why a branch per change is the habit.</p></aside>
+  <aside class="notes"><p>"Git branch" here, because the case's branches are libraries. First the three commits. Press 1: main, the branch this repository starts with (Lab 1.3 named it with git init -b main); press 2: the new branch that moves with each commit; press 3: HEAD, where you are. The ids are those of the reference commits on ref/2.1 of the checkpoints repository, the same on every laptop (start/2.1 is 104c65d). A participant's own two commits get other ids, because the author and the time are part of what is hashed. Creating a branch costs nothing: it writes one name. That is why a branch per change is the habit.</p></aside>
 </section>
 
 <section class="slide" data-label="Switching" id="switch-and-commit" data-lo="LO4">
@@ -66,8 +66,8 @@ git branch -v                          # every branch and its last commit</code>
     <tr><td><code>git pull</code></td><td>fetch, then <dfn data-term="merge|merges|merged|merging">merge</dfn>: combine their commits with yours on your branch</td></tr>
   </table>
   <p class="small mt-s mb0 frag">The shared remote usually lives on a <dfn data-term="Git host|host|hosts">Git host</dfn>: a server that keeps repositories, accounts and reviews.</p>
-  <div class="callout warn small mt-s frag"><b>Push rejected?</b> The remote has commits you lack. <code>git pull</code>, run the checks, then push again.</div>
-  <aside class="notes"><p>The table is a reference: read it row by row, no presses. Press 1: where the shared remote lives; press 2: the one message everyone meets. The rejection message is "Updates were rejected because the remote contains work that you do not have locally". Never answer it with --force on a shared branch: that throws the colleague's commits away. In the labs, hub/loans-report.git stands for the class Git host: a bare repository with no working files, which is all a host stores. Forgejo, Gitea, GitLab and GitHub all keep bare repositories like the hub, and add accounts, permissions, pull requests and pipelines around them. That is why the labs work offline: everything Git does happens with the hub; only the pull request page needs a host.</p></aside>
+  <div class="callout warn small mt-s frag"><b>Push rejected?</b> The remote has commits you lack. <code>git pull --no-rebase</code>, run the checks, then push again.</div>
+  <aside class="notes"><p>The table is a reference: read it row by row, no presses. Press 1: where the shared remote lives; press 2: the one message everyone meets. The rejection message is "Updates were rejected because the remote contains work that you do not have locally". --no-rebase tells Git to merge: when both sides have new commits, a Git with no setting for this stops and asks how to combine them. Git for Windows usually comes with merge already set. Never answer the rejection with --force on a shared branch: that throws the colleague's commits away. In the labs, hub/loans-report.git stands for the class Git host: a bare repository with no working files, which is all a host stores. Forgejo, Gitea, GitLab and GitHub all keep bare repositories like the hub, and add accounts, permissions, pull requests and pipelines around them. That is why the labs work offline: everything Git does happens with the hub; only the pull request page needs a host.</p></aside>
 </section>
 
 <section class="slide" data-label="SSH or HTTPS" id="ssh-remote-address" data-lo="LO4">
@@ -233,12 +233,12 @@ HEADER = ["Branch", "Loans", "Renewal rate", "Loans per member", "Overdue rate",
 
 <section class="slide" data-label="Ours or theirs" id="ours-theirs-loses-work" data-lo="LO4">
   <div class="kicker">What goes wrong</div>
-  <h2>Taking one side for the whole file silently deletes the other person's work</h2>
-  <pre class="code s" data-file="terminal"><code class="language-bash">git checkout --theirs loans/report.py   # the returns branch's file, whole
-git add loans/report.py
-git commit                              # the Members column is gone, and no error says so</code></pre>
+  <h2>Taking one side for whole files silently deletes the other person's work</h2>
+  <pre class="code s" data-file="terminal"><code class="language-bash">git checkout --theirs loans/   # both files in conflict: the returns branch's version, whole
+git add loans
+git commit                     # the Members column is gone, and no error says so</code></pre>
   <div class="callout warn mt"><b>The test of a resolution.</b> Both colleagues' changes still work after the merge.</div>
-  <aside class="notes"><p>Run it on the projector in a scratch copy: the merge "succeeds", the report runs, the Members column has vanished. The membership officer only notices next month. This is the checkpoint's misconception.</p></aside>
+  <aside class="notes"><p>Run it on the projector in a scratch copy: the merge "succeeds", the report runs, the Members column has vanished. The membership officer only notices next month. Take both files: if loans/metrics.py is still in conflict, Git refuses the commit. This is the checkpoint's misconception.</p></aside>
 </section>
 
 <section class="slide" data-label="Rebase" id="merge-or-rebase" data-lo="LO4 LO1">
@@ -267,7 +267,7 @@ git commit                              # the Members column is gone, and no err
   <div class="kicker">Checkpoint</div>
   <h2>The quickest way out of the conflict</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">Merging the returns branch conflicts in <code>loans/report.py</code>. The analyst runs <code>git checkout --theirs loans/report.py</code>, then <code>git add</code> and <code>git commit</code>. The report runs. What happened?</p>
+    <p class="lead">Merging the returns branch leaves one file in conflict, <code>loans/report.py</code>. The analyst runs <code>git checkout --theirs loans/report.py</code>, then <code>git add</code> and <code>git commit</code>. The report runs. What happened?</p>
     <div class="opts">
       <div class="opt" data-why="Believes a running report proves the merge: the Members column is gone without an error">Both columns are in the report</div>
       <div class="opt" data-why="Mixes up the sides: theirs is the branch being merged, the returns branch">The Returns column was dropped</div>
@@ -276,7 +276,7 @@ git commit                              # the Members column is gone, and no err
     </div>
     <div class="callout tip why"><b>Why.</b> <code>--theirs</code> takes the returns branch's whole file, which predates the Members column. Nothing fails.</div>
   </div>
-  <aside class="notes"><p>Answer: D. Then ask how they would have caught it: run the report and check both columns, which is the Tester's role in the lab.</p></aside>
+  <aside class="notes"><p>Answer: D. Here loans/metrics.py is already resolved; with two files in conflict, as in the lab, Git would refuse the commit until both are added. Then ask how they would have caught it: run the report and check both columns, which is the Tester's role in the lab.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
@@ -407,7 +407,7 @@ cmp output/report-2026-10.csv ../loans-report/output/report-2026-10.csv &amp;&am
     <div class="opts">
       <div class="opt" data-why="Reads a lower bound as a pin: >= accepts every later version">tabulate 0.10.0, as the analyst had</div>
       <div class="opt" data-ok>The newest tabulate at that time, which may print differently</div>
-      <div class="opt" data-why="Believes a missing lock stops the install: only --locked refuses to run without one">Nothing: the install fails without a lock file</div>
+      <div class="opt" data-why="Believes a missing lock stops the install: only --locked and --frozen refuse; plain uv sync writes a new lock">Nothing: the install fails without a lock file</div>
       <div class="opt" data-why="Thinks the tool remembers the analyst's install: each machine resolves on its own">The version the analyst installed, recorded in his .venv</div>
     </div>
     <div class="callout tip why"><b>Why.</b> A range says what is acceptable, not what was used. Only a committed lock repeats an install.</div>
@@ -445,7 +445,7 @@ e62134f Add the borrower export for the overdue letters
 3be6f00 First version of the loans report</code></pre>
   <pre class="code s mt-s frag" data-frag="a" data-file="terminal"><code class="language-bash">git show 3be6f00:config/settings.ini | grep api_key    # the key, still there</code></pre>
   <p class="small mt-s frag" data-frag="a">No: deleted in a later commit, it is still in every earlier one.</p>
-  <aside class="notes"><p>Read the log: the export and the settings file were deleted. Ask: can anyone still read the key? The press answers. Real ids of the lab's repository. The analyst did delete both files, in good faith; anyone who clones gets every commit, so the key and the borrower records are one git show away. Ask: who has a clone? Everyone who pulled since August.</p></aside>
+  <aside class="notes"><p>Read the log: the export and the settings file were deleted. Ask: can anyone still read the key? The press answers. Real ids of the lab's repository. The analyst did delete both files, in good faith; anyone who clones gets every commit, so the key and the borrower records are one git show away. Ask: who has a clone? Everyone who has cloned or pulled since the first commit.</p></aside>
 </section>
 
 <section class="slide" data-label="After a leak" id="rotate-then-clean" data-lo="LO2">
@@ -522,9 +522,9 @@ exec uv run --quiet tools/scan_secrets.py --staged</code></pre>
 
 <section class="slide" id="checkpoint-4" data-lo="LO2">
   <div class="kicker">Checkpoint</div>
-  <h2>A key has been in the history since August</h2>
+  <h2>A key has been in the history since the first commit</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">The data protection officer finds the catalogue key in a commit from August. Several colleagues have cloned the repository since. What comes first?</p>
+    <p class="lead">The data protection officer finds the catalogue key in the repository's first commit. Several colleagues have cloned the repository since. What comes first?</p>
     <div class="opts">
       <div class="opt" data-why="Believes a new commit removes the past: the old commits still hold the key">Delete the key from the file in a new commit</div>
       <div class="opt" data-why="Believes rewriting reaches every copy: existing clones keep the key">Rewrite history with git-filter-repo and force-push</div>
@@ -533,7 +533,7 @@ exec uv run --quiet tools/scan_secrets.py --staged</code></pre>
     </div>
     <div class="callout tip why"><b>Why.</b> Only revoking makes every existing copy harmless. Cleaning and a hook come after.</div>
   </div>
-  <aside class="notes"><p>Answer: C. All four options are steps of the fix; the question is the order. If many pick B, ask how a force-push reaches the laptops of the people who cloned in September.</p></aside>
+  <aside class="notes"><p>Answer: C. All four options are steps of the fix; the question is the order. If many pick B, ask how a force-push reaches the laptops of the people who have already cloned.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">

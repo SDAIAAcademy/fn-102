@@ -14,7 +14,7 @@ they work. The rate is per return, so a branch that lends more is not penalised.
 
     uv run --with-requirements requirements.txt python -m loans.report --month 2026-10
 
-BR01 shows 19.5% (31 of 159 returns late). September runs too, and BR05 shows n/a.
+BR01 shows 19.5% (31 of 159 returns late).
 
 ## Answers to the review
 

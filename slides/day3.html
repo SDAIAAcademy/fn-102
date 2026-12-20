@@ -62,7 +62,7 @@ def test_overdue_rate_counts_returns_after_the_due_date():
     <tr class="hl"><td>Empty</td><td>BR05 in September: no events at all</td><td class="frag">no rate: None, shown as n/a</td></tr>
     <tr><td>The boundary</td><td>a return on the due day</td><td class="frag">on time, not overdue</td></tr>
     <tr><td>One</td><td>one loan, one member</td><td class="frag">1.00 loans per member</td></tr>
-    <tr><td>Impossible</td><td>a renewal with no loan that month</td><td class="frag">a rate above 100%: decide and test it</td></tr>
+    <tr><td>Impossible</td><td>more renewals than loans that month</td><td class="frag">a rate above 100%: decide and test it</td></tr>
   </table>
   <aside class="notes"><p>For each row, ask the room what the report should give before the press shows the expected value: presses 1 to 4. The first two rows are tested in Lab 3.1; the boundary is exactly what Lab 3.2's seeded defect breaks. The last row is a question for the room: a renewal of an item lent last month is real, so the renewal rate can exceed 100% for a branch; the head of branch services must decide what she wants, and a test records the decision.</p></aside>
 </section>
@@ -218,8 +218,8 @@ FAIL: step 4 exited with 1</code></pre>
     <div class="arrow frag" data-frag="d">→</div>
     <div class="step c-cyan frag" data-frag="d"><b>Run again</b>red, for the right reason</div>
   </div>
-  <div class="callout tip mt frag"><b>The workflow file is code.</b> A push runs the workflow found in the pushed commit, so a branch older than the file gets no run until main is merged into it. Hosts behave the same.</div>
-  <aside class="notes"><p>A surprise of the lab, explained. Ask the question first. Press 1: the branch started before the workflow file; presses 2 to 4: the local run, the merge, the run again; press 5: the rule. The first local run on the seeded branch really does stop with "no workflow file in .forgejo/workflows or .github/workflows". It is a good moment to repeat Day 2: merge main into a feature branch to bring it up to date.</p></aside>
+  <div class="callout tip mt frag"><b>The workflow file is code.</b> A push runs the workflow found in the pushed commit, so a push to a branch older than the file starts no run until main is merged into it.</div>
+  <aside class="notes"><p>A surprise of the lab, explained. Ask the question first. Press 1: the branch started before the workflow file; presses 2 to 4: the local run, the merge, the run again; press 5: the rule. It is the rule for a push: an open pull request can differ, because GitHub runs it on a trial merge of the branch and main, which already holds the file. The first local run on the seeded branch really does stop with "no workflow file in .forgejo/workflows or .github/workflows". It is a good moment to repeat Day 2: merge main into a feature branch to bring it up to date.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO6">

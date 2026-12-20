@@ -1,5 +1,18 @@
 # Changes
 
+## 2027.5.0 (2026-12-20)
+
+Source: check of every figure and statement against the labs and the tools' documentation (20 Dec 2026). No key, outcome, lab step or data changed.
+
+- `ours-theirs-loses-work` and `checkpoint-2` (day 2): in the lab's merge two files conflict, and Git refuses a commit while one of them is unmerged. The slide now takes one side for both files; the checkpoint says that `report.py` is the only file left in conflict.
+- `remotes-push-pull` (day 2): the answer to a rejected push is `git pull --no-rebase`, because a Git with no setting stops when both sides have new commits.
+- `branch-is-a-pointer` (day 2): the notes no longer say that every repository starts with `main`. `checkpoint-3` (day 2): both `--locked` and `--frozen` refuse to run without a lock file.
+- `history-keeps-everything`, `checkpoint-4` (day 2) and Lab 2.4: the key has been in the history since the first commit, which is dated October, not August.
+- `read-the-data-first` (day 1): the `br04` line is now a real line of the August log. `exit-codes` (day 1): the notes say which scripts set `-e` and which set `pipefail`.
+- `edge-cases` (day 3): a rate above 100% needs more renewals than loans; with no loan there is no rate. `pipeline-on-the-branch` (day 3): the rule is limited to a push; the notes say how GitHub treats an open pull request.
+- Lab 2.1, reference pull request: the sentence saying that the September report runs is removed; it runs only after Lab 3.1.
+- Practice bank: `fn102-d3-reproduce-points-case` uses the rubric's 30 points for reproduction; `fn102-d1-env-one-command` uses August, because the September report stops with an error for another reason.
+
 ## 2027.4.0 (2026-12-20)
 
 Source: check of the questions in the trainer notes (20 Dec 2026). Notes only; no slide text, key, lab or data changed.

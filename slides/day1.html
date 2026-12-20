@@ -302,7 +302,7 @@ data_dir = D:/LibraryShare/loans/raw</code></pre>
   <h2>Raw logs always hold lines that are not data</h2>
   <pre class="code s" data-file="data/raw/loans-2026-08.log"><code class="language-bash">date|branch|event|item|member|due
 2026-08-01|BR01|LOAN|IT-000058|M-10193|2026-08-22
-2026-08-02|br04|LOAN|IT-000391|M-10088|2026-08-23
+2026-08-02|br04|LOAN|IT-000402|M-10016|2026-08-23
 # terminal BR02 restarted, buffer flushed
 2026-08-10|BR01|RETURN|IT-000125|M-10457|2026-08-22|late fee waived</code></pre>
   <div class="cols cols-3 gap-s mt-s">
@@ -332,7 +332,7 @@ $ echo $?
       <div class="card c-coral flat frag"><h4>Stop on failure</h4><p class="small mb0"><code>set -e</code> stops a script at the first failure. Careful: grep that finds nothing "fails".</p></div>
     </div>
   </div>
-  <aside class="notes"><p>First the grep that finds 640 loans: exit code 0. Ask: what will echo $? print after a grep that finds nothing? Press 1: 1, a failure, though nothing broke. Press 2: chaining on success; press 3: stopping on failure, and why that grep needs care. Exit codes are how pipelines, Makefiles and continuous integration decide red or green: Day 3 builds on this. pytest exits with 5 when it collects no tests, which you will see on Day 3. With set -o pipefail a pipeline fails if any part fails; head closing early can then make an innocent pipeline "fail", so the course scripts use set -e and check results explicitly.</p></aside>
+  <aside class="notes"><p>First the grep that finds 640 loans: exit code 0. Ask: what will echo $? print after a grep that finds nothing? Press 1: 1, a failure, though nothing broke. Press 2: chaining on success; press 3: stopping on failure, and why that grep needs care. Exit codes are how pipelines, Makefiles and continuous integration decide red or green: Day 3 builds on this. pytest exits with 5 when it collects no tests, which you will see on Day 3. With set -o pipefail a pipeline fails if any part fails; head closing early can then make an innocent pipeline "fail", so the solution scripts use set -eu without it and check results explicitly. The counts.sh of the next slide does set pipefail, but not -e: it goes on after a failure.</p></aside>
 </section>
 
 <section class="slide" data-label="Scripts" id="short-scripts" data-lo="LO3">
