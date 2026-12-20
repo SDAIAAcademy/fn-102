@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.3.0"
+version: "2027.5.0"
 lab: "2.4"
 language: "en"
 view: "trainee"
@@ -48,7 +48,7 @@ uv run ../keyservice.py rotate
 uv run ../keyservice.py try CTLG-7Hq2Vx9Lm4Rt8Wc3Nb6Kp1Zd
 ```
 
-Rotate first: the key has been readable by everyone with a clone since August. Cleaning history does not reach their copies; revoking it does.
+Rotate first: the key has been readable by everyone with a clone since the first commit. Cleaning history does not reach their copies; revoking it does.
 
 ### Remove the key file and the dump from every commit 7 min
 

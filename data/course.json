@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-15T22:30:09Z",
-    "version": "2027.3.0",
-    "commit": "196881b"
+    "at": "2026-12-20T12:27:22Z",
+    "version": "2027.5.0",
+    "commit": "882c659"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "fn-102",
     "code": "FN-102",
-    "version": "2027.3.0",
+    "version": "2027.5.0",
     "title": "Command Line, Git and Reproducible Projects",
     "tagline": "Turn a fragile analysis folder into a project another person can rebuild, review and trust",
     "description": "Participants take a working but fragile analysis project and make it something another person can rebuild, review and trust. The case is a fictional public library network whose monthly loans report sits in one folder with hard-coded paths, no history, unpinned packages and a key in a configuration file. Over three days they script the shell, put the project under version control, review and merge through pull requests, lock the environment, add tests that run on every push, and write a README that reports measured results. A peer then rebuilds it on a clean machine.",

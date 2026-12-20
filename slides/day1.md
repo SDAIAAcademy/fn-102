@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.3.0"
+version: "2027.5.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -337,7 +337,7 @@ Programs joined by pipes form a pipeline.
 # file: data/raw/loans-2026-08.log
 date|branch|event|item|member|due
 2026-08-01|BR01|LOAN|IT-000058|M-10193|2026-08-22
-2026-08-02|br04|LOAN|IT-000391|M-10088|2026-08-23
+2026-08-02|br04|LOAN|IT-000402|M-10016|2026-08-23
 # terminal BR02 restarted, buffer flushed
 2026-08-10|BR01|RETURN|IT-000125|M-10457|2026-08-22|late fee waived
 ```

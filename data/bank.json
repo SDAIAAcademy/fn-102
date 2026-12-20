@@ -6,7 +6,7 @@
     "code": "FN-102",
     "title": "Command Line, Git and Reproducible Projects",
     "lang": "en",
-    "version": "2027.3.0"
+    "version": "2027.5.0"
   },
   "questions": [
     {
@@ -191,7 +191,7 @@
     {
       "id": "checkpoint-2-q1",
       "type": "single",
-      "prompt": "Merging the returns branch conflicts in loans/report.py. The analyst runs git checkout --theirs loans/report.py, then git add and git commit. The report runs. What happened?",
+      "prompt": "Merging the returns branch leaves one file in conflict, loans/report.py. The analyst runs git checkout --theirs loans/report.py, then git add and git commit. The report runs. What happened?",
       "options": [
         "Both columns are in the report",
         "The Returns column was dropped",
@@ -235,7 +235,7 @@
       "misconceptions": [
         "Reads a lower bound as a pin: >= accepts every later version",
         "",
-        "Believes a missing lock stops the install: only --locked refuses to run without one",
+        "Believes a missing lock stops the install: only --locked and --frozen refuse; plain uv sync writes a new lock",
         "Thinks the tool remembers the analyst's install: each machine resolves on its own"
       ],
       "lo": [
@@ -251,7 +251,7 @@
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "The data protection officer finds the catalogue key in a commit from August. Several colleagues have cloned the repository since. What comes first?",
+      "prompt": "The data protection officer finds the catalogue key in the repository's first commit. Several colleagues have cloned the repository since. What comes first?",
       "options": [
         "Delete the key from the file in a new commit",
         "Rewrite history with git-filter-repo and force-push",
@@ -460,7 +460,7 @@
     {
       "id": "fn102-d1-env-one-command",
       "type": "single",
-      "prompt": "The analyst runs LOANS_DATA_DIR=data/raw uv run python -m loans.report --month 2026-10, then, in the same terminal, uv run python -m loans.report --month 2026-09. Which data folder does the second run use?",
+      "prompt": "The settings file's data_dir is a folder other than data/raw, and it holds every month's log. The analyst runs LOANS_DATA_DIR=data/raw uv run python -m loans.report --month 2026-10, then, in the same terminal, uv run python -m loans.report --month 2026-08. Which data folder does the second run use?",
       "options": [
         "data/raw, because a variable set earlier in a terminal stays set for later commands",
         "The settings file's data_dir, because the variable was set for the first command only",
@@ -1941,17 +1941,17 @@
     {
       "id": "fn102-d3-reproduce-points-case",
       "type": "single",
-      "prompt": "On the capstone day a trainee rebuilds a classmate's project from its README alone, on a clean laptop. The README has 5 steps. Step 1, git clone, works. Step 2, uv sync --locked, stops because the lock file needs to be updated. Step 3 runs the report with uv run --locked and reads data from D:/LibraryShare/data, a folder only the classmate has. Steps 4 and 5 run the tests and build the README table, also with uv run --locked. The rubric gives 20 points for reproduction, split evenly across the 5 steps, and only for steps that work. The classmate asks how many points the README earns today and which problem to fix first. Which answer is right?",
+      "prompt": "On the capstone day a trainee rebuilds a classmate's project from its README alone, on a clean laptop. The README has 5 steps. Step 1, git clone, works. Step 2, uv sync --locked, stops because the lock file needs to be updated. Step 3 runs the report with uv run --locked and reads data from D:/LibraryShare/data, a folder only the classmate has. Steps 4 and 5 run the tests and build the README table, also with uv run --locked. The rubric gives 30 points for reproduction, split evenly across the 5 steps, and only for steps that work. The classmate asks how many points the README earns today and which problem to fix first. Which answer is right?",
       "options": [
-        "8 of 20 points; fix the machine path in step 3 first, because it also blocks steps 4 and 5.",
-        "0 of 20 points; rewrite the README as one script, so that a single issue covers every step.",
-        "4 of 20 points; fix steps 4 and 5 first, because the last steps decide whether the result is right.",
-        "4 of 20 points; fix the lock in step 2 first, because steps 3 to 5 also stop on the out-of-date lock."
+        "12 of 30 points; fix the machine path in step 3 first, because it also blocks steps 4 and 5.",
+        "0 of 30 points; rewrite the README as one script, so that a single issue covers every step.",
+        "6 of 30 points; fix steps 4 and 5 first, because the last steps decide whether the result is right.",
+        "6 of 30 points; fix the lock in step 2 first, because steps 3 to 5 also stop on the out-of-date lock."
       ],
       "correct": [
         3
       ],
-      "explanation": "20 / 5 = 4 points per step. Only step 1 works, so the README earns 4 of 20. Steps 3 to 5 use uv run --locked, which refuses to run while the lock is out of date, so the lock comes first (uv lock, then commit). The machine path comes next: read the data folder from the project or an environment variable. Write one issue per problem.",
+      "explanation": "30 / 5 = 6 points per step. Only step 1 works, so the README earns 6 of 30. Steps 3 to 5 use uv run --locked, which refuses to run while the lock is out of date, so the lock comes first (uv lock, then commit). The machine path comes next: read the data folder from the project or an environment variable. Write one issue per problem.",
       "misconceptions": [
         "Counts the failed step 2 as working; and step 3 stops on the lock before it reaches the path",
         "Gives no credit for step 1, and one issue for several problems cannot be closed piece by piece",

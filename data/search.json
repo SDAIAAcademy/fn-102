@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-15T22:30:09Z",
-    "version": "2027.3.0",
-    "commit": "196881b"
+    "at": "2026-12-20T12:27:22Z",
+    "version": "2027.5.0",
+    "commit": "882c659"
   },
   "lang": "en",
   "dir": "ltr",
@@ -231,7 +231,7 @@
       "n": 25,
       "session": 2,
       "title": "Raw logs always hold lines that are not data",
-      "text": "Look before you count Raw logs always hold lines that are not data date|branch|event|item|member|due 2026-08-01|BR01|LOAN|IT-000058|M-10193|2026-08-22 2026-08-02|br04|LOAN|IT-000391|M-10088|2026-08-23 # terminal BR02 restarted, buffer flushed 2026-08-10|BR01|RETURN|IT-000125|M-10457|2026-08-22|late fee waived A header At the top of every file. br04 An old terminal wrote lower case: 134 lines in August. Bad lines Comments, a seventh field, a truncated line.",
+      "text": "Look before you count Raw logs always hold lines that are not data date|branch|event|item|member|due 2026-08-01|BR01|LOAN|IT-000058|M-10193|2026-08-22 2026-08-02|br04|LOAN|IT-000402|M-10016|2026-08-23 # terminal BR02 restarted, buffer flushed 2026-08-10|BR01|RETURN|IT-000125|M-10457|2026-08-22|late fee waived A header At the top of every file. br04 An old terminal wrote lower case: 134 lines in August. Bad lines Comments, a seventh field, a truncated line.",
       "href": "../slides/day1.html#read-the-data-first"
     },
     {
@@ -519,7 +519,7 @@
       "n": 7,
       "session": 1,
       "title": "A remote is another copy of the repository; push and fetch move commits between them",
-      "text": "Sharing commits A remote is another copy of the repository; push and fetch move commits between them Command Moves git clone <address> a whole copy (a clone), with origin pointing back to it git push -u origin feature/overdue-rate your branch's new commits to the remote git fetch origin the remote's new commits, without touching your files git pull fetch, then merge: combine their commits with yours on your branch The shared remote usually lives on a Git host: a server that keeps repositories, accounts and reviews. Push rejected? The remote has commits you lack. git pull, run the checks, then push again.",
+      "text": "Sharing commits A remote is another copy of the repository; push and fetch move commits between them Command Moves git clone <address> a whole copy (a clone), with origin pointing back to it git push -u origin feature/overdue-rate your branch's new commits to the remote git fetch origin the remote's new commits, without touching your files git pull fetch, then merge: combine their commits with yours on your branch The shared remote usually lives on a Git host: a server that keeps repositories, accounts and reviews. Push rejected? The remote has commits you lack. git pull --no-rebase, run the checks, then push again.",
       "href": "../slides/day2.html#remotes-push-pull"
     },
     {
@@ -644,8 +644,8 @@
       "id": "ours-theirs-loses-work",
       "n": 21,
       "session": 2,
-      "title": "Taking one side for the whole file silently deletes the other person's work",
-      "text": "What goes wrong Taking one side for the whole file silently deletes the other person's work git checkout --theirs loans/report.py # the returns branch's file, whole git add loans/report.py git commit # the Members column is gone, and no error says so The test of a resolution. Both colleagues' changes still work after the merge.",
+      "title": "Taking one side for whole files silently deletes the other person's work",
+      "text": "What goes wrong Taking one side for whole files silently deletes the other person's work git checkout --theirs loans/ # both files in conflict: the returns branch's version, whole git add loans git commit # the Members column is gone, and no error says so The test of a resolution. Both colleagues' changes still work after the merge.",
       "href": "../slides/day2.html#ours-theirs-loses-work"
     },
     {
@@ -672,7 +672,7 @@
       "n": 24,
       "session": 2,
       "title": "The quickest way out of the conflict",
-      "text": "Checkpoint The quickest way out of the conflict Merging the returns branch conflicts in loans/report.py. The analyst runs git checkout --theirs loans/report.py, then git add and git commit. The report runs. What happened? Both columns are in the report The Returns column was dropped Git refused the commit because of the conflict The Members column was silently dropped from report.py",
+      "text": "Checkpoint The quickest way out of the conflict Merging the returns branch leaves one file in conflict, loans/report.py. The analyst runs git checkout --theirs loans/report.py, then git add and git commit. The report runs. What happened? Both columns are in the report The Returns column was dropped Git refused the commit because of the conflict The Members column was silently dropped from report.py",
       "href": "../slides/day2.html#checkpoint-2"
     },
     {
@@ -860,8 +860,8 @@
       "id": "checkpoint-4",
       "n": 45,
       "session": 4,
-      "title": "A key has been in the history since August",
-      "text": "Checkpoint A key has been in the history since August The data protection officer finds the catalogue key in a commit from August. Several colleagues have cloned the repository since. What comes first? Delete the key from the file in a new commit Rewrite history with git-filter-repo and force-push Revoke the key and issue a new one Add a pre-commit hook that blocks keys",
+      "title": "A key has been in the history since the first commit",
+      "text": "Checkpoint A key has been in the history since the first commit The data protection officer finds the catalogue key in the repository's first commit. Several colleagues have cloned the repository since. What comes first? Delete the key from the file in a new commit Rewrite history with git-filter-repo and force-push Revoke the key and issue a new one Add a pre-commit hook that blocks keys",
       "href": "../slides/day2.html#checkpoint-4"
     },
     {
@@ -951,7 +951,7 @@
       "n": 7,
       "session": 1,
       "title": "Test the edge cases, the inputs at the limits: empty, one, the boundary, the impossible",
-      "text": "Where calculations break Test the edge cases, the inputs at the limits: empty, one, the boundary, the impossible Edge In the loans report Expected Empty BR05 in September: no events at all no rate: None, shown as n/a The boundary a return on the due day on time, not overdue One one loan, one member 1.00 loans per member Impossible a renewal with no loan that month a rate above 100%: decide and test it",
+      "text": "Where calculations break Test the edge cases, the inputs at the limits: empty, one, the boundary, the impossible Edge In the loans report Expected Empty BR05 in September: no events at all no rate: None, shown as n/a The boundary a return on the due day on time, not overdue One one loan, one member 1.00 loans per member Impossible more renewals than loans that month a rate above 100%: decide and test it",
       "href": "../slides/day3.html#edge-cases"
     },
     {
@@ -1059,7 +1059,7 @@
       "n": 19,
       "session": 2,
       "title": "Why does an older branch get no pipeline run?",
-      "text": "An older branch Why does an older branch get no pipeline run? The branch starts before tests.yml exists → Local run \"no workflow file\" → git merge main the pipeline arrives → Run again red, for the right reason The workflow file is code. A push runs the workflow found in the pushed commit, so a branch older than the file gets no run until main is merged into it. Hosts behave the same.",
+      "text": "An older branch Why does an older branch get no pipeline run? The branch starts before tests.yml exists → Local run \"no workflow file\" → git merge main the pipeline arrives → Run again red, for the right reason The workflow file is code. A push runs the workflow found in the pushed commit, so a push to a branch older than the file starts no run until main is merged into it.",
       "href": "../slides/day3.html#pipeline-on-the-branch"
     },
     {

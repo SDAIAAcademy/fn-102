@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.3.0"
+version: "2027.5.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -96,7 +96,7 @@ git branch -v                          # every branch and its last commit
 
 The shared remote usually lives on a Git host: a server that keeps repositories, accounts and reviews.
 
-> **Push rejected?** The remote has commits you lack. `git pull`, run the checks, then push again.
+> **Push rejected?** The remote has commits you lack. `git pull --no-rebase`, run the checks, then push again.
 
 #### [day2#ssh-remote-address] A remote address over SSH (Secure Shell) uses your key; over HTTPS, a token
 
@@ -265,15 +265,15 @@ HEADER = ["Branch", "Loans", "Renewal rate", "Loans per member", "Overdue rate",
 
 > **Way out.** `git merge --abort` puts everything back as it was before the merge.
 
-#### [day2#ours-theirs-loses-work] Taking one side for the whole file silently deletes the other person's work
+#### [day2#ours-theirs-loses-work] Taking one side for whole files silently deletes the other person's work
 
 *What goes wrong*
 
 ```bash
 # file: terminal
-git checkout --theirs loans/report.py   # the returns branch's file, whole
-git add loans/report.py
-git commit                              # the Members column is gone, and no error says so
+git checkout --theirs loans/   # both files in conflict: the returns branch's version, whole
+git add loans
+git commit                     # the Members column is gone, and no error says so
 ```
 
 > **The test of a resolution.** Both colleagues' changes still work after the merge.
@@ -298,7 +298,7 @@ git commit                              # the Members column is gone, and no err
 
 *Checkpoint*
 
-**Question:** Merging the returns branch conflicts in `loans/report.py`. The analyst runs `git checkout --theirs loans/report.py`, then `git add` and `git commit`. The report runs. What happened?
+**Question:** Merging the returns branch leaves one file in conflict, `loans/report.py`. The analyst runs `git checkout --theirs loans/report.py`, then `git add` and `git commit`. The report runs. What happened?
 
 - A. Both columns are in the report
 - B. The Returns column was dropped
@@ -589,11 +589,11 @@ git rev-list --objects --all | git cat-file --batch-check='%(objectsize) %(rest)
 
 > **Fix.** `git rm --cached` it, ignore `output/`, rebuild it. If pushed: filter-repo.
 
-#### [day2#checkpoint-4] A key has been in the history since August
+#### [day2#checkpoint-4] A key has been in the history since the first commit
 
 *Checkpoint*
 
-**Question:** The data protection officer finds the catalogue key in a commit from August. Several colleagues have cloned the repository since. What comes first?
+**Question:** The data protection officer finds the catalogue key in the repository's first commit. Several colleagues have cloned the repository since. What comes first?
 
 - A. Delete the key from the file in a new commit
 - B. Rewrite history with git-filter-repo and force-push

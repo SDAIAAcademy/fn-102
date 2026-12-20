@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.3.0"
+version: "2027.5.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -96,7 +96,7 @@ def test_overdue_rate_counts_returns_after_the_due_date():
 | Empty | BR05 in September: no events at all | no rate: None, shown as n/a |
 | The boundary | a return on the due day | on time, not overdue |
 | One | one loan, one member | 1.00 loans per member |
-| Impossible | a renewal with no loan that month | a rate above 100%: decide and test it |
+| Impossible | more renewals than loans that month | a rate above 100%: decide and test it |
 
 #### [day3#empty-month-crash] A branch with no loans stops the whole report
 
@@ -270,7 +270,7 @@ FAIL: step 4 exited with 1
 3. **git merge main** the pipeline arrives
 4. **Run again** red, for the right reason
 
-> **The workflow file is code.** A push runs the workflow found in the pushed commit, so a branch older than the file gets no run until main is merged into it. Hosts behave the same.
+> **The workflow file is code.** A push runs the workflow found in the pushed commit, so a push to a branch older than the file starts no run until main is merged into it.
 
 #### [day3#checkpoint-2] Green on the laptop, red in CI
 
