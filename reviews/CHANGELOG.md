@@ -11,7 +11,7 @@ Source: check of every figure and statement against the labs and the tools' docu
 - `read-the-data-first` (day 1): the `br04` line is now a real line of the August log. `exit-codes` (day 1): the notes say which scripts set `-e` and which set `pipefail`.
 - `edge-cases` (day 3): a rate above 100% needs more renewals than loans; with no loan there is no rate. `pipeline-on-the-branch` (day 3): the rule is limited to a push; the notes say how GitHub treats an open pull request.
 - Lab 2.1, reference pull request: the sentence saying that the September report runs is removed; it runs only after Lab 3.1.
-- Practice bank: `fn102-d3-reproduce-points-case` uses the rubric's 30 points for reproduction; `fn102-d1-env-one-command` uses August, because the September report stops with an error for another reason.
+- Practice bank: `fn102-d3-reproduce-points-case` uses the rubric's 30 points for reproduction; `fn102-d1-env-one-command` now says that the settings file's `data_dir` is another folder, which holds every month's log, and uses August. Without that, the second run stops with an error in the project as Lab 1.1 starts it, whose `data_dir` does not exist on the participant's machine, and the September report stops in any case, because one branch (BR05) has no loan in it to divide by.
 
 ## 2027.4.0 (2026-12-20)
 

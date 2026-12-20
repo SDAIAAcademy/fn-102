@@ -34,7 +34,7 @@
     {
       "id": "fn102-d1-env-one-command",
       "type": "single",
-      "prompt": "The analyst runs LOANS_DATA_DIR=data/raw uv run python -m loans.report --month 2026-10, then, in the same terminal, uv run python -m loans.report --month 2026-08. Which data folder does the second run use?",
+      "prompt": "The settings file's data_dir is a folder other than data/raw, and it holds every month's log. The analyst runs LOANS_DATA_DIR=data/raw uv run python -m loans.report --month 2026-10, then, in the same terminal, uv run python -m loans.report --month 2026-08. Which data folder does the second run use?",
       "options": [
         "data/raw, because a variable set earlier in a terminal stays set for later commands",
         "The settings file's data_dir, because the variable was set for the first command only",
