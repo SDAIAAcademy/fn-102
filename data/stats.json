@@ -2,23 +2,23 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T12:27:22Z",
-    "version": "2027.5.0",
-    "commit": "882c659"
+    "at": "2026-12-20T13:21:42Z",
+    "version": "2027.6.0",
+    "commit": "8d7db3e"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 4,
     "slides": 151,
-    "words": 10090,
+    "words": 10045,
     "notes": 135,
     "notes_ratio": 0.89,
     "activities": 14,
     "styles": 9,
     "slide_minutes": null,
     "components": {
-      "cards": 111,
+      "cards": 110,
       "pills": 0,
       "callouts": 47,
       "tables": 17,
@@ -42,7 +42,7 @@
       "columns": 65,
       "images": 0,
       "drawings": 12,
-      "fragments": 210
+      "fragments": 209
     },
     "minutes": 600
   },
@@ -53,7 +53,7 @@
       "label": "Day 1",
       "title": "Shell and history",
       "slides": 50,
-      "words": 3294,
+      "words": 3290,
       "notes": 45,
       "notes_ratio": 0.9,
       "activities": 4,
@@ -674,14 +674,14 @@
       "label": "Capstone",
       "title": "Capstone: a reproducible repository and its defence",
       "slides": 12,
-      "words": 574,
+      "words": 533,
       "notes": 11,
       "notes_ratio": 0.92,
       "activities": 0,
       "styles": 4,
       "slide_minutes": null,
       "components": {
-        "cards": 8,
+        "cards": 7,
         "pills": 0,
         "callouts": 4,
         "tables": 1,
@@ -705,7 +705,7 @@
         "columns": 3,
         "images": 0,
         "drawings": 0,
-        "fragments": 16
+        "fragments": 15
       },
       "minutes": null,
       "sessions": []

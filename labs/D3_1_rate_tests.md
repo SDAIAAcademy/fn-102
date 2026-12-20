@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.5.0"
+version: "2027.6.0"
 lab: "3.1"
 language: "en"
 view: "trainee"

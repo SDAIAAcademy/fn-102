@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.5.0"
+version: "2027.6.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -68,7 +68,7 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 - **Start from start/\<lab>.** `lab.py start 2.3`: the same start for everyone.
 - **Check your evidence.** `lab.py check 2.3` lists what is missing.
 
-> **AI policy.** AI off for the supervised check and the first attempt at Labs 1.4 and 2.2. Elsewhere an assistant may explain; you type.
+> **AI policy.** AI off for the first attempt at Labs 1.4 and 2.2. Elsewhere an assistant may explain; you type.
 
 #### [day1#library-network-case] A public library network and its monthly loans report
 
@@ -1901,20 +1901,18 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 min talk and 
 
 *Capstone*
 
-- **Supervised check, AI off**: shell and version-control tasks in a sandboxed terminal, and a history graph to read
 - **Peer reproduction**: rebuild a classmate's repository from its README, file issues, one round of fixes, reproduce again
 - **Defences**: ten minutes each: four on the repository, six of live tasks the assessor chooses
 - **Review and closing**: what the repositories showed, the follow-up task, what next
 
-#### [capstone#assessment] Three parts, and a reproduction that must succeed
+#### [capstone#assessment] Two parts, and a reproduction that must succeed
 
 *How the course is assessed*
 
-- **Supervised check · 30%.** AI off. Shell and version-control tasks, and a history graph to read.
-- **Capstone repository · 50%.** Scored on the rubric of the next slide.
-- **Live defence · 20%.** An undo and a conflict, on request, in your own terminal.
+- **Capstone repository · 70%.** Scored on the rubric of the next slide.
+- **Live defence · 30%.** An undo and a conflict, on request, in your own terminal.
 
-> **To pass:** 70% overall, at least 60% on the supervised check, and a peer reproduction that succeeds after at most one round of fixes.
+> **To pass:** 70% overall, and a peer reproduction that succeeds after at most one round of fixes.
 
 #### [capstone#rubric] The repository rubric
 

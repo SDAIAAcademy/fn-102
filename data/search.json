@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T12:27:22Z",
-    "version": "2027.5.0",
-    "commit": "882c659"
+    "at": "2026-12-20T13:21:42Z",
+    "version": "2027.6.0",
+    "commit": "8d7db3e"
   },
   "lang": "en",
   "dir": "ltr",
@@ -42,7 +42,7 @@
       "n": 4,
       "session": 0,
       "title": "You type every command; every lab starts from the same saved state",
-      "text": "How this course works You type every command; every lab starts from the same saved state Hands on the keys Twelve 25-minute labs in a terminal. Start from start/<lab> lab.py start 2.3: the same start for everyone. Check your evidence lab.py check 2.3 lists what is missing. AI policy. AI off for the supervised check and the first attempt at Labs 1.4 and 2.2. Elsewhere an assistant may explain; you type.",
+      "text": "How this course works You type every command; every lab starts from the same saved state Hands on the keys Twelve 25-minute labs in a terminal. Start from start/<lab> lab.py start 2.3: the same start for everyone. Check your evidence lab.py check 2.3 lists what is missing. AI policy. AI off for the first attempt at Labs 1.4 and 2.2. Elsewhere an assistant may explain; you type.",
       "href": "../slides/day1.html#how-we-work"
     },
     {
@@ -1275,7 +1275,7 @@
       "n": 2,
       "session": 0,
       "title": "How the capstone day runs",
-      "text": "Capstone How the capstone day runs Supervised check, AI off shell and version-control tasks in a sandboxed terminal, and a history graph to read Peer reproduction rebuild a classmate's repository from its README, file issues, one round of fixes, reproduce again Defences ten minutes each: four on the repository, six of live tasks the assessor chooses Review and closing what the repositories showed, the follow-up task, what next",
+      "text": "Capstone How the capstone day runs Peer reproduction rebuild a classmate's repository from its README, file issues, one round of fixes, reproduce again Defences ten minutes each: four on the repository, six of live tasks the assessor chooses Review and closing what the repositories showed, the follow-up task, what next",
       "href": "../slides/capstone.html#agenda"
     },
     {
@@ -1283,8 +1283,8 @@
       "id": "assessment",
       "n": 3,
       "session": 0,
-      "title": "Three parts, and a reproduction that must succeed",
-      "text": "How the course is assessed Three parts, and a reproduction that must succeed Supervised check · 30% AI off. Shell and version-control tasks, and a history graph to read. Capstone repository · 50% Scored on the rubric of the next slide. Live defence · 20% An undo and a conflict, on request, in your own terminal. To pass: 70% overall, at least 60% on the supervised check, and a peer reproduction that succeeds after at most one round of fixes.",
+      "title": "Two parts, and a reproduction that must succeed",
+      "text": "How the course is assessed Two parts, and a reproduction that must succeed Capstone repository · 70% Scored on the rubric of the next slide. Live defence · 30% An undo and a conflict, on request, in your own terminal. To pass: 70% overall, and a peer reproduction that succeeds after at most one round of fixes.",
       "href": "../slides/capstone.html#assessment"
     },
     {

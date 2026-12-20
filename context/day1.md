@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.5.0"
+version: "2027.6.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -52,7 +52,7 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 - **Start from start/\<lab>.** `lab.py start 2.3`: the same start for everyone.
 - **Check your evidence.** `lab.py check 2.3` lists what is missing.
 
-> **AI policy.** AI off for the supervised check and the first attempt at Labs 1.4 and 2.2. Elsewhere an assistant may explain; you type.
+> **AI policy.** AI off for the first attempt at Labs 1.4 and 2.2. Elsewhere an assistant may explain; you type.
 
 #### [day1#library-network-case] A public library network and its monthly loans report
 

@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.5.0"
+version: "2027.6.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/fn-102/index.html"
@@ -193,4 +193,4 @@ The participant's own small project, or the library report extended with one new
 
 SDAIA Academy · Data & AI Foundations Track · Command Line, Git and Reproducible Projects
 
-Course version 2027.5.0 · engine 1.1.2 · built 2026-12-20 · commit 882c659
+Course version 2027.6.0 · engine 1.1.2 · built 2026-12-20 · commit 8d7db3e

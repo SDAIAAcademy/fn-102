@@ -27,15 +27,13 @@ Either way, submit **a public repository link** (GitHub, or the cohort's Forgejo
 
 | Part | Weight |
 |---|---|
-| Supervised AI-off check: shell and version-control tasks in a sandboxed terminal, and a history graph to read | 30% |
-| Capstone repository | 50% |
-| Live defence | 20% |
+| Capstone repository | 70% |
+| Live defence | 30% |
 
 The capstone repository is scored on: peer reproduction 30, history and review 20, tests and
 continuous integration 25, README with measured results 25.
 
-Passing: 70% overall, at least 60% on the AI-off check, and a peer reproduction that succeeds
-after at most one round of fixes.
+Passing: 70% overall and a peer reproduction that succeeds after at most one round of fixes.
 
 ## The capstone day
 

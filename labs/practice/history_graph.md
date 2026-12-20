@@ -1,8 +1,8 @@
 # Practice: read a history graph and choose the undo
 
-On paper, with AI off, about 15 minutes. Print this page. It is the practice for the history
-graph of the supervised check: for each mistake below, mark on the graph the commit you would
-go back to or undo, and write the command you would use and one line on why it is safe.
+On paper, with AI off, about 15 minutes. Print this page. For each mistake below, mark on the
+graph the commit you would go back to or undo, and write the command you would use and one line
+on why it is safe.
 
 ## The graph
 
