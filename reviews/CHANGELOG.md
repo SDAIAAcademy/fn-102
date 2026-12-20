@@ -6,6 +6,7 @@ Source: check of the questions in the trainer notes (20 Dec 2026). Notes only; n
 
 - `key-before-first-commit` (day 1): the notes no longer ask where the key should go, which the slide before already shows; they ask how the next person will know which variables to set, and press 1 answers with `.env.example`.
 - `two-colleagues-same-lines` (day 2): the notes place the pull request in session 1 of the same day. `wrap-up` (day 2): the notes say that the merge with a conflict was today and the undo yesterday.
+- `how-we-work` (day 1): the notes say that the AI policy is the course's, not the trainer's choice.
 
 ## 2027.3.0 (2026-12-16)
 
