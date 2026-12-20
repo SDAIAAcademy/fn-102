@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.4.0 (2026-12-20)
+
+Source: check of the questions in the trainer notes (20 Dec 2026). Notes only; no slide text, key, lab or data changed.
+
+- `key-before-first-commit` (day 1): the notes no longer ask where the key should go, which the slide before already shows; they ask how the next person will know which variables to set, and press 1 answers with `.env.example`.
+- `two-colleagues-same-lines` (day 2): the notes place the pull request in session 1 of the same day. `wrap-up` (day 2): the notes say that the merge with a conflict was today and the undo yesterday.
+
 ## 2027.3.0 (2026-12-16)
 
 Source: editorial pacing pass across the learning paths (15 Dec 2026): stand alone, introduce before naming, reveal step by step. What the course teaches is unchanged.
