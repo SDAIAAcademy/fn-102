@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.6.0 (2026-12-20)
+
+Source: the Director's decision of 20 Dec 2026: the public text promises only what the course has. No outcome, lab step, data, checkpoint key or practice question changed.
+
+- The supervised AI-off check is removed from the README, the capstone brief, the slides and their notes, Lab 1.4 and the practice page: the course holds no items for it. Its time on the capstone day goes to the peer reproduction.
+- Its 30% is shared among the other parts in proportion: the capstone repository counts 70% (was 50%) and the live defence 30% (was 20%). The points inside the repository rubric stay.
+- Passing needs 70% overall and a peer reproduction that succeeds after at most one round of fixes. The condition of 60% on the check went with the check.
+- AI stays off for the first attempt at Labs 1.4 and 2.2. LO1 is shown by Lab 1.4 and the practice page `labs/practice/history_graph.md`.
+
 ## 2027.5.0 (2026-12-20)
 
 Source: check of every figure and statement against the labs and the tools' documentation (20 Dec 2026). No key, outcome, lab step or data changed.

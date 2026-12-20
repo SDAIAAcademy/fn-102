@@ -73,15 +73,14 @@ The brief, the capstone day and the follow-up task are in [`labs/capstone/README
 
 | Part | Weight |
 |---|---|
-| Supervised check, AI off: shell and version-control tasks in a sandboxed terminal, and a history graph to read | 30% |
-| Capstone repository: peer reproduction 30, history and review 20, tests and continuous integration 25, README with measured results 25 | 50% |
-| Live defence: four minutes on the repository, six minutes of an undo and a conflict the assessor chooses | 20% |
+| Capstone repository: peer reproduction 30, history and review 20, tests and continuous integration 25, README with measured results 25 | 70% |
+| Live defence: four minutes on the repository, six minutes of an undo and a conflict the assessor chooses | 30% |
 
-Passing: 70% overall, at least 60% on the supervised check, and a peer reproduction that succeeds after at most one round of fixes. The commit and review history is read, the peer reproduction is logged in issues, and the defence uses commands the assessor chooses.
+Passing: 70% overall and a peer reproduction that succeeds after at most one round of fixes. The commit and review history is read, the peer reproduction is logged in issues, and the defence uses commands the assessor chooses.
 
-Every session ends its teaching with a checkpoint in the deck. Practice questions, several per outcome, are in [`assessments/bank.json`](assessments/bank.json); they are for practice, not for the supervised check.
+Every session ends its teaching with a checkpoint in the deck. Practice questions, several per outcome, are in [`assessments/bank.json`](assessments/bank.json); they are for practice and carry no marks.
 
-**AI policy.** AI off for the supervised check and for the first attempt at the history and conflict labs (1.4 and 2.2). AI as a tutor in the other labs: it explains commands, the participant runs them. AI allowed in the capstone, provided the participant performs every step live in the defence.
+**AI policy.** AI off for the first attempt at the history and conflict labs (1.4 and 2.2). AI as a tutor in the other labs: it explains commands, the participant runs them. AI allowed in the capstone, provided the participant performs every step live in the defence.
 
 ## Running the labs
 
