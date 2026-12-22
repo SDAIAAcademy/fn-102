@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "fn-102",
   "code": "FN-102",
-  "version": "2027.6.0",
+  "version": "2027.7.0",
   "lang": "en",
   "title": {
     "en": "Command Line, Git and Reproducible Projects",

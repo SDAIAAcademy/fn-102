@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.7.0 (2026-12-22)
+
+Source: the Director's answers of 22 Dec 2026. No outcome, lab code, data, checkpoint key or practice question changed.
+
+- Lab 2.1 now says that the September report still stops with an error after the review comments are answered: `renewal_rate` divides by zero for BR05, which was closed that month. Lab 3.1 fixes it.
+
 ## 2027.6.0 (2026-12-20)
 
 Source: the Director's decision of 20 Dec 2026: the public text promises only what the course has. No outcome, lab step, data, checkpoint key or practice question changed.
