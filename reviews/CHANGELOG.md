@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.7.1 (2026-12-22)
+
+Source: SDAIA's official texts, read on 22 December 2026. No outcome, lab, data, checkpoint key or practice question changed.
+
+- Corrected: the day 2 notes of `public-repository-is-publication` said that the Data Classification Policy names encryption keys among its Top Secret examples. The example is only the encryption keys used for national infrastructure. The notes now also say why a borrower dump is not Public.
+
 ## 2027.7.0 (2026-12-22)
 
 Source: the Director's answers of 22 Dec 2026. No outcome, lab code, data, checkpoint key or practice question changed.
