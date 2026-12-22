@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.6.0"
+version: "2027.7.1"
 lab: "2.1"
 language: "en"
 view: "trainee"
@@ -72,6 +72,8 @@ git commit -am "Show n/a when a branch had no returns"
 git commit -am "Name the column Overdue rate and say what counts as overdue"
 git push
 ```
+
+The September report still stops with an error after this step: `renewal_rate` divides by zero for BR05 too. You fix that in Lab 3.1.
 
 ### Check the branch on the hub 2 min
 
