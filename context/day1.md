@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.7.1"
+version: "2027.7.2"
 deck: "day1"
 day: 1
 language: "en"

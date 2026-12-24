@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-22T13:29:59Z",
-    "version": "2027.7.1",
-    "commit": "ff11484"
+    "at": "2026-12-24T03:02:55Z",
+    "version": "2027.7.2",
+    "commit": "2bd5e10"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "fn-102",
     "code": "FN-102",
-    "version": "2027.7.1",
+    "version": "2027.7.2",
     "title": "Command Line, Git and Reproducible Projects",
     "tagline": "Turn a fragile analysis folder into a project another person can rebuild, review and trust",
     "description": "Participants take a working but fragile analysis project and make it something another person can rebuild, review and trust. The case is a fictional public library network whose monthly loans report sits in one folder with hard-coded paths, no history, unpinned packages and a key in a configuration file. Over three days they script the shell, put the project under version control, review and merge through pull requests, lock the environment, add tests that run on every push, and write a README that reports measured results. A peer then rebuilds it on a clean machine.",
@@ -26,7 +26,7 @@
       "name": "Foundations",
       "level": ""
     },
-    "audience": "Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
+    "audience": "Practitioners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
     "prerequisites": [
       "FN-101 Python for Data and AI Work",
       "Opens a terminal and runs a Python script with arguments",

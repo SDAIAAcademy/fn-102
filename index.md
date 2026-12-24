@@ -1,7 +1,7 @@
 ---
 course: "Command Line, Git and Reproducible Projects"
 code: "FN-102"
-version: "2027.7.1"
+version: "2027.7.2"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/fn-102/index.html"
@@ -17,7 +17,7 @@ Turn a fragile analysis folder into a project another person can rebuild, review
 
 Participants take a working but fragile analysis project and make it something another person can rebuild, review and trust. The case is a fictional public library network whose monthly loans report sits in one folder with hard-coded paths, no history, unpinned packages and a key in a configuration file. Over three days they script the shell, put the project under version control, review and merge through pull requests, lock the environment, add tests that run on every push, and write a README that reports measured results. A peer then rebuilds it on a clean machine.
 
-**Who it is for:** Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
+**Who it is for:** Practitioners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
 
 **Format:** Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -193,4 +193,4 @@ The participant's own small project, or the library report extended with one new
 
 SDAIA Academy · Data & AI Foundations Track · Command Line, Git and Reproducible Projects
 
-Course version 2027.7.1 · engine 1.1.2 · built 2026-12-22 · commit ff11484
+Course version 2027.7.2 · engine 1.1.2 · built 2026-12-24 · commit 2bd5e10
