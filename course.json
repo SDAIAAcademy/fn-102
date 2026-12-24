@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "fn-102",
   "code": "FN-102",
-  "version": "2027.7.1",
+  "version": "2027.7.2",
   "lang": "en",
   "title": {
     "en": "Command Line, Git and Reproducible Projects",
@@ -16,7 +16,7 @@
   "badge": {
     "name": "Foundations"
   },
-  "audience": "Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
+  "audience": "Practitioners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
   "prerequisites": [
     "FN-101 Python for Data and AI Work",
     "Opens a terminal and runs a Python script with arguments",
